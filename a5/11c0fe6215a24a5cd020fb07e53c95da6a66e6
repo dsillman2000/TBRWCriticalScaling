@@ -1,0 +1,83 @@
+EJP/Lib/Probability/Concentration.lean
+  s_3085614ba3c588::t_69780046335494 1-346
+EJP/Lib/Probability/CountableMarkov.lean
+  s_3085614ba3c588::t_ce9885ac7c6e17 1-688
+EJP/Lib/Probability/Fourier.lean
+  s_3085614ba3c588::t_e53f355054e043 1-1364
+EJP/Lib/Probability/PMF.lean
+  s_3085614ba3c588::t_9cb8aed3b87a39 1-439
+EJP/Lib/Probability/PathPMF.lean
+  s_3085614ba3c588::t_917e51200f2180 1-90
+EJP/P25_EJP1460/BranchingProcess.lean
+  s_3085614ba3c588::t_a08492c9f9cde2 1-1423
+EJP/P25_EJP1460/Conjectures.lean
+  s_3085614ba3c588::t_dd8c1fb8232347 1-101
+EJP/P25_EJP1460/Defs.lean
+  s_3085614ba3c588::t_70673dcc0987a9 1-226
+EJP/P25_EJP1460/PartialResults.lean
+  s_3085614ba3c588::t_c942db5dc2c722 1-1881
+EJP/P25_EJP1460/TBRWAperiodicity.lean
+  s_3085614ba3c588::t_7bbb06ea75b256 1-722
+EJP/P25_EJP1460/TBRWCharFunDecay.lean
+  s_3085614ba3c588::t_52ec984fe4b74a 1-236
+EJP/P25_EJP1460/TBRWCoupling.lean
+  s_3085614ba3c588::t_97346c2c4eb1b0 1-6500
+EJP/P25_EJP1460/TBRWLyapunov.lean
+  s_3085614ba3c588::t_3764703b85012e 1-2814
+EJP/P25_EJP1460/TBRWProductFourier.lean
+  s_3085614ba3c588::t_28384eac8057a1 1-103
+EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean
+  s_3085614ba3c588::t_91dacaa99901c5 1-5958
+EJP/P25_EJP1460/TBRWSide.lean
+  s_3085614ba3c588::t_656a0c32cc92e9 1-560
+EJP/P25_EJP1460/TBRWSideSeen.lean
+  s_3085614ba3c588::t_b209d321e503ee 1-971
+EJP/P25_EJP1460/TBRWSideSum.lean
+  s_3085614ba3c588::t_a9daf515a63f67 1-378
+EJP/P25_EJP1460/TBRWSubtree.lean
+  s_3085614ba3c588::t_ccc29584bc77db 1-297
+EJP/P25_EJP1460/TBRWSurvivalBounds.lean
+  s_3085614ba3c588::t_a4c50786662ead 1-5463
+EJP/P25_EJP1460/TBRWTreeHeight.lean
+  s_3085614ba3c588::t_f7e250d0503f47 1-2420
+EJP/P25_EJP1460/TBRWTruncated.lean
+  s_3085614ba3c588::t_8837addd03721f 1-2997
+EJP/P25_EJP1460/TBRWTypeGrowth.lean
+  s_3085614ba3c588::t_6f603054373a51 1-4022
+EJP/P25_EJP1460/TBRWVolumeTransfer.lean
+  s_3085614ba3c588::t_0a997f6d918c5a 1-827
+EJP/P25_EJP1460/TBRWWalkerDepthFinal.lean
+  s_3085614ba3c588::t_bf008a7adc63f5 1-1582
+EJP/P25_EJP1460/TBRWWalkerDepthUpper.lean
+  s_3085614ba3c588::t_02625e2aa38ec6 1-1167
+EJP/P25_EJP1460/TBRWZeroSide.lean
+  s_3085614ba3c588::t_8dec959002d3c6 1-1283
+EJP/P25_EJP1460/UrnMatrix.lean
+  s_3085614ba3c588::t_1eb83f257bbb4f 1-897
+EJP/P25_EJP1460/UrnProcess.lean
+  s_3085614ba3c588::t_790997580048b1 1-5293
+EJP/P25_EJP1460/UrnSpectral.lean
+  s_3085614ba3c588::t_e0169ceb9476fe 1-522
+LICENSE
+  s_3085614ba3c588::t_b6e636be9e4453 1-202
+lake-manifest.json
+  s_3085614ba3c588::t_bcbeaa658f4da8 1-96
+lean-toolchain
+  s_3085614ba3c588::t_cd8f9d1e63d3c1 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a511c0fe6215a24a5cd020fb07e53c95da6a66e6",
+  "prompts": {},
+  "sessions": {
+    "s_3085614ba3c588": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d7ea0f61bffey3EkCGUqdYBa43",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
