@@ -14,6 +14,7 @@
   end
 }
 \newcommand{\lean}[1]{\texttt{\directlua{tex.sprint(lean_break("\luaescapestring{\detokenize{#1}}"))}}}
+\newcommand{\leanlink}[2]{\href{#1}{\texttt{\directlua{tex.sprint(lean_break("\luaescapestring{\detokenize{#2}}"))}}}}
 \subject{Comment on Question 1.5 of the biased tree-builder random walk}
 \sender{David Sillman}
 \hypersetup{citecolor=crimson}
@@ -88,9 +89,9 @@ The initial state is the one-vertex tree with the walker at the root.  The criti
 \]
 The trajectory law is denoted by $\mathrm{tbrwTrajectory}(\rho,\nu)=\PP_{\rho,\nu}$.
 
-In the Lean development these definitions live in \lean{EJP.P25_EJP1460.Defs}:
-\lean{initialState}, \lean{grow}, \lean{movePMF}, \lean{stepPMF}, \lean{walkerDepth},
-\lean{treeHeight}, \lean{leafMean}, \lean{leafSecondMoment} and \lean{tbrwTrajectory}.
+In the Lean development these definitions live in \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean}{EJP.P25_EJP1460.Defs}:
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L92}{initialState}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L97}{grow}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L134}{movePMF}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L173}{stepPMF}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L54}{walkerDepth},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L58}{treeHeight}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L62}{leafMean}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L66}{leafSecondMoment} and \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L195}{tbrwTrajectory}.
 
 \begin{theorem}[Main results]\label{thm:main}
 Let $\nu$ be a probability measure on $\N$ with $\nu(0)<1$ and
@@ -108,10 +109,10 @@ $\E[\xi_1^2]<\infty$, and let $\rho=\rhoc=1+2\bnu$.
 \end{enumerate}
 \end{theorem}
 
-These are the theorems \lean{Question_1_5_tree_height} and
-\lean{Question_1_5_walker_depth} stated in \lean{Conjectures.lean} and proved as
-\lean{question_1_5_tree_height_proved} (in \lean{TBRWTreeHeight.lean}) and
-\lean{question_1_5_walker_depth_proved} (in \lean{TBRWWalkerDepthConclusion.lean}).
+These are the theorems \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean\#L69}{Question_1_5_tree_height} and
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean\#L57}{Question_1_5_walker_depth} stated in \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean}{Conjectures.lean} and proved as
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTreeHeight.lean\#L2327}{question_1_5_tree_height_proved} (in \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTreeHeight.lean}{TBRWTreeHeight.lean}) and
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthConclusion.lean\#L674}{question_1_5_walker_depth_proved} (in \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthConclusion.lean}{TBRWWalkerDepthConclusion.lean}).
 
 \begin{remark}[Scope and conventions]\label{rem:scope}
 \begin{enumerate}
@@ -127,15 +128,15 @@ These are the theorems \lean{Question_1_5_tree_height} and
   $h(T)+h(T)$ through the root (or through a deepest common ancestor).  Hence
   $\log\max(1,\mathrm{diam}(T_n))/\log n$ has the same exponent $1/2$ as
   $\log\max(1,|T_n|)/\log n$.  The Lean development uses the root distance
-  \lean{treeHeight}.
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L58}{treeHeight}.
 \item \emph{Almost sure versus in probability.}  At criticality the walk is null recurrent
   (Theorem~1.1 of \cite{EJP}), so it returns to the root infinitely often almost surely;
-  consequently \lean{walkerDepth} has no almost-sure two-sided $\sqrt n$-type lower bound
+  consequently \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L54}{walkerDepth} has no almost-sure two-sided $\sqrt n$-type lower bound
   and the walker-depth statement is formulated in probability.  The tree height is monotone
   in time, so the almost-sure exponent statement is available for it.
 \item \emph{Sharp forms.}  The sharper $\sqrt n$ statements
-  \lean{Question_1_5_tree_height_sqrt} and \lean{Question_1_5_walker_depth_sqrt} are
-  stated in \lean{Conjectures.lean} and remain open.  The results here give the
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean\#L91}{Question_1_5_tree_height_sqrt} and \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean\#L78}{Question_1_5_walker_depth_sqrt} are
+  stated in \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean}{Conjectures.lean} and remain open.  The results here give the
   logarithmic exponent $1/2$ only.
 \end{enumerate}
 \end{remark}
@@ -166,10 +167,10 @@ child of the current vertex.  Thus, when $k$ colours are present in addition to 
 $0$, the next draw picks the parent with probability $\rho/(\rho+k)$ and each child with
 probability $1/(\rho+k)$.
 
-In the Lean files \lean{UrnSpectral.lean} and \lean{UrnProcess.lean} the basic objects are
-\lean{UrnState}, \lean{urnWeight}, \lean{addColors}, \lean{urnStepPMF},
-\lean{urnTrajectory}, \lean{urnZeroTime}, \lean{urnColorsAtZeroTime},
-\lean{urnColorCount} and \lean{urnDrawCountAtZeroTime}.  Write $N_k$ for the number of
+In the Lean files \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnSpectral.lean}{UrnSpectral.lean} and \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean}{UrnProcess.lean} the basic objects are
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnSpectral.lean\#L450}{UrnState}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnSpectral.lean\#L463}{urnWeight}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L25}{addColors}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L116}{urnStepPMF},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L151}{urnTrajectory}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L169}{urnZeroTime}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L183}{urnColorsAtZeroTime},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L187}{urnColorCount} and \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L192}{urnDrawCountAtZeroTime}.  Write $N_k$ for the number of
 non-root colours present in the urn at the $k$-th draw of colour $0$, and $Y_k^i$ for the
 number of draws of colour $i$ by that time.  Conditional on
 $N_{\ell-1}<i\le N_\ell$, the random variable $Y_k^i$ is negative binomial with
@@ -180,8 +181,8 @@ $N_{\ell-1}<i\le N_\ell$, the random variable $Y_k^i$ is negative binomial with
   \qquad m\ge 0,
 \]
 with mean $(k-\ell+1)/\rho$.  This is Lemma~3.2 of \cite{EJP}; the Lean definition is
-\lean{urnYLaw} (with \lean{urnYLaw_apply}, \lean{urnYLaw_tsum} and
-\lean{urnYLaw_mean}).  The expected increments of the colour-count process are
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L223}{urnYLaw} (with \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L227}{urnYLaw_apply}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L233}{urnYLaw_tsum} and
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L238}{urnYLaw_mean}).  The expected increments of the colour-count process are
 \[
   \E[N_\ell-N_{\ell-1}]
     =\bnu\Bigl(\frac{\rho}{\rho-\bnu}\Bigr)^\ell,
@@ -189,18 +190,18 @@ with mean $(k-\ell+1)/\rho$.  This is Lemma~3.2 of \cite{EJP}; the Lean definiti
   \qquad
   \E[N_k]=\sum_{\ell=1}^{k}\E[N_\ell-N_{\ell-1}],
 \]
-formalized as \lean{urnDeltaNMean} and \lean{urnNMean}.
+formalized as \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L406}{urnDeltaNMean} and \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L410}{urnNMean}.
 
 Let $L_n(k)$ be the local time of colour $k$ up to the $n$-th draw of colour $0$ (i.e.\
 the number of draws of $k$ in the first $n$ exhaustive stages).  Lemma~3.3 and
 Proposition~3.4 of \cite{EJP} give the exact expectation and generating function.
-In the formalization, \lean{urn_expected_localTime_eq} proves
+In the formalization, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L5161}{urn_expected_localTime_eq} proves
 \[
   \int^{-}\sum_{\ell\in\{1,\dots,N_n\}}\mathbf 1_{\{Y_n^\ell=k\}}\,
     d\PP_{\mathrm{urn}}
   =\sum_{\ell=1}^{n}\PP(Y_n^\ell=k)\,\E[N_\ell-N_{\ell-1}],
 \]
-and \lean{urn_genFun_eq}, with its summability companion \lean{urn_genFun_summable},
+and \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L5278}{urn_genFun_eq}, with its summability companion \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L5264}{urn_genFun_summable},
 proves for $0<s<(\rho-\bnu)/\rho$
 \[
   \sum_{n\ge 0} s^n\,\E[L_n(k)]
@@ -219,41 +220,41 @@ Corollary~3.5 of \cite{EJP}: for $\bnu+1<\rho$,
   \sum_{i\ge 0}\rho^{-i}M_{i,k}
     \text{ is summable}.
 \]
-These are \lean{urnMatrixEntry}, \lean{urnMatrixEntry_eq_tsum},
-\lean{urnMatrix_left_eigenvector}, \lean{urnMatrixEntry_toReal_summable} and the
+These are \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnMatrix.lean\#L26}{urnMatrixEntry}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnMatrix.lean\#L34}{urnMatrixEntry_eq_tsum},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnMatrix.lean\#L282}{urnMatrix_left_eigenvector}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnMatrix.lean\#L270}{urnMatrixEntry_toReal_summable} and the
 $\mathbb R_{\ge0}\cup\{\infty\}$-valued version
-\lean{urnMatrix_left_eigenvector_ennreal} in \lean{UrnMatrix.lean}.  At criticality
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnMatrix.lean\#L355}{urnMatrix_left_eigenvector_ennreal} in \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnMatrix.lean}{UrnMatrix.lean}.  At criticality
 $\rho=1+2\bnu$ the eigenvalue is $1$, and $f(i)=\rho^{-i}$ is a left eigenvector of $M$.
 The normalized left eigenvector is
 \[
   \pi(i)=(1-\rho^{-1})\rho^{-i},\qquad i\ge0,
 \]
-which is a probability distribution when $\rho>1$; it is \lean{piInf} in
-\lean{TBRWTruncated.lean}.
+which is a probability distribution when $\rho>1$; it is \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L2704}{piInf} in
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean}{TBRWTruncated.lean}.
 
 \subsection{Branching process, coupling and recurrence}
 
-For an urn trajectory $x$, the \emph{offspring list} \lean{offspringList x i} of a
+For an urn trajectory $x$, the \emph{offspring list} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/BranchingProcess.lean\#L33}{offspringList x i} of a
 particle of type $i$ is the list of non-zero colour draw counts present at the $i$-th zero
 time (specifically, the draw counts of the colours in
-\lean{urnColorsAtZeroTime x i}).  The multitype branching process $Z$ is defined by
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L183}{urnColorsAtZeroTime x i}).  The multitype branching process $Z$ is defined by
 sampling independent offspring lists for the particles present at each generation; in
-Lean this is the kernel \lean{bpStepPMF} and trajectory law \lean{bpTrajectory} in
-\lean{BranchingProcess.lean}.  Its first moment is exact:
+Lean this is the kernel \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/BranchingProcess.lean\#L196}{bpStepPMF} and trajectory law \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/BranchingProcess.lean\#L203}{bpTrajectory} in
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/BranchingProcess.lean}{BranchingProcess.lean}.  Its first moment is exact:
 \[
   \E_i\bigl[\,\#\{j: Z_n(j)=k\}\,\bigr] = (M^n)_{i,k},
 \]
-proved as \lean{bpTrajectory_count_expectation}.  At criticality the process goes extinct
+proved as \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/BranchingProcess.lean\#L411}{bpTrajectory_count_expectation}.  At criticality the process goes extinct
 almost surely from every type when $\bnu>0$; this is
-\lean{critical_bp_ae_extinction}.
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/BranchingProcess.lean\#L1294}{critical_bp_ae_extinction}.
 
 The forward coupling uses an independent Ulam--Harris array of urn trajectories
-$U:\operatorname{List}\N\to\N\to(\mathrm{UrnState}\times\N)$ under \lean{urnArrayMeasure}, the infinite
+$U:\operatorname{List}\N\to\N\to(\mathrm{UrnState}\times\N)$ under \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L1567}{urnArrayMeasure}, the infinite
 product of $\PP_{\mathrm{urn}}$ over all addresses.  The deterministic simulator
-\lean{simTBRW} grows and moves the walker using the rows $U(w)$ of the array, and
-\lean{simBP U k d} produces the generation-$d$ list of the branching process started from
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L110}{simTBRW} grows and moves the walker using the rows $U(w)$ of the array, and
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L122}{simBP U k d} produces the generation-$d$ list of the branching process started from
 type $k$ using the same rows.  The forward-law identities (Proposition~2.7 of \cite{EJP})
-are \lean{simTBRW_law} and \lean{simBP_law}:
+are \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L4014}{simTBRW_law} and \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L2099}{simBP_law}:
 \[
 \begin{aligned}
   (\mathrm{urnArrayMeasure})_{\#} \mathrm{simTBRW}
@@ -265,24 +266,24 @@ are \lean{simTBRW_law} and \lean{simBP_law}:
 The walker traces the branching tree along its current spine: if the branching process
 from a type-$k$ particle is empty at generation $D$ and the walker has made fewer than $k$
 root loops by time $n$, then both the walker depth and the tree height at time $n$ are
-$<D$ (\lean{simTBRW_height_lt_of_simBP_eq_nil}).  Dually, a positive-type particle at
-depth $D$ in the simulated branching tree forces \lean{treeHeight} of the simulator to be at
-least $D$ (\lean{simBPTree_pos_type_treeHeight_ge}).  The paper's Theorem~1.1 (recurrence
-at the root) is formalized in \lean{TBRWCoupling.lean} in both the critical and the
+$<D$ (\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L1380}{simTBRW_height_lt_of_simBP_eq_nil}).  Dually, a positive-type particle at
+depth $D$ in the simulated branching tree forces \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L58}{treeHeight} of the simulator to be at
+least $D$ (\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L6127}{simBPTree_pos_type_treeHeight_ge}).  The paper's Theorem~1.1 (recurrence
+at the root) is formalized in \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean}{TBRWCoupling.lean} in both the critical and the
 supercritical-bias cases, and in a unified form: for $1+2\bnu\le\rho$ with $\bnu>0$,
-almost surely the root-loop count \lean{rootLoopCount} is unbounded
-(\lean{tbrwTrajectory_ae_rootLoopCount_unbounded_of_ge}).
+almost surely the root-loop count \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnSpectral.lean\#L43}{rootLoopCount} is unbounded
+(\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L4205}{tbrwTrajectory_ae_rootLoopCount_unbounded_of_ge}).
 
-For a trajectory $x$, \lean{rootLoopAt x i} means that the walker is at the root at both
-times $i$ and $i+1$; \lean{rootLoopCount x n} counts such crossings before time $n$ and
-\lean{rootLoopTime x k} is the first time the count reaches $k$.  For $v\ne0$, the edge
-local time \lean{edgeLocalTime x k v} counts descents from $v$ to its parent before the
+For a trajectory $x$, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnSpectral.lean\#L35}{rootLoopAt x i} means that the walker is at the root at both
+times $i$ and $i+1$; \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnSpectral.lean\#L43}{rootLoopCount x n} counts such crossings before time $n$ and
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnSpectral.lean\#L49}{rootLoopTime x k} is the first time the count reaches $k$.  For $v\ne0$, the edge
+local time \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnSpectral.lean\#L75}{edgeLocalTime x k v} counts descents from $v$ to its parent before the
 $k$-th root-loop time.  Proposition~2.7(c) of \cite{EJP} at the trajectory level is
-\lean{tbrwTrajectory_ae_localTime_identity}:
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnSpectral.lean\#L428}{tbrwTrajectory_ae_localTime_identity}:
 \[
   \tau_k=k+2\sum_{v\ne 0}L(v,k)\qquad\text{a.s.},
 \]
-where $\tau_k=\lean{rootLoopTime x k}$ and $L(v,k)=\lean{edgeLocalTime x k v}$.
+where $\tau_k=\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnSpectral.lean\#L49}{rootLoopTime x k}$ and $L(v,k)=\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnSpectral.lean\#L75}{edgeLocalTime x k v}$.
 
 \subsection{The survival probability and its upper bound}
 
@@ -291,49 +292,49 @@ For $d,i\ge0$ let
   s_d(i)=\PP_i(Z_d\ne\varnothing)
 \]
 be the probability that the branching process started from one type-$i$ particle is still
-alive at generation $d$; this is \lean{survReal ρ hρ ν d i} in
-\lean{TBRWSurvivalBounds.lean}.  The extinction probability at generation $d$ starting
+alive at generation $d$; this is \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean\#L178}{survReal ρ hρ ν d i} in
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean}{TBRWSurvivalBounds.lean}.  The extinction probability at generation $d$ starting
 from a state list $s=(i_1,\dots,i_m)$ factorizes:
 \[
   \mathrm{ext}_d(s)=\prod_{j=1}^m\bigl(1-s_d(i_j)\bigr),
 \]
-proved as \lean{extE_factor}.  Consequently the one-step recursion is
+proved as \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean\#L80}{extE_factor}.  Consequently the one-step recursion is
 \[
   s_{d+1}(i)
   =\sum_{L}\PP_i(\text{offspring list}=L)
      \Bigl(1-\prod_{k\in L}\bigl(1-s_d(k)\bigr)\Bigr),
 \]
-\lean{survReal_succ}.  Define the shortfall
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean\#L213}{survReal_succ}.  Define the shortfall
 \[
   \Delta_d(i)
   =\sum_L \PP_i(L)
      \Bigl(\sum_{k\in L}s_d(k)-\Bigl(1-\prod_{k\in L}(1-s_d(k))\Bigr)\Bigr),
 \]
-which is nonnegative (\lean{survShortfall_nonneg}) and satisfies
+which is nonnegative (\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean\#L502}{survShortfall_nonneg}) and satisfies
 \[
   s_{d+1}(i)+\Delta_d(i)=\sum_{k\ge0}M_{i,k}s_d(k)
 \]
-(\lean{survReal_succ_add_shortfall}).  Weighting by $\pi$ and using the critical left
+(\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean\#L435}{survReal_succ_add_shortfall}).  Weighting by $\pi$ and using the critical left
 eigenvector identity gives, for $q_d:=\sum_i\pi(i)s_d(i)$,
 \[
   q_d-q_{d+1}=\sum_i\pi(i)\Delta_d(i)
 \]
-(\lean{piSurv_sub_succ_eq_shortfall}).
+(\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean\#L635}{piSurv_sub_succ_eq_shortfall}).
 
 The key quadratic drop inequality is the epoch-splitting estimate
 \[
   s_{d+1}(m)^2\le \Delta_d(2m)\qquad(m\ge1),
 \]
-proved as \lean{survShortfall_2m_ge}.  Its proof decomposes the offspring list at the
+proved as \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean\#L4928}{survShortfall_2m_ge}.  Its proof decomposes the offspring list at the
 $m$-th draw of colour $0$ into two epochs, controls the difference between the survival
 probability at the split and the product of the two halves, and dominates the truncated
 horizon by a finite-horizon recursion using a weighted Chebyshev bound (the
-\lean{Afun}/\lean{Hfun} domination in \lean{TBRWSurvivalBounds.lean}).
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean\#L1988}{Afun}/\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean\#L1991}{Hfun} domination in \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean}{TBRWSurvivalBounds.lean}).
 
 Combining this quadratic drop with Cauchy--Schwarz and a reciprocal telescoping argument
-gives the critical survival upper bound; see \lean{piSurvReal_le_log_div_of_critical},
-\lean{survReal_le_log_div} and the type-monotonicity
-\lean{survReal_mono_type} in \lean{TBRWSurvivalBounds.lean}:
+gives the critical survival upper bound; see \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean\#L5064}{piSurvReal_le_log_div_of_critical},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean\#L5075}{survReal_le_log_div} and the type-monotonicity
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean\#L1493}{survReal_mono_type} in \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean}{TBRWSurvivalBounds.lean}:
 \begin{proposition}[Critical survival upper bound]\label{prop:surv-upper}
 Assume $\rho=\rhoc=1+2\bnu$ with $\bnu>0$ and $\nu$ with finite first moment.
 There is a constant $C>0$ such that for all $N\ge2$ and all $k\ge0$,
@@ -348,18 +349,18 @@ $\rho/(1+\bnu)<t<\sqrt\rho$ there is $C_t>0$ such that for all $D\ge2$ and $k\ge
   s_D(k)\le C_t\,t^k\,\frac{\log D}{D}.
 \]
 \end{proposition}
-The uniform type-weighted estimate is \lean{survReal_le_pow_mul_log_div}; its proof first
+The uniform type-weighted estimate is \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean\#L5282}{survReal_le_pow_mul_log_div}; its proof first
 establishes the tail $s_D(k)\le C_t t^k\log D/D$ by splitting the root-loop recursion and
 then observes that the ratio $s_D(k)/t^k$ is bounded using the contraction provided by
 $t<\sqrt\rho$.
 
-\subsection{The matching lower bound at type $1$}
+\subsection{The matching lower bound at type 1}
 
 The lower bound requires a truncation of the branching process.  For $K\ge0$, the
 type-truncated process $Z^{(K)}$ kills particles of type $>K$ and filters children of
-type $>K$; its step kernel and trajectory are \lean{bpStepPMFTrunc} and
-\lean{bpTrajectoryTrunc}, with expectation matrix \lean{urnMatrixTrunc} and power
-\lean{urnMatrixPowTrunc}.  The truncation level is chosen as
+type $>K$; its step kernel and trajectory are \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L358}{bpStepPMFTrunc} and
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L447}{bpTrajectoryTrunc}, with expectation matrix \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWLyapunov.lean\#L2150}{urnMatrixTrunc} and power
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWLyapunov.lean\#L2155}{urnMatrixPowTrunc}.  The truncation level is chosen as
 \[
   K=\lceil c\log d\rceil,\qquad c\log(\rho/t)>1,\qquad t\in(\rho/(1+\bnu),\sqrt\rho).
 \]
@@ -367,19 +368,19 @@ The analysis uses the row bound
 \[
   \sum_{k\ge0}(M^d)_{i,k}\le C t^i
 \]
-and the weighted Lyapunov statistics of \lean{TBRWLyapunov.lean}:
+and the weighted Lyapunov statistics of \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWLyapunov.lean}{TBRWLyapunov.lean}:
 \[
   A_w(r)=\sum_i w_i t^{d_i},\qquad
   B_w(r)=\sum_i w_i^2 (t^2)^{d_i},\qquad
   \Phi(r,c,A,B)=\rho^r\bigl((A-\kappa c)^2+k_1B+(c+a)^2\bigr).
 \]
-The stopping-time second-moment estimate is \lean{lintegral_urnWeightedA_sq_le} (with
-\lean{lyapunovPhi} and the measurability lemmas in the same file).  On the truncated
+The stopping-time second-moment estimate is \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWLyapunov.lean\#L2067}{lintegral_urnWeightedA_sq_le} (with
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWLyapunov.lean\#L114}{lyapunovPhi} and the measurability lemmas in the same file).  On the truncated
 process one proves successively:
 \begin{enumerate}
 \item a lower bound for the $\pi_K$-weighted first moment:
-  \lean{piKFirstMoment_ge_half} (eventual $\ge1/2$) and
-  \lean{eventually_d_mul_loss_le_quarter}, \lean{piKWeightedFirstMoment_ge_quarter}
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWLyapunov.lean\#L2682}{piKFirstMoment_ge_half} (eventual $\ge1/2$) and
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L2060}{eventually_d_mul_loss_le_quarter}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L2081}{piKWeightedFirstMoment_ge_quarter}
   (eventual $\ge1/4$);
 \item a second-moment envelope:\footnote{The Lean statements use $\mathbb R_{\ge0}\cup
   \{\infty\}$ and \lean{ENNReal.ofReal} for the constants; we suppress these guards in
@@ -390,25 +391,25 @@ process one proves successively:
     =O(d\log d),
   \]
   via the quadratic functional decomposition
-  \lean{bpStepFunc_cons}--\lean{bpStepFunc_le} and the row-mass telescoping
-  \lean{piKWeightedBound_le}--\lean{piKWeightedSecondMoment_le_dlogd};
-\item Paley--Zygmund, \lean{paleyZygmund_bpLength_piK} and
-  \lean{eventually_paleyZygmund_survival}, which gives eventually
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L642}{bpStepFunc_cons}--\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L720}{bpStepFunc_le} and the row-mass telescoping
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L1280}{piKWeightedBound_le}--\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L1441}{piKWeightedSecondMoment_le_dlogd};
+\item Paley--Zygmund, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L1568}{paleyZygmund_bpLength_piK} and
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L2177}{eventually_paleyZygmund_survival}, which gives eventually
   \[
     \frac{1}{16}\le
       \PP_{\pi_K}\bigl(Z_d^{(K)}\ne\varnothing\bigr)\,
       \E_{\pi_K}\bigl[|Z_d^{(K)}|^2\bigr];
   \]
 \item converting the second-moment upper bound into the explicit survival lower bound
-  \lean{eventually_survival_mul_dlogd_ge};
-\item truncation monotonicity: \lean{surv_trunc_dom_full} proves
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L2356}{eventually_survival_mul_dlogd_ge};
+\item truncation monotonicity: \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L2656}{surv_trunc_dom_full} proves
   $\PP_{\pi_K}(Z_d^{(K)}\ne\varnothing)\le\PP_{\pi}(Z_d\ne\varnothing)$ up to the
-  $\pi_K$-to-$\pi$ factor, and \lean{measureReal_trunc_le_two_mul_pi} gives the
+  $\pi_K$-to-$\pi$ factor, and \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L2825}{measureReal_trunc_le_two_mul_pi} gives the
   comparison with $\PP_{\pi}$; the resulting full mixture bound is
-  \lean{eventually_full_survival_mul_dlogd_ge} (and its non-empty variant
-  \lean{eventually_full_survival_nonempty_mul_dlogd_ge});
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L2892}{eventually_full_survival_mul_dlogd_ge} (and its non-empty variant
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L2965}{eventually_full_survival_nonempty_mul_dlogd_ge});
 \item transferring from the mixture to type $1$ by monotonicity in the type:
-  \lean{eventually_survReal_type_one_ge}.
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTypeGrowth.lean\#L679}{eventually_survReal_type_one_ge}.
 \end{enumerate}
 The resulting two-sided estimate is the following.
 
@@ -419,12 +420,12 @@ $\E[\xi^2]<\infty$.  There exists $c'>0$ such that eventually as $D\to\infty$,
   s_D(1)\ge \frac{c'}{D\log D}.
 \]
 \end{proposition}
-More explicitly, \lean{eventually_full_survival_mul_dlogd_ge} gives the constant
+More explicitly, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L2892}{eventually_full_survival_mul_dlogd_ge} gives the constant
 \[
   \frac{1}{32\cdot 3\bigl(1+C^2/(1-t^2/\rho)
     +C^2(2\max(1,\kappa^2)\,a^2)(c+2)\bigr)}
 \]
-for the full mixture, and \lean{eventually_survReal_type_one_ge} transfers it to $s_D(1)$.
+for the full mixture, and \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTypeGrowth.lean\#L679}{eventually_survReal_type_one_ge} transfers it to $s_D(1)$.
 
 Combining Proposition~\ref{prop:surv-upper} and Proposition~\ref{prop:surv-lower} gives
 the two-sided critical survival window
@@ -441,14 +442,14 @@ which is used in Sections~\ref{sec:height} and~\ref{sec:depth}.
 
 Consider the root urn trajectory $x=U([])$.  For $r\ge0$ put
 \[
-  C_r=\mathrm{colors}_r-1=\lean{colorC x r}\quad\text{(number of non-root colours)},
+  C_r=\mathrm{colors}_r-1=\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L42}{colorC x r}\quad\text{(number of non-root colours)},
 \]
 and for $t>0$
 \[
-  A_r(t)=\sum_{c=1}^{C_r}t^{Y_r^c}=\lean{colorA t x r},
+  A_r(t)=\sum_{c=1}^{C_r}t^{Y_r^c}=\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L45}{colorA t x r},
 \]
-where $Y_r^c=\lean{urnColorCount x r c}$ is the number of draws of colour $c$ during
-the first $r$ steps.  The event \lean{goodColor x R c1 r} says that the colour count stays
+where $Y_r^c=\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L187}{urnColorCount x r c}$ is the number of draws of colour $c$ during
+the first $r$ steps.  The event \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L433}{goodColor x R c1 r} says that the colour count stays
 above the linear lower envelope after time $R$:
 \[
   \mathrm{goodColor}(x,R,c_1,r)
@@ -456,33 +457,33 @@ above the linear lower envelope after time $R$:
 \]
 
 The first estimate is the upper-envelope Chebyshev bound
-\lean{colorC_upper_tail_le}: for $1\le R\le R_2$,
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L2899}{colorC_upper_tail_le}: for $1\le R\le R_2$,
 \[
   \PP\Bigl(\exists r\in[R,R_2],\ 3\bnu\, r<C_r\Bigr)
   \le \frac{8(\E[\xi^2]+\bnu^2)}{\bnu^2\,R}.
 \]
-For the lower envelope, \lean{colorC_lower_envelope_tail} uses the killed one-step
+For the lower envelope, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L1357}{colorC_lower_envelope_tail} uses the killed one-step
 inequality for $A_r(t)$ on the good event: if $R\le r$ and
 $c_1r\le C_r$ then
 \[
   \E\bigl[A_{r+1}(t)\,\mathbf 1_{\mathrm{good}(x,R,c_1,r)}\mid\mathcal F_r\bigr]
   \le \Bigl(1+\frac{t-1}{c_1r}\Bigr)\bigl(A_r(t)+\bnu\bigr);
 \]
-the script \lean{lintegral_colorA_succ_good_le} establishes this inequality.  Iterating it
+the script \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L447}{lintegral_colorA_succ_good_le} establishes this inequality.  Iterating it
 and using a geometric checkpoint argument gives, for any $B>0$, $q>1$, $c_1>0$ with
-$q c_1<\mu_B$ (where $\mu_B$ is the truncated mean \lean{pmfTruncMean ν B}), and
+$q c_1<\mu_B$ (where $\mu_B$ is the truncated mean \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/Lib/Probability/Concentration.lean\#L239}{pmfTruncMean ν B}), and
 for $N_0$ satisfying the growth and rate conditions,
 \[
   \PP\Bigl(\exists r\in[N_0,R_2]:\ C_r<c_1 r\Bigr)
   \le 2\exp\Bigl(-\frac{2(\mu_B-qc_1)^2}{B^2}N_0\Bigr).
 \]
 
-The stopping index \lean{urnStopIndex x M} is the first zero-time index $k$ at which at
-least $M$ colours with positive draw count have appeared in \lean{offspringList x k}
-(\lean{urnPosCount x k} counts these colours).  The tail estimate
-\lean{urnZeroTime_rootStopIndex_tail_le} states that, on the good-colour event
-\lean{goodColor x R0 c1 R2}, the probability that the stopping time
-$\mathrm{urnZeroTime}(x,\lean{urnStopIndex x M})$ exceeds $R_2$ is bounded by
+The stopping index \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L4232}{urnStopIndex x M} is the first zero-time index $k$ at which at
+least $M$ colours with positive draw count have appeared in \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/BranchingProcess.lean\#L33}{offspringList x k}
+(\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L4227}{urnPosCount x k} counts these colours).  The tail estimate
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L3682}{urnZeroTime_rootStopIndex_tail_le} states that, on the good-colour event
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L433}{goodColor x R0 c1 R2}, the probability that the stopping time
+$\mathrm{urnZeroTime}(x,\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L4232}{urnStopIndex x M})$ exceeds $R_2$ is bounded by
 \[
   \bigl(\tfrac78\bigr)^{R-S}(2)^{M-1}
   +\frac{8(\E[\xi^2]+\bnu^2)}{\bnu^2 R}
@@ -494,13 +495,13 @@ $2M\le c_1r$ and $\rho\le c_1 r$ on $[S,R)$.
 
 For dyadic times write
 \[
-  \lean{dyadicPow a j}=2^{\lfloor a j\rfloor},\qquad j\ge0.
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L4403}{dyadicPow a j}=2^{\lfloor a j\rfloor},\qquad j\ge0.
 \]
-The summability statements \lean{dyadic_rootLoopCount_tail_summable} and
-\lean{dyadic_simBP_rootStopIndex_nonempty_summable} (with the critical parameters
-$t,c_1$ produced by \lean{exists_critical_height_parameters}) show that the
+The summability statements \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L4821}{dyadic_rootLoopCount_tail_summable} and
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L5049}{dyadic_simBP_rootStopIndex_nonempty_summable} (with the critical parameters
+$t,c_1$ produced by \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L4780}{exists_critical_height_parameters}) show that the
 corresponding root-loop and branching-process tail probabilities are summable in $j$.
-Recall that \lean{exists_critical_height_parameters} supplies $t,c_1$ with
+Recall that \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L4780}{exists_critical_height_parameters} supplies $t,c_1$ with
 \[
   \frac{\rho}{1+\bnu}<t<1+\bnu,\qquad t^2<\rho,\qquad
   1\le t,\qquad 0<c_1,\qquad t-1<c_1<\bnu .
@@ -508,49 +509,49 @@ Recall that \lean{exists_critical_height_parameters} supplies $t,c_1$ with
 
 \subsection{The tree-height limit}
 
-The dyadic upper-tail summability is \lean{dyadic_height_tail_summable}: for every
+The dyadic upper-tail summability is \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L5726}{dyadic_height_tail_summable}: for every
 $\delta>0$,
 \[
-  \sum_{j\ge0}\PP\Bigl(\lean{treeHeight}(X_{2^j})
-    \ge \lean{dyadicPow}\Bigl(\tfrac12+4\delta,j\Bigr)\Bigr)<\infty .
+  \sum_{j\ge0}\PP\Bigl(\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L58}{treeHeight}(X_{2^j})
+    \ge \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L4403}{dyadicPow}\Bigl(\tfrac12+4\delta,j\Bigr)\Bigr)<\infty .
 \]
 Its proof combines the root-loop tail summability, the stopping-index estimates, and the
-pathwise implication \lean{simTBRW_height_lt_of_simBP_eq_nil}: if fewer than $k$ root
+pathwise implication \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L1380}{simTBRW_height_lt_of_simBP_eq_nil}: if fewer than $k$ root
 loops have occurred by time $n$ and the simulated branching process from the stopping
 index is empty at depth $D$, then the tree height at time $n$ is $<D$.  Borel--Cantelli
-then gives, almost surely, \lean{treeHeight} $<$
-\lean{dyadicPow} $(1/2+4\delta,j)$ for all large $j$.  Since the tree height is monotone
-in time and \lean{dyadicPow} grows like $2^{aj}$, the elementary conversion lemma
-\lean{eventually_heightLogRatio_le_of_dyadic} upgrades this to
+then gives, almost surely, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L58}{treeHeight} $<$
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L4403}{dyadicPow} $(1/2+4\delta,j)$ for all large $j$.  Since the tree height is monotone
+in time and \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L4403}{dyadicPow} grows like $2^{aj}$, the elementary conversion lemma
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L5834}{eventually_heightLogRatio_le_of_dyadic} upgrades this to
 \[
   \PP_{\rho,\nu}\text{-a.s.},\qquad
-  \limsup_{n\to\infty}\frac{\log\max(1,\lean{treeHeight}(X_n))}{\log n}
+  \limsup_{n\to\infty}\frac{\log\max(1,\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L58}{treeHeight}(X_n))}{\log n}
   \le \frac12+4\delta .
 \]
 Taking $\delta=\varepsilon/8$ and using the diagonal argument over a countable sequence
-of $\varepsilon$'s is \lean{tbrwTrajectory_ae_heightLogRatio_upper}.
+of $\varepsilon$'s is \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTreeHeight.lean\#L17}{tbrwTrajectory_ae_heightLogRatio_upper}.
 
 The matching lower bound uses the lower survival estimate of
 Proposition~\ref{prop:surv-lower}.  The private dyadic estimate
-\lean{dyadic_height_lower_tail_summable} proves
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTreeHeight.lean\#L2019}{dyadic_height_lower_tail_summable} proves
 \[
   \sum_{j\ge0}
-  \PP\Bigl(\lean{treeHeight}(X_{2^j})
-    <\lean{dyadicPow}\Bigl(\tfrac12-4\delta,j\Bigr)\Bigr)<\infty
+  \PP\Bigl(\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L58}{treeHeight}(X_{2^j})
+    <\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L4403}{dyadicPow}\Bigl(\tfrac12-4\delta,j\Bigr)\Bigr)<\infty
 \]
-using the pathwise implication \lean{simBPTree_pos_type_treeHeight_ge} and the
+using the pathwise implication \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L6127}{simBPTree_pos_type_treeHeight_ge} and the
 root-loop-time estimates; Borel--Cantelli and monotonicity give the lower half
 almost surely.  Combining the upper and lower halves yields
-\lean{question_1_5_tree_height_proved}, which is Theorem~\ref{thm:main}(a).
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTreeHeight.lean\#L2327}{question_1_5_tree_height_proved}, which is Theorem~\ref{thm:main}(a).
 
-As an immediate corollary, because $\lean{walkerDepth}\le\lean{treeHeight}$ implies
+As an immediate corollary, because $\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L54}{walkerDepth}\le\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L58}{treeHeight}$ implies
 \[
   \mathrm{depthLogRatio}(s,n)\le\mathrm{heightLogRatio}(s,n)\qquad(n>1)
 \]
-(\lean{depthLogRatio_le_heightLogRatio}), the upper half of Theorem~\ref{thm:main}(b)
+(\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTreeHeight.lean\#L2402}{depthLogRatio_le_heightLogRatio}), the upper half of Theorem~\ref{thm:main}(b)
 follows in probability from the almost-sure upper bound for tree height:
-\lean{tbrwTrajectory_tendsto_measureReal_depthLogRatio_upper} in \\
-\lean{TBRWWalkerDepthUpper.lean}.
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthUpper.lean\#L15}{tbrwTrajectory_tendsto_measureReal_depthLogRatio_upper} in \\
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthUpper.lean}{TBRWWalkerDepthUpper.lean}.
 
 \section{Walker depth lower bound via side-splitting and Fourier anti-concentration}
 \label{sec:depth}
@@ -567,16 +568,16 @@ multiplicity subtrees, and applies a uniform Fourier anti-concentration bound.
 
 For a root-child colour $c$ define
 \[
-  \lean{sideColor b c}:\iff c\bmod 2=
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSum.lean\#L22}{sideColor b c}:\iff c\bmod 2=
   \begin{cases}1,&b=\mathrm{true},\\ 0,&b=\mathrm{false}.\end{cases}
 \]
-An address $w$ lies in side $b$ (\lean{isSide b w}) if its first colour belongs to side
-$b$.  For an urn array $U$ and a valid trajectory, let \lean{rootVisitCount U n} be the
-number of visits to the root before time $n$, and let \lean{sideVisits U b n} count visits
-to vertices in side $b$.  For a side-bounded tree local-time sum, \lean{sideBpTotal U b m}
+An address $w$ lies in side $b$ (\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSide.lean\#L24}{isSide b w}) if its first colour belongs to side
+$b$.  For an urn array $U$ and a valid trajectory, let \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSum.lean\#L104}{rootVisitCount U n} be the
+number of visits to the root before time $n$, and let \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSum.lean\#L116}{sideVisits U b n} count visits
+to vertices in side $b$.  For a side-bounded tree local-time sum, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSum.lean\#L126}{sideBpTotal U b m}
 denotes the sum of the branching-process total progenies $\widetilde V$ over the active
 root children of side $b$ at the $m$-th root visit.  The deterministic identity
-\lean{sideVisits_eq_entry_add_bpTotal} states that whenever the walker is outside side
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSum.lean\#L312}{sideVisits_eq_entry_add_bpTotal} states that whenever the walker is outside side
 $b$ at time $n$,
 \[
 \begin{aligned}
@@ -586,22 +587,22 @@ $b$ at time $n$,
 \end{aligned}
 \]
 
-To control the time spent in a side, introduce the \lean{zeroSide b U} coupling: for every
-address in side $b$, replace its urn row by the constant zero urn \lean{constZeroUrn},
+To control the time spent in a side, introduce the \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWZeroSide.lean\#L27}{zeroSide b U} coupling: for every
+address in side $b$, replace its urn row by the constant zero urn \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWZeroSide.lean\#L23}{constZeroUrn},
 which always draws colour $0$ and adds no colours; all root rows and opposite-side rows
 are unchanged.  In the coupled simulator every side-$b$ excursion lasts exactly two
 steps, while the walker's trace outside side $b$ is unchanged up to the compressed clock.
-This is quantified by \lean{simTrace_zeroSide_correspond} and
-\lean{time_eq_zTime_add_two_sideBpTotal}:
+This is quantified by \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWZeroSide.lean\#L983}{simTrace_zeroSide_correspond} and
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWZeroSide.lean\#L1087}{time_eq_zTime_add_two_sideBpTotal}:
 \[
   n=\mathrm{zTime}(U,b,n)+2\,\mathrm{sideBpTotal}
     (U,b,\mathrm{rootVisitCount}(U,n)),
   \qquad \mathrm{zTime}(U,b,n)\le n.
 \]
-The candidate times \lean{candTimes b U n k H m_min} are those $t\le n$ at which the
+The candidate times \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWZeroSide.lean\#L1136}{candTimes b U n k H m_min} are those $t\le n$ at which the
 zero-side trajectory has fewer than $k$ root loops, walker depth $<H$, is outside side
 $b$, and has made at least $m_{\min}$ root visits.  Their cardinality is controlled in
-terms of the branching process by \lean{card_candTimes_le_bp}:
+terms of the branching process by \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWZeroSide.lean\#L1190}{card_candTimes_le_bp}:
 \[
   |\mathrm{candTimes}(b,U,n,k,H,m_{\min})|
   \le \mathbf 1_{\{k\ne0\}}
@@ -610,10 +611,10 @@ terms of the branching process by \lean{card_candTimes_le_bp}:
 
 \subsection{Many distinct side colours and bounded-multiplicity subtrees}
 
-For $x=U([])$ and $t\ge0$, let \lean{urnSeenSide b x t} be the set of non-zero colours
+For $x=U([])$ and $t\ge0$, let \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSeen.lean\#L22}{urnSeenSide b x t} be the set of non-zero colours
 of side $b$ that have been drawn by time $t$.  The weighted supermartingale estimate
-\lean{urnSeenSide_lt_tail_le} gives, under
-\lean{goodColor x R0 c1 R} with $S\le R$ and, for all
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSeen.lean\#L664}{urnSeenSide_lt_tail_le} gives, under
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L433}{goodColor x R0 c1 R} with $S\le R$ and, for all
 $r\in[S,R)$, $4M\le c_1 r$ and $\rho\le c_1 r$,
 \[
   \PP\Bigl(\mathrm{goodColor}(x,R_0,c_1,R)\ \wedge\
@@ -621,8 +622,8 @@ $r\in[S,R)$, $4M\le c_1 r$ and $\rho\le c_1 r$,
   \le 2^{M-1}\Bigl(\frac{15}{16}\Bigr)^{R-S}.
 \]
 This is the exponential growth of distinct side colours.  Given a good colour event, the
-pigeonhole extraction is formalized by \lean{card_boundedSideChildren_ge} and
-\lean{exists_injective_boundedSideChildren}: if $Y_0$ satisfies
+pigeonhole extraction is formalized by \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSeen.lean\#L819}{card_boundedSideChildren_ge} and
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSeen.lean\#L950}{exists_injective_boundedSideChildren}: if $Y_0$ satisfies
 $2\le c_0(Y_0+1)$ and $c_0m\le|\mathrm{urnSeenSide}(b,x,m)|$, then at least
 $(c_0/2)m$ side children have colour multiplicity at most $Y_0$; if
 $M\le(c_0/2)m$, there is an injection $c:\mathrm{Fin}(M)\to\N$ into the active side
@@ -630,8 +631,8 @@ colours at time $m$ with
 \[
   1\le \mathrm{urnColorCount}(x,m,c(j))\le Y_0 .
 \]
-The Lean lemma \lean{exists_boundedSideChildren_of_rootGood} packages this extraction for
-the root-good predicate \lean{depthRootGood}.
+The Lean lemma \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepth.lean\#L461}{exists_boundedSideChildren_of_rootGood} packages this extraction for
+the root-good predicate \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepth.lean\#L175}{depthRootGood}.
 
 \subsection{Uniform Fourier anti-concentration for the subtree local time}
 
@@ -639,7 +640,7 @@ For a branching trajectory $Z$, let
 \[
   \cVar(Z)=\sum_{d\ge1}|Z_d|\in\Z
 \]
-be the total progeny/local time (\lean{bpTotalSum} in \lean{TBRWVolumeTransfer.lean};
+be the total progeny/local time (\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWVolumeTransfer.lean\#L42}{bpTotalSum} in \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWVolumeTransfer.lean}{TBRWVolumeTransfer.lean};
 set to $0$ on non-extinct trajectories).  For $1\le y\le Y_0$ write
 \[
   \varphi_y(\theta)=\E_y\bigl[e^{i\theta\cVar}\bigr],\qquad \theta\in[-\pi,\pi].
@@ -647,23 +648,23 @@ set to $0$ on non-extinct trajectories).  For $1\le y\le Y_0$ write
 The two key tail estimates are:
 \begin{itemize}
 \item \emph{Window lower bound and upper tail.}
-  \lean{eventually_bpTotalSum_window_ge_uniform} proves that for every fixed $Y_0$ there
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWVolumeTransfer.lean\#L539}{eventually_bpTotalSum_window_ge_uniform} proves that for every fixed $Y_0$ there
   exist $c',c_4>0$ such that eventually, for all $1\le y\le Y_0$,
   \[
     \PP_y\Bigl(c'\frac{D^2}{\log D}\le\cVar\le D^2(\log D)^5\Bigr)
     \ge \frac{c_4}{D\log D}.
   \]
   The first-moment and second-moment estimates behind it are uniform in
-  $1\le y\le Y_0$: \lean{eventually_posRowMassFull_ge_all_type},
-  \lean{eventually_all_type_bpPosVolume_first_moment_ge} and
-  \lean{eventually_bpPosVolume_sq_le_uniform_type}; the truncated window is
-  \lean{eventually_bpPosHalfVolume_window_ge_uniform}, and the passage to the full
-  process uses pathwise sublist domination \lean{truncated_bpPosHalfVolume_ge_le_bpTotalSum_ge}.
+  $1\le y\le Y_0$: \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWVolumeWindow.lean\#L561}{eventually_posRowMassFull_ge_all_type},
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWVolumeWindow.lean\#L678}{eventually_all_type_bpPosVolume_first_moment_ge} and
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWVolumeWindow.lean\#L818}{eventually_bpPosVolume_sq_le_uniform_type}; the truncated window is
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWVolumeWindow.lean\#L1508}{eventually_bpPosHalfVolume_window_ge_uniform}, and the passage to the full
+  process uses pathwise sublist domination \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWVolumeTransfer.lean\#L370}{truncated_bpPosHalfVolume_ge_le_bpTotalSum_ge}.
   The deterministic three-range moment-to-window lemma is
-  \lean{measureReal_window_ge_of_moments_surv}: if $X\ge0$ on a probability space,
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWVolumeWindow.lean\#L49}{measureReal_window_ge_of_moments_surv}: if $X\ge0$ on a probability space,
   $a\le\E[X]$, $\E[X^2]\le b$, $\PP(X>0)\le s$, $0<L\le U$, $Ls\le a/4$ and $4b\le aU$,
   then $\PP(L\le X\le U)\ge a/(2U)$.
-\item \emph{Uniform upper tail.}  \lean{eventually_bpTotalSum_tail_small} proves that
+\item \emph{Uniform upper tail.}  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCharFunDecay.lean\#L38}{eventually_bpTotalSum_tail_small} proves that
   for every $c_{\mathrm{low}}>0$ there is $C_{\mathrm{tail}}>0$ such that eventually,
   uniformly for $1\le y\le Y_0$,
   \[
@@ -672,8 +673,8 @@ The two key tail estimates are:
   \]
 \end{itemize}
 
-Aperiodicity is provided by \lean{bpTotalSum_aperiodicity_bound} in
-\lean{TBRWAperiodicity.lean}: for $\nu(0)<1$, $Y_0\ge1$ and any
+Aperiodicity is provided by \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWAperiodicity.lean\#L554}{bpTotalSum_aperiodicity_bound} in
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWAperiodicity.lean}{TBRWAperiodicity.lean}: for $\nu(0)<1$, $Y_0\ge1$ and any
 $\theta_a\in(0,\pi]$ there exists $c_6>0$ such that for every $1\le y\le Y_0$ and every
 $\theta$ with $\theta_a\le|\theta|\le\pi$,
 \[
@@ -683,16 +684,16 @@ The proof constructs positive-probability branching trajectories with $\cVar=0$ 
 $\cVar=1$ using explicit urn cylinder events and applies the two-copy Fourier identity.
 
 Combining the window lower bound with the upper tail via the generic Fourier lemma
-\lean{small_theta_charFun_decay_of_window} yields the uniform small-$\theta$ decay
-\lean{bpTotalSum_charFun_small_theta_decay}: there exist $\theta_0,c_5>0$ such that for
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/Lib/Probability/Fourier.lean\#L597}{small_theta_charFun_decay_of_window} yields the uniform small-$\theta$ decay
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCharFunDecay.lean\#L156}{bpTotalSum_charFun_small_theta_decay}: there exist $\theta_0,c_5>0$ such that for
 all $1\le y\le Y_0$ and $0<\theta\le\theta_0$,
 \[
   1-|\varphi_y(\theta)|^2
   \ge c_5\,\frac{\sqrt{\theta}}{(-\log\theta)^{12}} .
 \]
-Finally \lean{bpTotalSum_product_charFun_integral_bound} (from
-\lean{TBRWProductFourier.lean}, using the abstract product lemma
-\lean{product_charFun_integral_bound} in \lean{EJP.Lib.Probability.Fourier}) gives
+Finally \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWProductFourier.lean\#L33}{bpTotalSum_product_charFun_integral_bound} (from
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWProductFourier.lean}{TBRWProductFourier.lean}, using the abstract product lemma
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/Lib/Probability/Fourier.lean\#L939}{product_charFun_integral_bound} in \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/Lib/Probability/Fourier.lean}{EJP.Lib.Probability.Fourier}) gives
 constants $C_{\mathrm{int}}>0$ and $M_0\ge1$ such that for all $M\ge M_0$ and all
 $y_1,\dots,y_M\in\{1,\dots,Y_0\}$,
 \[
@@ -718,18 +719,18 @@ integer $a$,
 \[
   \PP\bigl(S_m(b)=a\bigr)\le B .
 \]
-This is formalized as \lean{sideBpTotalFromRoot_atom_le} (on the non-root array with fixed
-root row) and \lean{sideBpTotalFromSideRows_atom_le} (on the side-row boundary).  The
-lemma \lean{measureReal_side_atom_inter_le} integrates over the root row and the
+This is formalized as \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideProbability.lean\#L649}{sideBpTotalFromRoot_atom_le} (on the non-root array with fixed
+root row) and \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideProbability.lean\#L951}{sideBpTotalFromSideRows_atom_le} (on the side-row boundary).  The
+lemma \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideProbability.lean\#L1330}{measureReal_side_atom_inter_le} integrates over the root row and the
 opposite-side rows, using the injection extracted on the root-good event, to control the
 probability of the side event.
 
-The fixed-$n$ union bound in \lean{TBRWWalkerDepth.lean} and
-\lean{TBRWWalkerDepthFinal.lean} has two layers.  First, \lean{depth_side_union_le}
+The fixed-$n$ union bound in \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepth.lean}{TBRWWalkerDepth.lean} and
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthFinal.lean}{TBRWWalkerDepthFinal.lean} has two layers.  First, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepth.lean\#L587}{depth_side_union_le}
 bounds the probability of the bad depth event by the sum of the bad-root terms (failure
-of \lean{goodColor}, failure of the stopping-index bound, too few seen side colours)
+of \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L433}{goodColor}, failure of the stopping-index bound, too few seen side colours)
 plus $B_{\mathrm{real}}$ times an expected candidate-time count.  The latter is
-estimated by \lean{lintegral_candTimes_good_le}:
+estimated by \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepth.lean\#L1076}{lintegral_candTimes_good_le}:
 \[
 \begin{aligned}
   \int^{-}\mathbf 1_{\mathrm{depthRootGood}}\,
@@ -739,16 +740,16 @@ estimated by \lean{lintegral_candTimes_good_le}:
 \end{aligned}
 \]
 Combining with the side-seen tails gives the concrete fixed-$n$ estimate
-\lean{depth_side_union_le_concrete}.  The latter is then instantiated at dyadic scales in
-\lean{tbrwTrajectory_tendsto_measureReal_depthLogRatio_lower} and
-\lean{question_1_5_walker_depth_proved}: for $j$ large set
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthFinal.lean\#L764}{depth_side_union_le_concrete}.  The latter is then instantiated at dyadic scales in
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthConclusion.lean\#L50}{tbrwTrajectory_tendsto_measureReal_depthLogRatio_lower} and
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthConclusion.lean\#L674}{question_1_5_walker_depth_proved}: for $j$ large set
 \[
-  M_{\mathrm{low}}=\lean{dyadicPow}\Bigl(\tfrac12-2\delta,j\Bigr),\quad
+  M_{\mathrm{low}}=\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L4403}{dyadicPow}\Bigl(\tfrac12-2\delta,j\Bigr),\quad
   M_{\mathrm{card}}=\Bigl\lfloor\frac{c_{\mathrm{side}}}{2}M_{\mathrm{low}}\Bigr\rfloor,\quad
-  H=4\,\lean{dyadicPow}\Bigl(\tfrac12-16\delta,j\Bigr),
+  H=4\,\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L4403}{dyadicPow}\Bigl(\tfrac12-16\delta,j\Bigr),
 \]
 \[
-  R_2=\lean{dyadicPow}\Bigl(\tfrac12+3\delta,j+1\Bigr),\qquad
+  R_2=\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L4403}{dyadicPow}\Bigl(\tfrac12+3\delta,j+1\Bigr),\qquad
   R_0=\lfloor c_0R(j+1)\rfloor+1,
 \]
 with $\delta=\varepsilon/16$.  The union bound over the dyadic block
@@ -756,24 +757,24 @@ $[2^j,2^{j+1})$ decomposes into:
 \begin{enumerate}
 \item failure of the valid urn array (measure $0$);
 \item bad root-urn events: failure of the lower/upper colour envelopes
-  (\lean{colorC_lower_envelope_tail}, \lean{colorC_upper_tail_le}) and failure of the
-  stopping-index bound (\lean{urnZeroTime_rootStopIndex_tail_le});
+  (\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L1357}{colorC_lower_envelope_tail}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L2899}{colorC_upper_tail_le}) and failure of the
+  stopping-index bound (\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L3682}{urnZeroTime_rootStopIndex_tail_le});
 \item bad side-seen events for the two sides\,
-  (\lean{sideSeen_bad_measure_le}, using \lean{urnSeenSide_lt_tail_le});
-\item the few-visits event \lean{few_visits_bad_measure_le};
+  (\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthFinal.lean\#L237}{sideSeen_bad_measure_le}, using \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSeen.lean\#L664}{urnSeenSide_lt_tail_le});
+\item the few-visits event \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthFinal.lean\#L849}{few_visits_bad_measure_le};
 \item the branching-process upper tail for types above the cutoff
-  (\lean{eventually_chebyshev_iid_bpPosVolume});
-\item the side-splitting event (\lean{depth_side_union_le_concrete}), multiplied by the
+  (\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTypeGrowth.lean\#L3514}{eventually_chebyshev_iid_bpPosVolume});
+\item the side-splitting event (\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthFinal.lean\#L764}{depth_side_union_le_concrete}), multiplied by the
   product Fourier bound.
 \end{enumerate}
 Each summand tends to zero along $j\to\infty$; the Fourier/main term is controlled by
-\lean{main_term_tendsto_zero}, using $(\log M_{\mathrm{card}})^{26}/M_{\mathrm{card}}^2$
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthFinal.lean\#L944}{main_term_tendsto_zero}, using $(\log M_{\mathrm{card}})^{26}/M_{\mathrm{card}}^2$
 with $M_{\mathrm{card}}\asymp n^{1/2-2\delta}$ and the polynomial growth of $H$,
 $R_2$, and the Chebyshev mass constant.  Finally the dyadic estimate is extended from
 $2^j$ to all $n\in[2^j,2^{j+1})$ by the dyadic squeeze in
-\lean{tbrwTrajectory_tendsto_measureReal_depthLogRatio_lower}.  Combining this lower
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthConclusion.lean\#L50}{tbrwTrajectory_tendsto_measureReal_depthLogRatio_lower}.  Combining this lower
 bound with the upper half from Section~\ref{sec:height} yields
-\lean{question_1_5_walker_depth_proved}, i.e.\ Theorem~\ref{thm:main}(b).
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthConclusion.lean\#L674}{question_1_5_walker_depth_proved}, i.e.\ Theorem~\ref{thm:main}(b).
 
 \section*{Note on formalization}
 \begingroup\raggedright
@@ -788,9 +789,9 @@ and the reusable probability library in
 The definitions live in
 \codelink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean}{Defs.lean};
 the two headline declarations are
-\codelink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTreeHeight.lean}{question\_1\_5\_tree\_height\_proved}
+\codelink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTreeHeight.lean\#L2327}{question\_1\_5\_tree\_height\_proved}
 and
-\codelink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthConclusion.lean}{question\_1\_5\_walker\_depth\_proved}.
+\codelink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthConclusion.lean\#L674}{question\_1\_5\_walker\_depth\_proved}.
 Table~\ref{tab:map} maps the principal results of this note to declarations in the
 repository.
 
@@ -809,128 +810,128 @@ Result & Lean declarations and files\\
 \bottomrule
 \endfoot
 TBRW definitions and transition kernel &
-\lean{initialState}, \lean{grow}, \lean{movePMF}, \lean{stepPMF}, \lean{walkerDepth},
-\lean{treeHeight}, \lean{leafMean}, \lean{leafSecondMoment}, \lean{tbrwTrajectory}\newline
-\textit{Files:} \lean{Defs.lean}\\
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L92}{initialState}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L97}{grow}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L134}{movePMF}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L173}{stepPMF}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L54}{walkerDepth},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L58}{treeHeight}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L62}{leafMean}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L66}{leafSecondMoment}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L195}{tbrwTrajectory}\newline
+\textit{Files:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean}{Defs.lean}\\
 \addlinespace
 Question statements and sharp companions &
-\lean{Question_1_5_tree_height}, \lean{Question_1_5_walker_depth},
-\lean{Question_1_5_tree_height_sqrt}, \lean{Question_1_5_walker_depth_sqrt}\newline
-\textit{Files:} \lean{Conjectures.lean}\\
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean\#L69}{Question_1_5_tree_height}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean\#L57}{Question_1_5_walker_depth},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean\#L91}{Question_1_5_tree_height_sqrt}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean\#L78}{Question_1_5_walker_depth_sqrt}\newline
+\textit{Files:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean}{Conjectures.lean}\\
 \addlinespace
 Lemma~3.2 (Eq.~14), Lemma~3.3, Proposition~3.4 &
-\lean{urnYLaw}, \lean{urnDeltaNMean}, \lean{urn_expected_localTime_eq},
-\lean{urn_genFun_eq}, \lean{urn_genFun_summable}\newline
-\textit{Files:} \lean{UrnProcess.lean}\\
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L223}{urnYLaw}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L406}{urnDeltaNMean}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L5161}{urn_expected_localTime_eq},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L5278}{urn_genFun_eq}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L5264}{urn_genFun_summable}\newline
+\textit{Files:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean}{UrnProcess.lean}\\
 \addlinespace
 Expectation matrix and Corollary~3.5 &
-\lean{urnMatrixEntry}, \lean{urnMatrix_left_eigenvector},
-\lean{urnMatrixEntry_toReal_summable}, \lean{urnMatrix_left_eigenvector_ennreal}\newline
-\textit{Files:} \lean{UrnMatrix.lean}\\
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnMatrix.lean\#L26}{urnMatrixEntry}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnMatrix.lean\#L282}{urnMatrix_left_eigenvector},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnMatrix.lean\#L270}{urnMatrixEntry_toReal_summable}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnMatrix.lean\#L355}{urnMatrix_left_eigenvector_ennreal}\newline
+\textit{Files:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnMatrix.lean}{UrnMatrix.lean}\\
 \addlinespace
 Proposition~2.7(c), root loops and local times &
-\lean{rootLoopAt}, \lean{rootLoopCount}, \lean{rootLoopTime},
-\lean{edgeLocalTime}, \lean{tbrwTrajectory_ae_localTime_identity}\newline
-\textit{Files:} \lean{UrnSpectral.lean}\\
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnSpectral.lean\#L35}{rootLoopAt}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnSpectral.lean\#L43}{rootLoopCount}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnSpectral.lean\#L49}{rootLoopTime},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnSpectral.lean\#L75}{edgeLocalTime}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnSpectral.lean\#L428}{tbrwTrajectory_ae_localTime_identity}\newline
+\textit{Files:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnSpectral.lean}{UrnSpectral.lean}\\
 \addlinespace
 Branching process and critical extinction &
-\lean{bpStepPMF}, \lean{bpTrajectory}, \lean{bpTrajectory_count_expectation},
-\lean{critical_bp_ae_extinction}\newline
-\textit{Files:} \lean{BranchingProcess.lean}\\
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/BranchingProcess.lean\#L196}{bpStepPMF}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/BranchingProcess.lean\#L203}{bpTrajectory}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/BranchingProcess.lean\#L411}{bpTrajectory_count_expectation},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/BranchingProcess.lean\#L1294}{critical_bp_ae_extinction}\newline
+\textit{Files:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/BranchingProcess.lean}{BranchingProcess.lean}\\
 \addlinespace
 Independent-urns coupling, Proposition~2.7, Theorem~1.1 &
-\lean{urnArrayMeasure}, \lean{simTBRW}, \lean{simBP}, \lean{simTBRW_law},
-\lean{simBP_law}, \lean{simTBRW_height_lt_of_simBP_eq_nil},
-\lean{simBPTree_pos_type_treeHeight_ge}\newline
-\textit{Files:} \lean{TBRWCoupling.lean}\\
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L1567}{urnArrayMeasure}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L110}{simTBRW}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L122}{simBP}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L4014}{simTBRW_law},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L2099}{simBP_law}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L1380}{simTBRW_height_lt_of_simBP_eq_nil},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L6127}{simBPTree_pos_type_treeHeight_ge}\newline
+\textit{Files:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean}{TBRWCoupling.lean}\\
 \addlinespace
 Survival upper bound (Proposition~\ref{prop:surv-upper}) &
-\lean{survReal}, \lean{survShortfall_2m_ge}, \lean{survReal_succ_add_shortfall},
-\lean{piSurvReal_le_log_div_of_critical}, \lean{survReal_le_log_div},
-\lean{survReal_le_pow_mul_log_div}\newline
-\textit{Files:} \lean{TBRWSurvivalBounds.lean}\\
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean\#L178}{survReal}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean\#L4928}{survShortfall_2m_ge}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean\#L435}{survReal_succ_add_shortfall},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean\#L5064}{piSurvReal_le_log_div_of_critical}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean\#L5075}{survReal_le_log_div},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean\#L5282}{survReal_le_pow_mul_log_div}\newline
+\textit{Files:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSurvivalBounds.lean}{TBRWSurvivalBounds.lean}\\
 \addlinespace
 Truncated Lyapunov and survival lower bound &
-\lean{bpTrajectoryTrunc}, \lean{piInf}, \lean{piKFirstMoment_ge_half},
-\lean{piKWeightedSecondMoment_le_dlogd}, \lean{paleyZygmund_bpLength_piK},
-\lean{eventually_survival_mul_dlogd_ge},
-\lean{eventually_full_survival_mul_dlogd_ge},
-\lean{statA}, \lean{statB}, \lean{lyapunovPhi}, \lean{lintegral_urnWeightedA_sq_le}\newline
-\textit{Files:} \lean{TBRWTruncated.lean}, \lean{TBRWLyapunov.lean}\\
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L447}{bpTrajectoryTrunc}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L2704}{piInf}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWLyapunov.lean\#L2682}{piKFirstMoment_ge_half},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L1441}{piKWeightedSecondMoment_le_dlogd}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L1568}{paleyZygmund_bpLength_piK},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L2356}{eventually_survival_mul_dlogd_ge},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean\#L2892}{eventually_full_survival_mul_dlogd_ge},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWLyapunov.lean\#L31}{statA}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWLyapunov.lean\#L35}{statB}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWLyapunov.lean\#L114}{lyapunovPhi}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWLyapunov.lean\#L2067}{lintegral_urnWeightedA_sq_le}\newline
+\textit{Files:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTruncated.lean}{TBRWTruncated.lean}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWLyapunov.lean}{TBRWLyapunov.lean}\\
 \addlinespace
 Type-$1$ survival lower bound (Proposition~\ref{prop:surv-lower}) &
-\lean{eventually_type_one_second_moment_le}, \lean{eventually_survReal_type_one_ge}\newline
-\textit{Files:} \lean{TBRWTypeGrowth.lean}\\
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTypeGrowth.lean\#L540}{eventually_type_one_second_moment_le}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTypeGrowth.lean\#L679}{eventually_survReal_type_one_ge}\newline
+\textit{Files:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTypeGrowth.lean}{TBRWTypeGrowth.lean}\\
 \addlinespace
 Root-urn envelopes and dyadic tails &
-\lean{colorC}, \lean{colorA}, \lean{goodColor}, \lean{colorC_lower_envelope_tail},
-\lean{colorC_upper_tail_le}, \lean{urnZeroTime_rootStopIndex_tail_le},
-\lean{dyadicPow}, \lean{dyadic_rootLoopCount_tail_summable},
-\lean{dyadic_height_tail_summable}, \lean{eventually_heightLogRatio_le_of_dyadic}\newline
-\textit{Files:} \lean{TBRWRootUrnEnvelopes.lean}\\
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L42}{colorC}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L45}{colorA}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L433}{goodColor}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L1357}{colorC_lower_envelope_tail},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L2899}{colorC_upper_tail_le}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L3682}{urnZeroTime_rootStopIndex_tail_le},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L4403}{dyadicPow}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L4821}{dyadic_rootLoopCount_tail_summable},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L5726}{dyadic_height_tail_summable}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L5834}{eventually_heightLogRatio_le_of_dyadic}\newline
+\textit{Files:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean}{TBRWRootUrnEnvelopes.lean}\\
 \addlinespace
 Tree-height exponent (Theorem~\ref{thm:main}(a)) &
-\lean{tbrwTrajectory_ae_heightLogRatio_upper},
-\lean{dyadic_height_lower_tail_summable} (private),
-\lean{question_1_5_tree_height_proved}\newline
-\textit{Files:} \lean{TBRWTreeHeight.lean}\\
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTreeHeight.lean\#L17}{tbrwTrajectory_ae_heightLogRatio_upper},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTreeHeight.lean\#L2019}{dyadic_height_lower_tail_summable} (private),
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTreeHeight.lean\#L2327}{question_1_5_tree_height_proved}\newline
+\textit{Files:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTreeHeight.lean}{TBRWTreeHeight.lean}\\
 \addlinespace
 Walker-depth upper half &
-\lean{tbrwTrajectory_tendsto_measureReal_depthLogRatio_upper}\newline
-\textit{Files:} \lean{TBRWWalkerDepthUpper.lean}\\
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthUpper.lean\#L15}{tbrwTrajectory_tendsto_measureReal_depthLogRatio_upper}\newline
+\textit{Files:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthUpper.lean}{TBRWWalkerDepthUpper.lean}\\
 \addlinespace
 Even/odd side split and zero-side coupling &
-\lean{sideColor}, \lean{isSide}, \lean{sideVisits_eq_entry_add_bpTotal},
-\lean{zeroSide}, \lean{simTrace_zeroSide_correspond},
-\lean{time_eq_zTime_add_two_sideBpTotal}, \lean{candTimes},
-\lean{card_candTimes_le_bp}\newline
-\textit{Files:} \lean{TBRWSide.lean}, \lean{TBRWSideSum.lean}, \lean{TBRWZeroSide.lean}\\
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSum.lean\#L22}{sideColor}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSide.lean\#L24}{isSide}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSum.lean\#L312}{sideVisits_eq_entry_add_bpTotal},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWZeroSide.lean\#L27}{zeroSide}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWZeroSide.lean\#L983}{simTrace_zeroSide_correspond},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWZeroSide.lean\#L1087}{time_eq_zTime_add_two_sideBpTotal}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWZeroSide.lean\#L1136}{candTimes},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWZeroSide.lean\#L1190}{card_candTimes_le_bp}\newline
+\textit{Files:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSide.lean}{TBRWSide.lean}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSum.lean}{TBRWSideSum.lean}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWZeroSide.lean}{TBRWZeroSide.lean}\\
 \addlinespace
 Many side colours and bounded side children &
-\lean{urnSeenSide}, \lean{urnSeenSide_lt_tail_le}, \lean{card_boundedSideChildren_ge},
-\lean{exists_injective_boundedSideChildren},
-\lean{exists_boundedSideChildren_of_rootGood}\newline
-\textit{Files:} \lean{TBRWSideSeen.lean}, \lean{TBRWWalkerDepth.lean}\\
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSeen.lean\#L22}{urnSeenSide}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSeen.lean\#L664}{urnSeenSide_lt_tail_le}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSeen.lean\#L819}{card_boundedSideChildren_ge},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSeen.lean\#L950}{exists_injective_boundedSideChildren},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepth.lean\#L461}{exists_boundedSideChildren_of_rootGood}\newline
+\textit{Files:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSeen.lean}{TBRWSideSeen.lean}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepth.lean}{TBRWWalkerDepth.lean}\\
 \addlinespace
 Window, tail, aperiodicity and Fourier decay &
-\lean{measureReal_window_ge_of_moments_surv},
-\lean{eventually_bpPosHalfVolume_window_ge_uniform},
-\lean{eventually_bpTotalSum_window_ge_uniform},
-\lean{eventually_bpTotalSum_tail_small},
-\lean{bpTotalSum_charFun_small_theta_decay},
-\lean{bpTotalSum_aperiodicity_bound},
-\lean{bpTotalSum_product_charFun_integral_bound}\newline
-\textit{Files:} \lean{TBRWVolumeWindow.lean}, \lean{TBRWVolumeTransfer.lean},
-\lean{TBRWCharFunDecay.lean}, \lean{TBRWAperiodicity.lean},
-\lean{TBRWProductFourier.lean}\\
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWVolumeWindow.lean\#L49}{measureReal_window_ge_of_moments_surv},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWVolumeWindow.lean\#L1508}{eventually_bpPosHalfVolume_window_ge_uniform},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWVolumeTransfer.lean\#L539}{eventually_bpTotalSum_window_ge_uniform},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCharFunDecay.lean\#L38}{eventually_bpTotalSum_tail_small},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCharFunDecay.lean\#L156}{bpTotalSum_charFun_small_theta_decay},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWAperiodicity.lean\#L554}{bpTotalSum_aperiodicity_bound},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWProductFourier.lean\#L33}{bpTotalSum_product_charFun_integral_bound}\newline
+\textit{Files:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWVolumeWindow.lean}{TBRWVolumeWindow.lean}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWVolumeTransfer.lean}{TBRWVolumeTransfer.lean},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCharFunDecay.lean}{TBRWCharFunDecay.lean}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWAperiodicity.lean}{TBRWAperiodicity.lean},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWProductFourier.lean}{TBRWProductFourier.lean}\\
 \addlinespace
 Side atom bounds and fixed-time union bound &
-\lean{sideBpTotalFromRoot_atom_le}, \lean{sideBpTotalFromSideRows_atom_le},
-\lean{measureReal_side_atom_inter_le}, \lean{depth_side_union_le},
-\lean{lintegral_candTimes_good_le}, \lean{depth_side_union_le_concrete},
-\lean{few_visits_bad_measure_le}, \lean{main_term_tendsto_zero}\newline
-\textit{Files:} \lean{TBRWSideProbability.lean}, \lean{TBRWWalkerDepth.lean},
-\lean{TBRWWalkerDepthFinal.lean}\\
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideProbability.lean\#L649}{sideBpTotalFromRoot_atom_le}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideProbability.lean\#L951}{sideBpTotalFromSideRows_atom_le},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideProbability.lean\#L1330}{measureReal_side_atom_inter_le}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepth.lean\#L587}{depth_side_union_le},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepth.lean\#L1076}{lintegral_candTimes_good_le}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthFinal.lean\#L764}{depth_side_union_le_concrete},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthFinal.lean\#L849}{few_visits_bad_measure_le}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthFinal.lean\#L944}{main_term_tendsto_zero}\newline
+\textit{Files:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideProbability.lean}{TBRWSideProbability.lean}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepth.lean}{TBRWWalkerDepth.lean},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthFinal.lean}{TBRWWalkerDepthFinal.lean}\\
 \addlinespace
 Walker-depth lower bound and Theorem~\ref{thm:main}(b) &
-\lean{tbrwTrajectory_tendsto_measureReal_depthLogRatio_lower},
-\lean{question_1_5_walker_depth_proved}\newline
-\textit{Files:} \lean{TBRWWalkerDepthConclusion.lean}\\
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthConclusion.lean\#L50}{tbrwTrajectory_tendsto_measureReal_depthLogRatio_lower},
+\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthConclusion.lean\#L674}{question_1_5_walker_depth_proved}\newline
+\textit{Files:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthConclusion.lean}{TBRWWalkerDepthConclusion.lean}\\
 \end{longtable}
 \endgroup
 
 \subsection{Verification data}
 
 The repository enforces warnings-as-errors via
-\lean{moreLeanArgs = ["-DwarningAsError=true"]} in \lean{lakefile.toml} for both the
+\lean{moreLeanArgs = ["-DwarningAsError=true"]} in \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/lakefile.toml}{lakefile.toml} for both the
 library and the smoke executable.  The verification commands and their outcomes are:
 \begin{itemize}
 \item \lean{make build}: \emph{Build completed successfully (6740 jobs)}, with no
   warnings and no \lean{sorry}.
 \item \lean{make smoke}: the executable runs concrete checks of the definitions in
-  \lean{Defs.lean} (depth-$2$ grow/move checks for \lean{walkerDepth} and
-  \lean{treeHeight}, \lean{walkerChildren}/\lean{movePMF} checks,
-  \lean{leafMean}/\lean{leafSecondMoment} checks) and prints the axiom sets of the two
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean}{Defs.lean} (depth-$2$ grow/move checks for \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L54}{walkerDepth} and
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L58}{treeHeight}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L116}{walkerChildren}/\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L134}{movePMF} checks,
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L62}{leafMean}/\leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean\#L66}{leafSecondMoment} checks) and prints the axiom sets of the two
   headline theorems.  Both report
   \[
     \texttt{[\detokenize{propext}, Classical.choice, \detokenize{Quot.sound}]},
