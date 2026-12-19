@@ -1,6 +1,10 @@
 /.lake
 *.pdf
 *.PDF
+!paper/main.pdf
 *.html
 *.HTML
 /.vscode/
+paper/main.aux
+paper/main.log
+paper/main.out

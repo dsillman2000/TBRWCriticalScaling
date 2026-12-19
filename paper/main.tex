@@ -1,0 +1,957 @@
+\documentclass[11pt]{wade}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Source Serif 4}[Path=fonts/, UprightFont=SourceSerif4-Regular.ttf, ItalicFont=SourceSerif4-Italic.ttf, BoldFont=SourceSerif4-Semibold.ttf, BoldItalicFont=SourceSerif4-SemiboldItalic.ttf]
+\setmathfont{STIX Two Math}
+\setmonofont{Roboto Mono}[Path=fonts/, UprightFont=RobotoMono-Regular.ttf, ItalicFont=RobotoMono-Italic.ttf, BoldFont=RobotoMono-Bold.ttf, BoldItalicFont=RobotoMono-BoldItalic.ttf, Scale=MatchLowercase]
+\usepackage{longtable}
+\newcommand{\codelink}[2]{\href{#1}{\texttt{#2}}}
+\directlua{
+  local bs = string.char(92)
+  function lean_break(s)
+    return (string.gsub(s, "_", bs .. "_" .. bs .. "allowbreak{}"))
+  end
+}
+\newcommand{\lean}[1]{\texttt{\directlua{tex.sprint(lean_break("\luaescapestring{\detokenize{#1}}"))}}}
+\subject{Comment on Question 1.5 of the biased tree-builder random walk}
+\sender{David Sillman}
+\hypersetup{citecolor=crimson}
+\fancypagestyle{hf-general}{\fancyhf{}\fancyfoot[C]{\thepage}}
+\fancypagestyle{hf-first}{\fancyhf{}\fancyfoot[C]{\thepage}}
+\makeatletter\def\@date{}\makeatother
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\bnu}{\bar{\nu}}
+\newcommand{\rhoc}{\rho_c}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\cVar}{\widetilde{V}}
+
+\title{Comment on Question 1.5 of the biased tree-builder random walk:\\
+critical height exponents in Lean~4}
+\author{David Sillman\\[2pt]{\small Independent researcher $\cdot$ \href{https://www.dsillman.com}{www.dsillman.com}}\\[1pt]{\small This work was carried out with AI assistance; see Note on formalization.}}
+
+\begin{document}
+\maketitle
+\pagestyle{hf-general}
+\sloppy
+
+\vspace{0.6em}
+\noindent Dear colleagues,
+
+\vspace{0.4em}
+It is a pleasure to send you this short technical note accompanying our Lean~4
+formalization of the two critical exponent forms of Question~1.5 of
+Blanc-Renaudie, Cazaux, Conchon-Kerjan, Lions and Singh~\cite{EJP}.  At the critical
+bias $\rho=\rho_c=1+2\bnu$, under a finite second leaf moment and $\nu(0)<1$, the tree
+height satisfies $\log\max(1,|T_n|)/\log n\to 1/2$ almost surely and the walker depth
+satisfies $\log\max(1,|S_n|)/\log n\to 1/2$ in probability.  The note is
+self-contained and follows the structure of the formal proof: urn coupling and critical
+survival estimates, root-urn envelopes and the tree-height limit, and side-splitting
+with Fourier anti-concentration for the walker-depth lower bound.  The Note on
+formalization maps every result below to its Lean declaration and records the axiom
+check.  The sharp $\sqrt n$ (no logarithm) forms of Question~1.5 remain open and are
+stated, but not proved, in the formalization.
+
+\section{Introduction and main results}\label{sec:intro}
+
+\subsection{The biased tree-builder random walk}
+
+A rooted tree $T$ can be described by its vertex labels in creation order, with the root
+labelled $0$ and with $\mathrm{parent}(0)=0$.  The biased tree-builder random walk
+(TBRW) with bias $\rho>0$ and offspring distribution $\nu$, a probability measure on
+$\N$, evolves its state $(T_n,S_n)$ as follows (the \emph{grow-before-move} convention of
+\cite{EJP}).  Let $\xi_n$ be i.i.d.\ with law $\nu$.  Given $(T_n,S_n)$ with $S_n=v$:
+\begin{enumerate}
+\item attach $\xi_n$ new leaves to $v$, obtaining $T_n^+$;
+\item let $d$ be the number of children of $v$ in $T_n^+$ and let $v_0=\mathrm{parent}(v)$
+  (with the root self-loop convention $v_0=0$ if $v=0$).  Move $S_{n+1}$ to $v_0$ with
+  probability $\rho/(\rho+d)$ and to each child of $v$ with probability $1/(\rho+d)$.
+\end{enumerate}
+Write $|T_n|=\mathrm{treeHeight}(T_n,S_n)$ for the maximum distance from the root in $T_n$
+and $|S_n|=\mathrm{walkerDepth}(T_n,S_n)$ for the distance of the walker from the root.
+The initial state is the one-vertex tree with the walker at the root.  The critical bias is
+\[
+  \rhoc=1+2\bnu,\qquad \bnu:=\E[\xi_1]=\sum_{k\ge 0} k\,\nu(k).
+\]
+The trajectory law is denoted by $\mathrm{tbrwTrajectory}(\rho,\nu)=\PP_{\rho,\nu}$.
+
+In the Lean development these definitions live in \lean{EJP.P25_EJP1460.Defs}:
+\lean{initialState}, \lean{grow}, \lean{movePMF}, \lean{stepPMF}, \lean{walkerDepth},
+\lean{treeHeight}, \lean{leafMean}, \lean{leafSecondMoment} and \lean{tbrwTrajectory}.
+
+\begin{theorem}[Main results]\label{thm:main}
+Let $\nu$ be a probability measure on $\N$ with $\nu(0)<1$ and
+$\E[\xi_1^2]<\infty$, and let $\rho=\rhoc=1+2\bnu$.
+\begin{enumerate}\renewcommand{\labelenumi}{(\alph{enumi})}
+\item \emph{(Tree height, almost sure exponent.)} With $\PP_{\rho,\nu}$-probability one,
+  \[
+    \lim_{n\to\infty}\frac{\log \max(1,|T_n|)}{\log n}=\frac12.
+  \]
+\item \emph{(Walker depth, exponent in probability.)} For every $\varepsilon>0$,
+  \[
+    \PP_{\rho,\nu}\Bigl(\Bigl|\frac{\log \max(1,|S_n|)}{\log n}-\frac12\Bigr|
+      \ge \varepsilon\Bigr)\longrightarrow 0\qquad(n\to\infty).
+  \]
+\end{enumerate}
+\end{theorem}
+
+These are the theorems \lean{Question_1_5_tree_height} and
+\lean{Question_1_5_walker_depth} stated in \lean{Conjectures.lean} and proved as
+\lean{question_1_5_tree_height_proved} (in \lean{TBRWTreeHeight.lean}) and
+\lean{question_1_5_walker_depth_proved} (in \lean{TBRWWalkerDepthConclusion.lean}).
+
+\begin{remark}[Scope and conventions]\label{rem:scope}
+\begin{enumerate}
+\item \emph{Finite second moment.}  Question~1.5 of \cite{EJP} is stated for a finite mean
+  only.  The formalization assumes additionally $\E[\xi_1^2]<\infty$: a heavy-tailed
+  offspring law is expected to change the exponent, and $\E[\xi_1^2]<\infty$ is the
+  standard moment hypothesis under which the diffusive exponent $1/2$ is proved.  The
+  finite-mean reading is documented separately in the formalization and is not treated here.
+\item \emph{Height versus diameter.}  For a rooted tree $T$, let $h(T)$ be its height
+  (maximum distance from the root) and $\mathrm{diam}(T)$ its graph diameter.  Then
+  $h(T)\le \mathrm{diam}(T)\le 2h(T)$: the first inequality follows since the root-to-deepest
+  path is a path, and the second since two vertices are at distance at most
+  $h(T)+h(T)$ through the root (or through a deepest common ancestor).  Hence
+  $\log\max(1,\mathrm{diam}(T_n))/\log n$ has the same exponent $1/2$ as
+  $\log\max(1,|T_n|)/\log n$.  The Lean development uses the root distance
+  \lean{treeHeight}.
+\item \emph{Almost sure versus in probability.}  At criticality the walk is null recurrent
+  (Theorem~1.1 of \cite{EJP}), so it returns to the root infinitely often almost surely;
+  consequently \lean{walkerDepth} has no almost-sure two-sided $\sqrt n$-type lower bound
+  and the walker-depth statement is formulated in probability.  The tree height is monotone
+  in time, so the almost-sure exponent statement is available for it.
+\item \emph{Sharp forms.}  The sharper $\sqrt n$ statements
+  \lean{Question_1_5_tree_height_sqrt} and \lean{Question_1_5_walker_depth_sqrt} are
+  stated in \lean{Conjectures.lean} and remain open.  The results here give the
+  logarithmic exponent $1/2$ only.
+\end{enumerate}
+\end{remark}
+
+\paragraph{Outline of the note.}
+Section~\ref{sec:survival} introduces the urn representation, recalls the paper's
+Proposition~2.7 and Corollary~3.5, sets up the multi-type branching process and proves the
+critical two-sided survival bounds.  Section~\ref{sec:height} proves the root-urn envelopes
+and the almost-sure tree-height exponent.  Section~\ref{sec:depth} develops the
+side-splitting and Fourier anti-concentration argument yielding the walker-depth lower
+bound and Theorem~\ref{thm:main}(b).  The Note on formalization gives the Lean
+formalization map and verification data.
+
+\section{Urn coupling, multi-type branching, and critical survival}\label{sec:survival}
+
+\subsection{The urn process and the paper's estimates}
+
+The TBRW is coupled to a P\'olya-type urn process.  An urn state $u$ has $C(u)\ge 1$
+colours, indexed $0,1,\dots,C(u)-1$.  Colour $0$ has weight $\rho$ and every other colour
+has weight $1$, so the total weight is
+\[
+  W(u)=\rho+C(u)-1.
+\]
+At each step, a number $j\sim\nu$ of new colours is added (each with weight $1$), and then
+one colour is drawn proportionally to its weight.  If the drawn colour is $0$, the urn
+represents a move from a vertex to its parent; every non-zero colour corresponds to a
+child of the current vertex.  Thus, when $k$ colours are present in addition to colour
+$0$, the next draw picks the parent with probability $\rho/(\rho+k)$ and each child with
+probability $1/(\rho+k)$.
+
+In the Lean files \lean{UrnSpectral.lean} and \lean{UrnProcess.lean} the basic objects are
+\lean{UrnState}, \lean{urnWeight}, \lean{addColors}, \lean{urnStepPMF},
+\lean{urnTrajectory}, \lean{urnZeroTime}, \lean{urnColorsAtZeroTime},
+\lean{urnColorCount} and \lean{urnDrawCountAtZeroTime}.  Write $N_k$ for the number of
+non-root colours present in the urn at the $k$-th draw of colour $0$, and $Y_k^i$ for the
+number of draws of colour $i$ by that time.  Conditional on
+$N_{\ell-1}<i\le N_\ell$, the random variable $Y_k^i$ is negative binomial with
+\[
+  \PP\bigl(Y_k^i=m\bigr)
+  =\binom{m+(k-\ell)}{m}\Bigl(\frac{\rho}{1+\rho}\Bigr)^{k-\ell+1}
+    \Bigl(\frac{1}{1+\rho}\Bigr)^m ,
+  \qquad m\ge 0,
+\]
+with mean $(k-\ell+1)/\rho$.  This is Lemma~3.2 of \cite{EJP}; the Lean definition is
+\lean{urnYLaw} (with \lean{urnYLaw_apply}, \lean{urnYLaw_tsum} and
+\lean{urnYLaw_mean}).  The expected increments of the colour-count process are
+\[
+  \E[N_\ell-N_{\ell-1}]
+    =\bnu\Bigl(\frac{\rho}{\rho-\bnu}\Bigr)^\ell,
+  \qquad \ell\ge 1,
+  \qquad
+  \E[N_k]=\sum_{\ell=1}^{k}\E[N_\ell-N_{\ell-1}],
+\]
+formalized as \lean{urnDeltaNMean} and \lean{urnNMean}.
+
+Let $L_n(k)$ be the local time of colour $k$ up to the $n$-th draw of colour $0$ (i.e.\
+the number of draws of $k$ in the first $n$ exhaustive stages).  Lemma~3.3 and
+Proposition~3.4 of \cite{EJP} give the exact expectation and generating function.
+In the formalization, \lean{urn_expected_localTime_eq} proves
+\[
+  \int^{-}\sum_{\ell\in\{1,\dots,N_n\}}\mathbf 1_{\{Y_n^\ell=k\}}\,
+    d\PP_{\mathrm{urn}}
+  =\sum_{\ell=1}^{n}\PP(Y_n^\ell=k)\,\E[N_\ell-N_{\ell-1}],
+\]
+and \lean{urn_genFun_eq}, with its summability companion \lean{urn_genFun_summable},
+proves for $0<s<(\rho-\bnu)/\rho$
+\[
+  \sum_{n\ge 0} s^n\,\E[L_n(k)]
+  =\frac{\bnu\,\rho^2 s}{(\rho-\bnu-\rho s)(\rho+1-\rho s)}
+     \Bigl(\frac{1}{\rho+1-\rho s}\Bigr)^k .
+\]
+
+Let $M_{i,k}$ be the expected number of children of type $k$ of a particle of type $i$,
+i.e.\ $M_{i,k}=\E_i[\sum_{\ell=1}^{N_i}\mathbf 1_{\{Y_i^\ell=k\}}]$ (definitions
+(2.5)--(2.6) of \cite{EJP}).  Evaluating the generating function at $s=1/\rho$ yields
+Corollary~3.5 of \cite{EJP}: for $\bnu+1<\rho$,
+\[
+  \sum_{i\ge 0}\rho^{-i}M_{i,k}
+    =\frac{\bnu}{\rho-\bnu-1}\,\rho^{-k},
+  \qquad
+  \sum_{i\ge 0}\rho^{-i}M_{i,k}
+    \text{ is summable}.
+\]
+These are \lean{urnMatrixEntry}, \lean{urnMatrixEntry_eq_tsum},
+\lean{urnMatrix_left_eigenvector}, \lean{urnMatrixEntry_toReal_summable} and the
+$\mathbb R_{\ge0}\cup\{\infty\}$-valued version
+\lean{urnMatrix_left_eigenvector_ennreal} in \lean{UrnMatrix.lean}.  At criticality
+$\rho=1+2\bnu$ the eigenvalue is $1$, and $f(i)=\rho^{-i}$ is a left eigenvector of $M$.
+The normalized left eigenvector is
+\[
+  \pi(i)=(1-\rho^{-1})\rho^{-i},\qquad i\ge0,
+\]
+which is a probability distribution when $\rho>1$; it is \lean{piInf} in
+\lean{TBRWTruncated.lean}.
+
+\subsection{Branching process, coupling and recurrence}
+
+For an urn trajectory $x$, the \emph{offspring list} \lean{offspringList x i} of a
+particle of type $i$ is the list of non-zero colour draw counts present at the $i$-th zero
+time (specifically, the draw counts of the colours in
+\lean{urnColorsAtZeroTime x i}).  The multitype branching process $Z$ is defined by
+sampling independent offspring lists for the particles present at each generation; in
+Lean this is the kernel \lean{bpStepPMF} and trajectory law \lean{bpTrajectory} in
+\lean{BranchingProcess.lean}.  Its first moment is exact:
+\[
+  \E_i\bigl[\,\#\{j: Z_n(j)=k\}\,\bigr] = (M^n)_{i,k},
+\]
+proved as \lean{bpTrajectory_count_expectation}.  At criticality the process goes extinct
+almost surely from every type when $\bnu>0$; this is
+\lean{critical_bp_ae_extinction}.
+
+The forward coupling uses an independent Ulam--Harris array of urn trajectories
+$U:\operatorname{List}\N\to\N\to(\mathrm{UrnState}\times\N)$ under \lean{urnArrayMeasure}, the infinite
+product of $\PP_{\mathrm{urn}}$ over all addresses.  The deterministic simulator
+\lean{simTBRW} grows and moves the walker using the rows $U(w)$ of the array, and
+\lean{simBP U k d} produces the generation-$d$ list of the branching process started from
+type $k$ using the same rows.  The forward-law identities (Proposition~2.7 of \cite{EJP})
+are \lean{simTBRW_law} and \lean{simBP_law}:
+\[
+\begin{aligned}
+  (\mathrm{urnArrayMeasure})_{\#} \mathrm{simTBRW}
+    &=\mathrm{tbrwTrajectory}(\rho,\nu),\\
+  (\mathrm{urnArrayMeasure})_{\#} \mathrm{simBP}(\cdot,k)
+    &=\mathrm{bpTrajectory}(\rho,\nu,k).
+\end{aligned}
+\]
+The walker traces the branching tree along its current spine: if the branching process
+from a type-$k$ particle is empty at generation $D$ and the walker has made fewer than $k$
+root loops by time $n$, then both the walker depth and the tree height at time $n$ are
+$<D$ (\lean{simTBRW_height_lt_of_simBP_eq_nil}).  Dually, a positive-type particle at
+depth $D$ in the simulated branching tree forces \lean{treeHeight} of the simulator to be at
+least $D$ (\lean{simBPTree_pos_type_treeHeight_ge}).  The paper's Theorem~1.1 (recurrence
+at the root) is formalized in \lean{TBRWCoupling.lean} in both the critical and the
+supercritical-bias cases, and in a unified form: for $1+2\bnu\le\rho$ with $\bnu>0$,
+almost surely the root-loop count \lean{rootLoopCount} is unbounded
+(\lean{tbrwTrajectory_ae_rootLoopCount_unbounded_of_ge}).
+
+For a trajectory $x$, \lean{rootLoopAt x i} means that the walker is at the root at both
+times $i$ and $i+1$; \lean{rootLoopCount x n} counts such crossings before time $n$ and
+\lean{rootLoopTime x k} is the first time the count reaches $k$.  For $v\ne0$, the edge
+local time \lean{edgeLocalTime x k v} counts descents from $v$ to its parent before the
+$k$-th root-loop time.  Proposition~2.7(c) of \cite{EJP} at the trajectory level is
+\lean{tbrwTrajectory_ae_localTime_identity}:
+\[
+  \tau_k=k+2\sum_{v\ne 0}L(v,k)\qquad\text{a.s.},
+\]
+where $\tau_k=\lean{rootLoopTime x k}$ and $L(v,k)=\lean{edgeLocalTime x k v}$.
+
+\subsection{The survival probability and its upper bound}
+
+For $d,i\ge0$ let
+\[
+  s_d(i)=\PP_i(Z_d\ne\varnothing)
+\]
+be the probability that the branching process started from one type-$i$ particle is still
+alive at generation $d$; this is \lean{survReal ρ hρ ν d i} in
+\lean{TBRWSurvivalBounds.lean}.  The extinction probability at generation $d$ starting
+from a state list $s=(i_1,\dots,i_m)$ factorizes:
+\[
+  \mathrm{ext}_d(s)=\prod_{j=1}^m\bigl(1-s_d(i_j)\bigr),
+\]
+proved as \lean{extE_factor}.  Consequently the one-step recursion is
+\[
+  s_{d+1}(i)
+  =\sum_{L}\PP_i(\text{offspring list}=L)
+     \Bigl(1-\prod_{k\in L}\bigl(1-s_d(k)\bigr)\Bigr),
+\]
+\lean{survReal_succ}.  Define the shortfall
+\[
+  \Delta_d(i)
+  =\sum_L \PP_i(L)
+     \Bigl(\sum_{k\in L}s_d(k)-\Bigl(1-\prod_{k\in L}(1-s_d(k))\Bigr)\Bigr),
+\]
+which is nonnegative (\lean{survShortfall_nonneg}) and satisfies
+\[
+  s_{d+1}(i)+\Delta_d(i)=\sum_{k\ge0}M_{i,k}s_d(k)
+\]
+(\lean{survReal_succ_add_shortfall}).  Weighting by $\pi$ and using the critical left
+eigenvector identity gives, for $q_d:=\sum_i\pi(i)s_d(i)$,
+\[
+  q_d-q_{d+1}=\sum_i\pi(i)\Delta_d(i)
+\]
+(\lean{piSurv_sub_succ_eq_shortfall}).
+
+The key quadratic drop inequality is the epoch-splitting estimate
+\[
+  s_{d+1}(m)^2\le \Delta_d(2m)\qquad(m\ge1),
+\]
+proved as \lean{survShortfall_2m_ge}.  Its proof decomposes the offspring list at the
+$m$-th draw of colour $0$ into two epochs, controls the difference between the survival
+probability at the split and the product of the two halves, and dominates the truncated
+horizon by a finite-horizon recursion using a weighted Chebyshev bound (the
+\lean{Afun}/\lean{Hfun} domination in \lean{TBRWSurvivalBounds.lean}).
+
+Combining this quadratic drop with Cauchy--Schwarz and a reciprocal telescoping argument
+gives the critical survival upper bound; see \lean{piSurvReal_le_log_div_of_critical},
+\lean{survReal_le_log_div} and the type-monotonicity
+\lean{survReal_mono_type} in \lean{TBRWSurvivalBounds.lean}:
+\begin{proposition}[Critical survival upper bound]\label{prop:surv-upper}
+Assume $\rho=\rhoc=1+2\bnu$ with $\bnu>0$ and $\nu$ with finite first moment.
+There is a constant $C>0$ such that for all $N\ge2$ and all $k\ge0$,
+\[
+  \sum_{i\ge0}\pi(i)\,s_N(i)\le C\frac{\log N}{N},
+  \qquad\text{and in particular}\qquad
+  s_N(k)\le C_k\frac{\log N}{N}
+\]
+with $C_k=C/\pi(k)$.  More generally, for every $t$ with
+$\rho/(1+\bnu)<t<\sqrt\rho$ there is $C_t>0$ such that for all $D\ge2$ and $k\ge0$,
+\[
+  s_D(k)\le C_t\,t^k\,\frac{\log D}{D}.
+\]
+\end{proposition}
+The uniform type-weighted estimate is \lean{survReal_le_pow_mul_log_div}; its proof first
+establishes the tail $s_D(k)\le C_t t^k\log D/D$ by splitting the root-loop recursion and
+then observes that the ratio $s_D(k)/t^k$ is bounded using the contraction provided by
+$t<\sqrt\rho$.
+
+\subsection{The matching lower bound at type $1$}
+
+The lower bound requires a truncation of the branching process.  For $K\ge0$, the
+type-truncated process $Z^{(K)}$ kills particles of type $>K$ and filters children of
+type $>K$; its step kernel and trajectory are \lean{bpStepPMFTrunc} and
+\lean{bpTrajectoryTrunc}, with expectation matrix \lean{urnMatrixTrunc} and power
+\lean{urnMatrixPowTrunc}.  The truncation level is chosen as
+\[
+  K=\lceil c\log d\rceil,\qquad c\log(\rho/t)>1,\qquad t\in(\rho/(1+\bnu),\sqrt\rho).
+\]
+The analysis uses the row bound
+\[
+  \sum_{k\ge0}(M^d)_{i,k}\le C t^i
+\]
+and the weighted Lyapunov statistics of \lean{TBRWLyapunov.lean}:
+\[
+  A_w(r)=\sum_i w_i t^{d_i},\qquad
+  B_w(r)=\sum_i w_i^2 (t^2)^{d_i},\qquad
+  \Phi(r,c,A,B)=\rho^r\bigl((A-\kappa c)^2+k_1B+(c+a)^2\bigr).
+\]
+The stopping-time second-moment estimate is \lean{lintegral_urnWeightedA_sq_le} (with
+\lean{lyapunovPhi} and the measurability lemmas in the same file).  On the truncated
+process one proves successively:
+\begin{enumerate}
+\item a lower bound for the $\pi_K$-weighted first moment:
+  \lean{piKFirstMoment_ge_half} (eventual $\ge1/2$) and
+  \lean{eventually_d_mul_loss_le_quarter}, \lean{piKWeightedFirstMoment_ge_quarter}
+  (eventual $\ge1/4$);
+\item a second-moment envelope:\footnote{The Lean statements use $\mathbb R_{\ge0}\cup
+  \{\infty\}$ and \lean{ENNReal.ofReal} for the constants; we suppress these guards in
+  the displayed inequalities.}
+  \[
+    \E_{\pi_K}\bigl[|Z_d^{(K)}|^2\bigr]
+    \le 1+d\,C^2 C_2(K+1)+\frac{C^2}{1-t^2/\rho}
+    =O(d\log d),
+  \]
+  via the quadratic functional decomposition
+  \lean{bpStepFunc_cons}--\lean{bpStepFunc_le} and the row-mass telescoping
+  \lean{piKWeightedBound_le}--\lean{piKWeightedSecondMoment_le_dlogd};
+\item Paley--Zygmund, \lean{paleyZygmund_bpLength_piK} and
+  \lean{eventually_paleyZygmund_survival}, which gives eventually
+  \[
+    \frac{1}{16}\le
+      \PP_{\pi_K}\bigl(Z_d^{(K)}\ne\varnothing\bigr)\,
+      \E_{\pi_K}\bigl[|Z_d^{(K)}|^2\bigr];
+  \]
+\item converting the second-moment upper bound into the explicit survival lower bound
+  \lean{eventually_survival_mul_dlogd_ge};
+\item truncation monotonicity: \lean{surv_trunc_dom_full} proves
+  $\PP_{\pi_K}(Z_d^{(K)}\ne\varnothing)\le\PP_{\pi}(Z_d\ne\varnothing)$ up to the
+  $\pi_K$-to-$\pi$ factor, and \lean{measureReal_trunc_le_two_mul_pi} gives the
+  comparison with $\PP_{\pi}$; the resulting full mixture bound is
+  \lean{eventually_full_survival_mul_dlogd_ge} (and its non-empty variant
+  \lean{eventually_full_survival_nonempty_mul_dlogd_ge});
+\item transferring from the mixture to type $1$ by monotonicity in the type:
+  \lean{eventually_survReal_type_one_ge}.
+\end{enumerate}
+The resulting two-sided estimate is the following.
+
+\begin{proposition}[Critical survival lower bound]\label{prop:surv-lower}
+Assume $\nu(0)<1$, $\rho=\rhoc=1+2\bnu$ with $\bnu>0$, and
+$\E[\xi^2]<\infty$.  There exists $c'>0$ such that eventually as $D\to\infty$,
+\[
+  s_D(1)\ge \frac{c'}{D\log D}.
+\]
+\end{proposition}
+More explicitly, \lean{eventually_full_survival_mul_dlogd_ge} gives the constant
+\[
+  \frac{1}{32\cdot 3\bigl(1+C^2/(1-t^2/\rho)
+    +C^2(2\max(1,\kappa^2)\,a^2)(c+2)\bigr)}
+\]
+for the full mixture, and \lean{eventually_survReal_type_one_ge} transfers it to $s_D(1)$.
+
+Combining Proposition~\ref{prop:surv-upper} and Proposition~\ref{prop:surv-lower} gives
+the two-sided critical survival window
+\[
+  \frac{c'}{D\log D}\le s_D(1)\le \frac{C_1\log D}{D},
+\qquad
+s_D(k)\le C_t\,t^k\,\frac{\log D}{D},
+\]
+which is used in Sections~\ref{sec:height} and~\ref{sec:depth}.
+
+\section{Root-urn envelopes and tree height}\label{sec:height}
+
+\subsection{Colour-count and colour-weight envelopes}
+
+Consider the root urn trajectory $x=U([])$.  For $r\ge0$ put
+\[
+  C_r=\mathrm{colors}_r-1=\lean{colorC x r}\quad\text{(number of non-root colours)},
+\]
+and for $t>0$
+\[
+  A_r(t)=\sum_{c=1}^{C_r}t^{Y_r^c}=\lean{colorA t x r},
+\]
+where $Y_r^c=\lean{urnColorCount x r c}$ is the number of draws of colour $c$ during
+the first $r$ steps.  The event \lean{goodColor x R c1 r} says that the colour count stays
+above the linear lower envelope after time $R$:
+\[
+  \mathrm{goodColor}(x,R,c_1,r)
+  \iff \forall s\in[R,r],\quad c_1 s\le C_s .
+\]
+
+The first estimate is the upper-envelope Chebyshev bound
+\lean{colorC_upper_tail_le}: for $1\le R\le R_2$,
+\[
+  \PP\Bigl(\exists r\in[R,R_2],\ 3\bnu\, r<C_r\Bigr)
+  \le \frac{8(\E[\xi^2]+\bnu^2)}{\bnu^2\,R}.
+\]
+For the lower envelope, \lean{colorC_lower_envelope_tail} uses the killed one-step
+inequality for $A_r(t)$ on the good event: if $R\le r$ and
+$c_1r\le C_r$ then
+\[
+  \E\bigl[A_{r+1}(t)\,\mathbf 1_{\mathrm{good}(x,R,c_1,r)}\mid\mathcal F_r\bigr]
+  \le \Bigl(1+\frac{t-1}{c_1r}\Bigr)\bigl(A_r(t)+\bnu\bigr);
+\]
+the script \lean{lintegral_colorA_succ_good_le} establishes this inequality.  Iterating it
+and using a geometric checkpoint argument gives, for any $B>0$, $q>1$, $c_1>0$ with
+$q c_1<\mu_B$ (where $\mu_B$ is the truncated mean \lean{pmfTruncMean ν B}), and
+for $N_0$ satisfying the growth and rate conditions,
+\[
+  \PP\Bigl(\exists r\in[N_0,R_2]:\ C_r<c_1 r\Bigr)
+  \le 2\exp\Bigl(-\frac{2(\mu_B-qc_1)^2}{B^2}N_0\Bigr).
+\]
+
+The stopping index \lean{urnStopIndex x M} is the first zero-time index $k$ at which at
+least $M$ colours with positive draw count have appeared in \lean{offspringList x k}
+(\lean{urnPosCount x k} counts these colours).  The tail estimate
+\lean{urnZeroTime_rootStopIndex_tail_le} states that, on the good-colour event
+\lean{goodColor x R0 c1 R2}, the probability that the stopping time
+$\mathrm{urnZeroTime}(x,\lean{urnStopIndex x M})$ exceeds $R_2$ is bounded by
+\[
+  \bigl(\tfrac78\bigr)^{R-S}(2)^{M-1}
+  +\frac{8(\E[\xi^2]+\bnu^2)}{\bnu^2 R}
+  +\exp\Bigl(-\frac{\rho}{6\bnu}
+       \log\frac{R_2+1}{R+1}\Bigr)
+\]
+for suitable parameters $R_0\le S\le R<R_2$ satisfying the linear growth conditions
+$2M\le c_1r$ and $\rho\le c_1 r$ on $[S,R)$.
+
+For dyadic times write
+\[
+  \lean{dyadicPow a j}=2^{\lfloor a j\rfloor},\qquad j\ge0.
+\]
+The summability statements \lean{dyadic_rootLoopCount_tail_summable} and
+\lean{dyadic_simBP_rootStopIndex_nonempty_summable} (with the critical parameters
+$t,c_1$ produced by \lean{exists_critical_height_parameters}) show that the
+corresponding root-loop and branching-process tail probabilities are summable in $j$.
+Recall that \lean{exists_critical_height_parameters} supplies $t,c_1$ with
+\[
+  \frac{\rho}{1+\bnu}<t<1+\bnu,\qquad t^2<\rho,\qquad
+  1\le t,\qquad 0<c_1,\qquad t-1<c_1<\bnu .
+\]
+
+\subsection{The tree-height limit}
+
+The dyadic upper-tail summability is \lean{dyadic_height_tail_summable}: for every
+$\delta>0$,
+\[
+  \sum_{j\ge0}\PP\Bigl(\lean{treeHeight}(X_{2^j})
+    \ge \lean{dyadicPow}\Bigl(\tfrac12+4\delta,j\Bigr)\Bigr)<\infty .
+\]
+Its proof combines the root-loop tail summability, the stopping-index estimates, and the
+pathwise implication \lean{simTBRW_height_lt_of_simBP_eq_nil}: if fewer than $k$ root
+loops have occurred by time $n$ and the simulated branching process from the stopping
+index is empty at depth $D$, then the tree height at time $n$ is $<D$.  Borel--Cantelli
+then gives, almost surely, \lean{treeHeight} $<$
+\lean{dyadicPow} $(1/2+4\delta,j)$ for all large $j$.  Since the tree height is monotone
+in time and \lean{dyadicPow} grows like $2^{aj}$, the elementary conversion lemma
+\lean{eventually_heightLogRatio_le_of_dyadic} upgrades this to
+\[
+  \PP_{\rho,\nu}\text{-a.s.},\qquad
+  \limsup_{n\to\infty}\frac{\log\max(1,\lean{treeHeight}(X_n))}{\log n}
+  \le \frac12+4\delta .
+\]
+Taking $\delta=\varepsilon/8$ and using the diagonal argument over a countable sequence
+of $\varepsilon$'s is \lean{tbrwTrajectory_ae_heightLogRatio_upper}.
+
+The matching lower bound uses the lower survival estimate of
+Proposition~\ref{prop:surv-lower}.  The private dyadic estimate
+\lean{dyadic_height_lower_tail_summable} proves
+\[
+  \sum_{j\ge0}
+  \PP\Bigl(\lean{treeHeight}(X_{2^j})
+    <\lean{dyadicPow}\Bigl(\tfrac12-4\delta,j\Bigr)\Bigr)<\infty
+\]
+using the pathwise implication \lean{simBPTree_pos_type_treeHeight_ge} and the
+root-loop-time estimates; Borel--Cantelli and monotonicity give the lower half
+almost surely.  Combining the upper and lower halves yields
+\lean{question_1_5_tree_height_proved}, which is Theorem~\ref{thm:main}(a).
+
+As an immediate corollary, because $\lean{walkerDepth}\le\lean{treeHeight}$ implies
+\[
+  \mathrm{depthLogRatio}(s,n)\le\mathrm{heightLogRatio}(s,n)\qquad(n>1)
+\]
+(\lean{depthLogRatio_le_heightLogRatio}), the upper half of Theorem~\ref{thm:main}(b)
+follows in probability from the almost-sure upper bound for tree height:
+\lean{tbrwTrajectory_tendsto_measureReal_depthLogRatio_upper} in \\
+\lean{TBRWWalkerDepthUpper.lean}.
+
+\section{Walker depth lower bound via side-splitting and Fourier anti-concentration}
+\label{sec:depth}
+
+It remains to prove the lower half: for $\varepsilon\in(0,1/4)$,
+\[
+  \PP_{\rho,\nu}\bigl(\mathrm{depthLogRatio}(X_n,n)<\tfrac12-\varepsilon\bigr)
+  \longrightarrow 0 .
+\]
+The proof splits the root-child subtrees into even and odd sides, extracts many bounded
+multiplicity subtrees, and applies a uniform Fourier anti-concentration bound.
+
+\subsection{The even/odd split and the zero-side coupling}
+
+For a root-child colour $c$ define
+\[
+  \lean{sideColor b c}:\iff c\bmod 2=
+  \begin{cases}1,&b=\mathrm{true},\\ 0,&b=\mathrm{false}.\end{cases}
+\]
+An address $w$ lies in side $b$ (\lean{isSide b w}) if its first colour belongs to side
+$b$.  For an urn array $U$ and a valid trajectory, let \lean{rootVisitCount U n} be the
+number of visits to the root before time $n$, and let \lean{sideVisits U b n} count visits
+to vertices in side $b$.  For a side-bounded tree local-time sum, \lean{sideBpTotal U b m}
+denotes the sum of the branching-process total progenies $\widetilde V$ over the active
+root children of side $b$ at the $m$-th root visit.  The deterministic identity
+\lean{sideVisits_eq_entry_add_bpTotal} states that whenever the walker is outside side
+$b$ at time $n$,
+\[
+\begin{aligned}
+  \mathrm{sideVisits}(U,b,n)
+  &=\mathrm{sideEntryCount}(U,b,\mathrm{rootVisitCount}(U,n))\\
+  &\quad +2\,\mathrm{sideBpTotal}(U,b,\mathrm{rootVisitCount}(U,n)).
+\end{aligned}
+\]
+
+To control the time spent in a side, introduce the \lean{zeroSide b U} coupling: for every
+address in side $b$, replace its urn row by the constant zero urn \lean{constZeroUrn},
+which always draws colour $0$ and adds no colours; all root rows and opposite-side rows
+are unchanged.  In the coupled simulator every side-$b$ excursion lasts exactly two
+steps, while the walker's trace outside side $b$ is unchanged up to the compressed clock.
+This is quantified by \lean{simTrace_zeroSide_correspond} and
+\lean{time_eq_zTime_add_two_sideBpTotal}:
+\[
+  n=\mathrm{zTime}(U,b,n)+2\,\mathrm{sideBpTotal}
+    (U,b,\mathrm{rootVisitCount}(U,n)),
+  \qquad \mathrm{zTime}(U,b,n)\le n.
+\]
+The candidate times \lean{candTimes b U n k H m_min} are those $t\le n$ at which the
+zero-side trajectory has fewer than $k$ root loops, walker depth $<H$, is outside side
+$b$, and has made at least $m_{\min}$ root visits.  Their cardinality is controlled in
+terms of the branching process by \lean{card_candTimes_le_bp}:
+\[
+  |\mathrm{candTimes}(b,U,n,k,H,m_{\min})|
+  \le \mathbf 1_{\{k\ne0\}}
+     \Bigl(1+2\sum_{d=0}^{H}|\mathrm{simBP}(\mathrm{zeroSide}\,b\,U,k,d)|\Bigr).
+\]
+
+\subsection{Many distinct side colours and bounded-multiplicity subtrees}
+
+For $x=U([])$ and $t\ge0$, let \lean{urnSeenSide b x t} be the set of non-zero colours
+of side $b$ that have been drawn by time $t$.  The weighted supermartingale estimate
+\lean{urnSeenSide_lt_tail_le} gives, under
+\lean{goodColor x R0 c1 R} with $S\le R$ and, for all
+$r\in[S,R)$, $4M\le c_1 r$ and $\rho\le c_1 r$,
+\[
+  \PP\Bigl(\mathrm{goodColor}(x,R_0,c_1,R)\ \wedge\
+      |\mathrm{urnSeenSide}(b,x,R)|<M\Bigr)
+  \le 2^{M-1}\Bigl(\frac{15}{16}\Bigr)^{R-S}.
+\]
+This is the exponential growth of distinct side colours.  Given a good colour event, the
+pigeonhole extraction is formalized by \lean{card_boundedSideChildren_ge} and
+\lean{exists_injective_boundedSideChildren}: if $Y_0$ satisfies
+$2\le c_0(Y_0+1)$ and $c_0m\le|\mathrm{urnSeenSide}(b,x,m)|$, then at least
+$(c_0/2)m$ side children have colour multiplicity at most $Y_0$; if
+$M\le(c_0/2)m$, there is an injection $c:\mathrm{Fin}(M)\to\N$ into the active side
+colours at time $m$ with
+\[
+  1\le \mathrm{urnColorCount}(x,m,c(j))\le Y_0 .
+\]
+The Lean lemma \lean{exists_boundedSideChildren_of_rootGood} packages this extraction for
+the root-good predicate \lean{depthRootGood}.
+
+\subsection{Uniform Fourier anti-concentration for the subtree local time}
+
+For a branching trajectory $Z$, let
+\[
+  \cVar(Z)=\sum_{d\ge1}|Z_d|\in\Z
+\]
+be the total progeny/local time (\lean{bpTotalSum} in \lean{TBRWVolumeTransfer.lean};
+set to $0$ on non-extinct trajectories).  For $1\le y\le Y_0$ write
+\[
+  \varphi_y(\theta)=\E_y\bigl[e^{i\theta\cVar}\bigr],\qquad \theta\in[-\pi,\pi].
+\]
+The two key tail estimates are:
+\begin{itemize}
+\item \emph{Window lower bound and upper tail.}
+  \lean{eventually_bpTotalSum_window_ge_uniform} proves that for every fixed $Y_0$ there
+  exist $c',c_4>0$ such that eventually, for all $1\le y\le Y_0$,
+  \[
+    \PP_y\Bigl(c'\frac{D^2}{\log D}\le\cVar\le D^2(\log D)^5\Bigr)
+    \ge \frac{c_4}{D\log D}.
+  \]
+  The first-moment and second-moment estimates behind it are uniform in
+  $1\le y\le Y_0$: \lean{eventually_posRowMassFull_ge_all_type},
+  \lean{eventually_all_type_bpPosVolume_first_moment_ge} and
+  \lean{eventually_bpPosVolume_sq_le_uniform_type}; the truncated window is
+  \lean{eventually_bpPosHalfVolume_window_ge_uniform}, and the passage to the full
+  process uses pathwise sublist domination \lean{truncated_bpPosHalfVolume_ge_le_bpTotalSum_ge}.
+  The deterministic three-range moment-to-window lemma is
+  \lean{measureReal_window_ge_of_moments_surv}: if $X\ge0$ on a probability space,
+  $a\le\E[X]$, $\E[X^2]\le b$, $\PP(X>0)\le s$, $0<L\le U$, $Ls\le a/4$ and $4b\le aU$,
+  then $\PP(L\le X\le U)\ge a/(2U)$.
+\item \emph{Uniform upper tail.}  \lean{eventually_bpTotalSum_tail_small} proves that
+  for every $c_{\mathrm{low}}>0$ there is $C_{\mathrm{tail}}>0$ such that eventually,
+  uniformly for $1\le y\le Y_0$,
+  \[
+    \PP_y\Bigl(\cVar>c_{\mathrm{low}}\frac{D^2}{2\log D}\Bigr)
+    \le C_{\mathrm{tail}}\frac{\log D}{D}.
+  \]
+\end{itemize}
+
+Aperiodicity is provided by \lean{bpTotalSum_aperiodicity_bound} in
+\lean{TBRWAperiodicity.lean}: for $\nu(0)<1$, $Y_0\ge1$ and any
+$\theta_a\in(0,\pi]$ there exists $c_6>0$ such that for every $1\le y\le Y_0$ and every
+$\theta$ with $\theta_a\le|\theta|\le\pi$,
+\[
+  |\varphi_y(\theta)|\le 1-c_6 .
+\]
+The proof constructs positive-probability branching trajectories with $\cVar=0$ and
+$\cVar=1$ using explicit urn cylinder events and applies the two-copy Fourier identity.
+
+Combining the window lower bound with the upper tail via the generic Fourier lemma
+\lean{small_theta_charFun_decay_of_window} yields the uniform small-$\theta$ decay
+\lean{bpTotalSum_charFun_small_theta_decay}: there exist $\theta_0,c_5>0$ such that for
+all $1\le y\le Y_0$ and $0<\theta\le\theta_0$,
+\[
+  1-|\varphi_y(\theta)|^2
+  \ge c_5\,\frac{\sqrt{\theta}}{(-\log\theta)^{12}} .
+\]
+Finally \lean{bpTotalSum_product_charFun_integral_bound} (from
+\lean{TBRWProductFourier.lean}, using the abstract product lemma
+\lean{product_charFun_integral_bound} in \lean{EJP.Lib.Probability.Fourier}) gives
+constants $C_{\mathrm{int}}>0$ and $M_0\ge1$ such that for all $M\ge M_0$ and all
+$y_1,\dots,y_M\in\{1,\dots,Y_0\}$,
+\[
+  \frac{1}{2\pi}\int_{-\pi}^{\pi}
+    \prod_{j=1}^{M}|\varphi_{y_j}(\theta)|\,d\theta
+  \le C_{\mathrm{int}}\,\frac{(\log M)^{26}}{M^2}.
+\]
+The exponent $26$ comes from optimizing the small-$\theta$ product decay
+$\exp(-cM\theta^{1/2}/(-\log\theta)^{12})$, together with the geometric decay
+$(1-c_6)^M$ on $[\theta_0,\pi]$ and the generic two-region product lemma.
+
+\subsection{Atom bounds and the fixed-time union bound}
+
+For an injection $c:\mathrm{Fin}(M)\to\N$ into the root side colours at time $m$, the
+local-time sum of the selected subtrees is
+\[
+  S_m(b)=\sum_{j=1}^M \cVar\bigl(\mathrm{bpTrajectory}
+    (\rho,\nu,y_j)\bigr)
+\]
+in distribution, where $y_j=\mathrm{urnColorCount}(x,m,c(j))$.  The characteristic-function
+bound implies an atom bound: if $B$ bounds the product integral above, then for every
+integer $a$,
+\[
+  \PP\bigl(S_m(b)=a\bigr)\le B .
+\]
+This is formalized as \lean{sideBpTotalFromRoot_atom_le} (on the non-root array with fixed
+root row) and \lean{sideBpTotalFromSideRows_atom_le} (on the side-row boundary).  The
+lemma \lean{measureReal_side_atom_inter_le} integrates over the root row and the
+opposite-side rows, using the injection extracted on the root-good event, to control the
+probability of the side event.
+
+The fixed-$n$ union bound in \lean{TBRWWalkerDepth.lean} and
+\lean{TBRWWalkerDepthFinal.lean} has two layers.  First, \lean{depth_side_union_le}
+bounds the probability of the bad depth event by the sum of the bad-root terms (failure
+of \lean{goodColor}, failure of the stopping-index bound, too few seen side colours)
+plus $B_{\mathrm{real}}$ times an expected candidate-time count.  The latter is
+estimated by \lean{lintegral_candTimes_good_le}:
+\[
+\begin{aligned}
+  \int^{-}\mathbf 1_{\mathrm{depthRootGood}}\,
+     &|\mathrm{candTimes}(b,U,n,\mathrm{rootStopIndex}\,U\,M_{\mathrm{hi}},H,m_{\min})|\\
+   &\le 1+2C\Bigl(1+\frac1{c_1}\Bigr)(H+1)\,
+        C_{\mathrm{mass}}R_2 .
+\end{aligned}
+\]
+Combining with the side-seen tails gives the concrete fixed-$n$ estimate
+\lean{depth_side_union_le_concrete}.  The latter is then instantiated at dyadic scales in
+\lean{tbrwTrajectory_tendsto_measureReal_depthLogRatio_lower} and
+\lean{question_1_5_walker_depth_proved}: for $j$ large set
+\[
+  M_{\mathrm{low}}=\lean{dyadicPow}\Bigl(\tfrac12-2\delta,j\Bigr),\quad
+  M_{\mathrm{card}}=\Bigl\lfloor\frac{c_{\mathrm{side}}}{2}M_{\mathrm{low}}\Bigr\rfloor,\quad
+  H=4\,\lean{dyadicPow}\Bigl(\tfrac12-16\delta,j\Bigr),
+\]
+\[
+  R_2=\lean{dyadicPow}\Bigl(\tfrac12+3\delta,j+1\Bigr),\qquad
+  R_0=\lfloor c_0R(j+1)\rfloor+1,
+\]
+with $\delta=\varepsilon/16$.  The union bound over the dyadic block
+$[2^j,2^{j+1})$ decomposes into:
+\begin{enumerate}
+\item failure of the valid urn array (measure $0$);
+\item bad root-urn events: failure of the lower/upper colour envelopes
+  (\lean{colorC_lower_envelope_tail}, \lean{colorC_upper_tail_le}) and failure of the
+  stopping-index bound (\lean{urnZeroTime_rootStopIndex_tail_le});
+\item bad side-seen events for the two sides\,
+  (\lean{sideSeen_bad_measure_le}, using \lean{urnSeenSide_lt_tail_le});
+\item the few-visits event \lean{few_visits_bad_measure_le};
+\item the branching-process upper tail for types above the cutoff
+  (\lean{eventually_chebyshev_iid_bpPosVolume});
+\item the side-splitting event (\lean{depth_side_union_le_concrete}), multiplied by the
+  product Fourier bound.
+\end{enumerate}
+Each summand tends to zero along $j\to\infty$; the Fourier/main term is controlled by
+\lean{main_term_tendsto_zero}, using $(\log M_{\mathrm{card}})^{26}/M_{\mathrm{card}}^2$
+with $M_{\mathrm{card}}\asymp n^{1/2-2\delta}$ and the polynomial growth of $H$,
+$R_2$, and the Chebyshev mass constant.  Finally the dyadic estimate is extended from
+$2^j$ to all $n\in[2^j,2^{j+1})$ by the dyadic squeeze in
+\lean{tbrwTrajectory_tendsto_measureReal_depthLogRatio_lower}.  Combining this lower
+bound with the upper half from Section~\ref{sec:height} yields
+\lean{question_1_5_walker_depth_proved}, i.e.\ Theorem~\ref{thm:main}(b).
+
+\section*{Note on formalization}
+\begingroup\raggedright
+\label{sec:appendix}
+
+The main argument above is formalized in Lean~4 with Mathlib (revision
+\lean{v4.36.0}).  The development is public at
+\url{https://github.com/dsillman2000/TBRWCriticalScaling}, with the proof modules in
+\codelink{https://github.com/dsillman2000/TBRWCriticalScaling/tree/main/EJP/P25_EJP1460}{EJP/}\allowbreak\codelink{https://github.com/dsillman2000/TBRWCriticalScaling/tree/main/EJP/P25_EJP1460}{P25\_EJP1460/}
+and the reusable probability library in
+\codelink{https://github.com/dsillman2000/TBRWCriticalScaling/tree/main/EJP/Lib/Probability}{EJP/Lib/}\allowbreak\codelink{https://github.com/dsillman2000/TBRWCriticalScaling/tree/main/EJP/Lib/Probability}{Probability/}.
+The definitions live in
+\codelink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean}{Defs.lean};
+the two headline declarations are
+\codelink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWTreeHeight.lean}{question\_1\_5\_tree\_height\_proved}
+and
+\codelink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWWalkerDepthConclusion.lean}{question\_1\_5\_walker\_depth\_proved}.
+Table~\ref{tab:map} maps the principal results of this note to declarations in the
+repository.
+
+\begingroup\scriptsize
+\renewcommand{\arraystretch}{1.05}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.70\linewidth}}
+\caption{Map from mathematical results to Lean declarations.}\label{tab:map}\\
+\toprule
+Result & Lean declarations and files\\
+\midrule
+\endfirsthead
+\toprule
+Result & Lean declarations and files\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+TBRW definitions and transition kernel &
+\lean{initialState}, \lean{grow}, \lean{movePMF}, \lean{stepPMF}, \lean{walkerDepth},
+\lean{treeHeight}, \lean{leafMean}, \lean{leafSecondMoment}, \lean{tbrwTrajectory}\newline
+\textit{Files:} \lean{Defs.lean}\\
+\addlinespace
+Question statements and sharp companions &
+\lean{Question_1_5_tree_height}, \lean{Question_1_5_walker_depth},
+\lean{Question_1_5_tree_height_sqrt}, \lean{Question_1_5_walker_depth_sqrt}\newline
+\textit{Files:} \lean{Conjectures.lean}\\
+\addlinespace
+Lemma~3.2 (Eq.~14), Lemma~3.3, Proposition~3.4 &
+\lean{urnYLaw}, \lean{urnDeltaNMean}, \lean{urn_expected_localTime_eq},
+\lean{urn_genFun_eq}, \lean{urn_genFun_summable}\newline
+\textit{Files:} \lean{UrnProcess.lean}\\
+\addlinespace
+Expectation matrix and Corollary~3.5 &
+\lean{urnMatrixEntry}, \lean{urnMatrix_left_eigenvector},
+\lean{urnMatrixEntry_toReal_summable}, \lean{urnMatrix_left_eigenvector_ennreal}\newline
+\textit{Files:} \lean{UrnMatrix.lean}\\
+\addlinespace
+Proposition~2.7(c), root loops and local times &
+\lean{rootLoopAt}, \lean{rootLoopCount}, \lean{rootLoopTime},
+\lean{edgeLocalTime}, \lean{tbrwTrajectory_ae_localTime_identity}\newline
+\textit{Files:} \lean{UrnSpectral.lean}\\
+\addlinespace
+Branching process and critical extinction &
+\lean{bpStepPMF}, \lean{bpTrajectory}, \lean{bpTrajectory_count_expectation},
+\lean{critical_bp_ae_extinction}\newline
+\textit{Files:} \lean{BranchingProcess.lean}\\
+\addlinespace
+Independent-urns coupling, Proposition~2.7, Theorem~1.1 &
+\lean{urnArrayMeasure}, \lean{simTBRW}, \lean{simBP}, \lean{simTBRW_law},
+\lean{simBP_law}, \lean{simTBRW_height_lt_of_simBP_eq_nil},
+\lean{simBPTree_pos_type_treeHeight_ge}\newline
+\textit{Files:} \lean{TBRWCoupling.lean}\\
+\addlinespace
+Survival upper bound (Proposition~\ref{prop:surv-upper}) &
+\lean{survReal}, \lean{survShortfall_2m_ge}, \lean{survReal_succ_add_shortfall},
+\lean{piSurvReal_le_log_div_of_critical}, \lean{survReal_le_log_div},
+\lean{survReal_le_pow_mul_log_div}\newline
+\textit{Files:} \lean{TBRWSurvivalBounds.lean}\\
+\addlinespace
+Truncated Lyapunov and survival lower bound &
+\lean{bpTrajectoryTrunc}, \lean{piInf}, \lean{piKFirstMoment_ge_half},
+\lean{piKWeightedSecondMoment_le_dlogd}, \lean{paleyZygmund_bpLength_piK},
+\lean{eventually_survival_mul_dlogd_ge},
+\lean{eventually_full_survival_mul_dlogd_ge},
+\lean{statA}, \lean{statB}, \lean{lyapunovPhi}, \lean{lintegral_urnWeightedA_sq_le}\newline
+\textit{Files:} \lean{TBRWTruncated.lean}, \lean{TBRWLyapunov.lean}\\
+\addlinespace
+Type-$1$ survival lower bound (Proposition~\ref{prop:surv-lower}) &
+\lean{eventually_type_one_second_moment_le}, \lean{eventually_survReal_type_one_ge}\newline
+\textit{Files:} \lean{TBRWTypeGrowth.lean}\\
+\addlinespace
+Root-urn envelopes and dyadic tails &
+\lean{colorC}, \lean{colorA}, \lean{goodColor}, \lean{colorC_lower_envelope_tail},
+\lean{colorC_upper_tail_le}, \lean{urnZeroTime_rootStopIndex_tail_le},
+\lean{dyadicPow}, \lean{dyadic_rootLoopCount_tail_summable},
+\lean{dyadic_height_tail_summable}, \lean{eventually_heightLogRatio_le_of_dyadic}\newline
+\textit{Files:} \lean{TBRWRootUrnEnvelopes.lean}\\
+\addlinespace
+Tree-height exponent (Theorem~\ref{thm:main}(a)) &
+\lean{tbrwTrajectory_ae_heightLogRatio_upper},
+\lean{dyadic_height_lower_tail_summable} (private),
+\lean{question_1_5_tree_height_proved}\newline
+\textit{Files:} \lean{TBRWTreeHeight.lean}\\
+\addlinespace
+Walker-depth upper half &
+\lean{tbrwTrajectory_tendsto_measureReal_depthLogRatio_upper}\newline
+\textit{Files:} \lean{TBRWWalkerDepthUpper.lean}\\
+\addlinespace
+Even/odd side split and zero-side coupling &
+\lean{sideColor}, \lean{isSide}, \lean{sideVisits_eq_entry_add_bpTotal},
+\lean{zeroSide}, \lean{simTrace_zeroSide_correspond},
+\lean{time_eq_zTime_add_two_sideBpTotal}, \lean{candTimes},
+\lean{card_candTimes_le_bp}\newline
+\textit{Files:} \lean{TBRWSide.lean}, \lean{TBRWSideSum.lean}, \lean{TBRWZeroSide.lean}\\
+\addlinespace
+Many side colours and bounded side children &
+\lean{urnSeenSide}, \lean{urnSeenSide_lt_tail_le}, \lean{card_boundedSideChildren_ge},
+\lean{exists_injective_boundedSideChildren},
+\lean{exists_boundedSideChildren_of_rootGood}\newline
+\textit{Files:} \lean{TBRWSideSeen.lean}, \lean{TBRWWalkerDepth.lean}\\
+\addlinespace
+Window, tail, aperiodicity and Fourier decay &
+\lean{measureReal_window_ge_of_moments_surv},
+\lean{eventually_bpPosHalfVolume_window_ge_uniform},
+\lean{eventually_bpTotalSum_window_ge_uniform},
+\lean{eventually_bpTotalSum_tail_small},
+\lean{bpTotalSum_charFun_small_theta_decay},
+\lean{bpTotalSum_aperiodicity_bound},
+\lean{bpTotalSum_product_charFun_integral_bound}\newline
+\textit{Files:} \lean{TBRWVolumeWindow.lean}, \lean{TBRWVolumeTransfer.lean},
+\lean{TBRWCharFunDecay.lean}, \lean{TBRWAperiodicity.lean},
+\lean{TBRWProductFourier.lean}\\
+\addlinespace
+Side atom bounds and fixed-time union bound &
+\lean{sideBpTotalFromRoot_atom_le}, \lean{sideBpTotalFromSideRows_atom_le},
+\lean{measureReal_side_atom_inter_le}, \lean{depth_side_union_le},
+\lean{lintegral_candTimes_good_le}, \lean{depth_side_union_le_concrete},
+\lean{few_visits_bad_measure_le}, \lean{main_term_tendsto_zero}\newline
+\textit{Files:} \lean{TBRWSideProbability.lean}, \lean{TBRWWalkerDepth.lean},
+\lean{TBRWWalkerDepthFinal.lean}\\
+\addlinespace
+Walker-depth lower bound and Theorem~\ref{thm:main}(b) &
+\lean{tbrwTrajectory_tendsto_measureReal_depthLogRatio_lower},
+\lean{question_1_5_walker_depth_proved}\newline
+\textit{Files:} \lean{TBRWWalkerDepthConclusion.lean}\\
+\end{longtable}
+\endgroup
+
+\subsection{Verification data}
+
+The repository enforces warnings-as-errors via
+\lean{moreLeanArgs = ["-DwarningAsError=true"]} in \lean{lakefile.toml} for both the
+library and the smoke executable.  The verification commands and their outcomes are:
+\begin{itemize}
+\item \lean{make build}: \emph{Build completed successfully (6740 jobs)}, with no
+  warnings and no \lean{sorry}.
+\item \lean{make smoke}: the executable runs concrete checks of the definitions in
+  \lean{Defs.lean} (depth-$2$ grow/move checks for \lean{walkerDepth} and
+  \lean{treeHeight}, \lean{walkerChildren}/\lean{movePMF} checks,
+  \lean{leafMean}/\lean{leafSecondMoment} checks) and prints the axiom sets of the two
+  headline theorems.  Both report
+  \[
+    \texttt{[\detokenize{propext}, Classical.choice, \detokenize{Quot.sound}]},
+  \]
+  i.e.\ only Lean's standard axioms.
+\end{itemize}
+
+\paragraph{Acknowledgement of scope.}
+The formalization proves the exponent forms of Question~1.5 under the finite
+second-moment hypothesis; the sharp $\sqrt n$ forms and the literal finite-mean-only
+statement remain outside its scope.  The mathematical content and its verification
+remain the responsibility of the author.
+\par\endgroup
+
+\begin{thebibliography}{9}
+\bibitem[BCKLS26]{EJP}
+A.~Blanc-Renaudie, C.~Cazaux, G.~Conchon-Kerjan, T.~Lions and A.~Singh,
+\emph{A phase transition for the biased tree-builder random walk},
+Electron. J. Probab. \textbf{31} (2026), article no.~23, 1--24;
+\href{https://doi.org/10.1214/25-EJP1460}{doi:10.1214/25-EJP1460};
+arXiv:2412.20852.
+\end{thebibliography}
+
+\end{document}
