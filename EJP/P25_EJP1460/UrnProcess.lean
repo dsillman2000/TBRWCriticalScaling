@@ -224,12 +224,19 @@ number of failures before `k - ℓ + 1` successes at success rate `ρ / (1 + ρ)
   negBinomPMF (ρ / (1 + ρ)) (by positivity)
     (div_le_one_of_le₀ (by linarith) (by positivity)) (k - ℓ)
 
+/-- The negative-binomial law for the number of failures before the required number of successes
+at success probability ρ/(1+ρ): the probability of m failures is the appropriate binomial
+coefficient times (ρ/(1+ρ))^(k-ℓ+1) times (1/(1+ρ))^m.
+-/
 @[simp] theorem urnYLaw_apply (ρ : ℝ) (hρ : 0 < ρ) (k ℓ m : ℕ) :
     urnYLaw ρ hρ k ℓ m =
       ENNReal.ofReal ((Nat.choose (m + (k - ℓ)) m : ℝ) *
         (ρ / (1 + ρ)) ^ (k - ℓ + 1) * (1 - ρ / (1 + ρ)) ^ m) :=
   negBinomPMF_apply _ _ _ _ _
 
+/-- Normalization of the negative-binomial draw-count law: its probabilities over all
+nonnegative integers m sum to one.
+-/
 theorem urnYLaw_tsum (ρ : ℝ) (hρ : 0 < ρ) (k ℓ : ℕ) :
     ∑' m : ℕ, urnYLaw ρ hρ k ℓ m = 1 :=
   negBinomPMF_tsum _ _ _ _

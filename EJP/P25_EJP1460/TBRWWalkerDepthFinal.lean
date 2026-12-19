@@ -234,6 +234,10 @@ lemma rootStopIndex_pos_of_unbounded {x : ℕ → UrnState × ℕ} {M : ℕ}
       urnZeroTime_zero]
   omega
 
+/-- Bad side-seen probability: the probability that the good color-count event holds but the
+number of side colors seen fails a linear lower bound somewhere between the lower cutoff
+and R₂ is bounded by a dyadic sum of exponential terms.
+-/
 lemma sideSeen_bad_measure_le
     (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (b : Bool)
     (R0 R2 m_min : ℕ) {cside c1 : ℝ}
@@ -761,6 +765,10 @@ lemma mem_sideEvents_of_good
         hdepth hm_ge hm_le hgood
   exact hside_exists
 
+/-- Concrete fixed-time side union bound: combining the root-good event, stopping-index bounds,
+and the uniform characteristic-function decay gives an explicit bound on the probability of
+the depth-side event up to time n.
+-/
 lemma depth_side_union_le_concrete
     (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (b : Bool)
     (n H m_min R2 Mhi R0 : ℕ) (c0 c1 : ℝ) (M : ℕ) {Breal C Cmass : ℝ}
@@ -846,6 +854,11 @@ lemma depth_side_union_le_concrete
         (Cmass * (R2 : ℝ))) :=
         mul_le_mul_of_nonneg_left hsum_le hB_nonneg
 
+/-- Few-visits tail estimate: the probability that the root-loop count at time 2^j is smaller
+than the root stopping index is bounded by the probability of branching-process survival
+plus the probability that the stopping time plus twice the truncated total population
+exceeds 2^j.
+-/
 lemma few_visits_bad_measure_le
     (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (δ : ℝ)
     (hν_summ : Summable fun j : ℕ => (j : ℝ) * (ν j).toReal)
@@ -941,6 +954,10 @@ lemma few_visits_bad_measure_le
     _ = _ := by rw [hFa, hFb]
 
 set_option maxHeartbeats 2000000 in
+/-- Vanishing of the main Fourier term: along the dyadic scales, the product of the logarithmic
+characteristic-function bound and the polynomial root-good/candidate-count factor tends to
+zero.
+-/
 lemma main_term_tendsto_zero
     (δ : ℝ) (hδ : 0 < δ) (hδlt : δ < 1 / 32)
     {cside c0R c1 C Cint m η qtail : ℝ}

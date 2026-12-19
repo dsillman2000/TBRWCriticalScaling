@@ -193,13 +193,15 @@ theorem offspringPMF_count_expectation (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) 
 /-- One-generation transition of the multitype branching process on `List ℕ`:
 each particle `i` in the current list independently produces offspring `cs ~ offspringPMF i`,
 and all offspring lists are concatenated. -/
-@[expose] noncomputable def bpStepPMF (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) :
+@[expose] noncomputable def bpStepPMF
+    (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) :
     List ℕ → PMF (List ℕ)
   | [] => PMF.pure []
   | i :: rest => (offspringPMF ρ hρ ν i).bind fun cs =>
       (bpStepPMF ρ hρ ν rest).map fun rs => cs ++ rs
 
-/-- Trajectory law of the multitype branching process `Z` starting from a single type-`i` particle. -/
+/-- Trajectory law of the multitype branching process `Z` starting from a single
+type-`i` particle. -/
 @[expose] noncomputable def bpTrajectory (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (i : ℕ) :
     Measure (ℕ → List ℕ) :=
   trajFrom (bpStepPMF ρ hρ ν) [i]

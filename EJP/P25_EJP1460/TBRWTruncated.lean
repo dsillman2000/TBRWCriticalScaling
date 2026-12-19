@@ -1277,6 +1277,10 @@ theorem piKWeightedIncrement_le {m m₂ t ρ κ k1 a C : ℝ} (ν : PMF ℕ) (K 
       omega
     rw [ite_eq_right hnot]
 
+/-- Recursive envelope bound for the truncated second moment: the weighted second-moment
+envelope at generation r is at most 1 + r times a constant depending on the truncation
+cutoff K and the critical parameters.
+-/
 theorem piKWeightedBound_le {m m₂ t ρ κ k1 a C : ℝ} (ν : PMF ℕ) (K : ℕ)
     (hm : 0 < m) (hρ : ρ = 1 + 2 * m) (hρpos : 0 < ρ) (ht1 : t < 1 + m)
     (ht : 1 ≤ t) (ht2 : t ^ 2 < ρ)
@@ -1438,6 +1442,10 @@ theorem piKWeightedSecondMoment_le (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (K d
         rw [tsum_add]
 
 
+/-- Truncated second-moment bound: at criticality and for K = ⌈c log d⌉ with c log(ρ/t) > 1, the
+π_K-weighted expected squared population at generation d is at most 1 + d C² C₂ (K+1) +
+C²/(1 - t²/ρ), hence O(d log d).
+-/
 theorem piKWeightedSecondMoment_le_dlogd {m m₂ t ρ κ k1 a C : ℝ} (ν : PMF ℕ) (K : ℕ)
     (hm : 0 < m) (hρ : ρ = 1 + 2 * m) (hρpos : 0 < ρ) (ht1 : t < 1 + m)
     (ht : 1 ≤ t) (ht2 : t ^ 2 < ρ)
@@ -1565,6 +1573,10 @@ theorem integrable_length_sq_bpTrajectoryTruncPiK (ρ : ℝ) (hρ : 0 < ρ) (ν 
   rw [lintegral_ofReal_length_sq_bpTrajectoryTruncPiK]
   exact hfin
 
+/-- Paley–Zygmund inequality for the truncated π_K mixture: if the expected truncated population
+length at generation d is at least c, then c² is at most the probability of non-extinction
+at generation d times the weighted second moment.
+-/
 theorem paleyZygmund_bpLength_piK {c : ℝ} (hc : 0 ≤ c)
     (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (K d : ℕ)
     (hfirst : c ≤ ∫ Z, ((Z d).length : ℝ) ∂(bpTrajectoryTruncPiK ρ hρ ν K))
@@ -2057,6 +2069,9 @@ private lemma tendsto_d_mul_pow_ceil_log_zero {r c C : ℝ} (hrpos : 0 < r) (hr1
   exact squeeze_zero' hnonneg hbound hzero
 
 
+/-- Eventual smallness of the truncation loss: for K = ⌈c log d⌉ with c log(ρ/t) > 1, d times
+the geometric truncation error is eventually at most 1/4.
+-/
 theorem eventually_d_mul_loss_le_quarter {ρ t C c : ℝ} (hρ : 0 < ρ)
     (ht : 1 ≤ t) (htρ : t < ρ) (hC0 : 0 ≤ C) (hclog : 1 < c * Real.log (ρ / t)) :
     ∀ᶠ d : ℕ in atTop,
@@ -2078,6 +2093,10 @@ theorem eventually_d_mul_loss_le_quarter {ρ t C c : ℝ} (hρ : 0 < ρ)
   rw [hcast, ← ENNReal.ofReal_mul (Nat.cast_nonneg d)]
   exact ENNReal.ofReal_le_ofReal hreal
 
+/-- Eventual truncated first-moment lower bound: at criticality and for K = ⌈c log d⌉ with c
+log(ρ/t) > 1, the π_K-weighted expected population at generation d is eventually at least
+1/4.
+-/
 theorem piKWeightedFirstMoment_ge_quarter {ρ t C c : ℝ} (hρ : 0 < ρ) (ν : PMF ℕ)
     (ht : 1 ≤ t) (htρ : t < ρ) (hC0 : 0 ≤ C) (hc : 0 < c)
     (hclog : 1 < c * Real.log (ρ / t))
@@ -2174,6 +2193,10 @@ theorem eventually_quarter_le_integral_length {ρ t C c : ℝ} (hρ : 0 < ρ) (�
   rwa [ENNReal.toReal_ofReal (by norm_num : (0 : ℝ) ≤ 1 / 4)] at h
 
 
+/-- Eventual Paley–Zygmund estimate at criticality: for K = ⌈c log d⌉ with c log(ρ/t) > 1, the
+probability that the truncated π_K mixture is alive at generation d times its weighted
+second moment is eventually at least 1/16.
+-/
 theorem eventually_paleyZygmund_survival {m m₂ t ρ κ k1 a C c : ℝ} (ν : PMF ℕ)
     (hm : 0 < m) (hρ : ρ = 1 + 2 * m) (hρpos : 0 < ρ) (ht1 : t < 1 + m)
     (ht : 1 ≤ t) (ht2 : t ^ 2 < ρ)
@@ -2353,6 +2376,10 @@ theorem eventually_secondMoment_toReal_le {m m₂ t ρ κ k1 a C c : ℝ} (ν : 
         ring
 
 
+/-- Truncated mixture survival lower bound: eventually the probability that the truncated π_K
+mixture is alive at generation d, multiplied by d log d, is at least an explicit positive
+constant.
+-/
 theorem eventually_survival_mul_dlogd_ge {m m₂ t ρ κ k1 a C c : ℝ} (ν : PMF ℕ)
     (hm : 0 < m) (hρ : ρ = 1 + 2 * m) (hρpos : 0 < ρ) (ht1 : t < 1 + m)
     (ht : 1 ≤ t) (ht2 : t ^ 2 < ρ)
@@ -2653,6 +2680,10 @@ lemma survFullE_succ (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (d : ℕ) (s : Lis
   refine tsum_congr fun s' => ?_
   congr 1
 
+/-- Dominance of survival probabilities: survival at generation d is monotone with respect to
+list inclusion, and the truncated process started from a sublist is dominated by the full
+process.
+-/
 theorem surv_trunc_dom_full (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (K : ℕ) :
     ∀ d : ℕ,
       (∀ s₁ s₂ : List ℕ, s₁.Sublist s₂ →
@@ -2701,6 +2732,9 @@ theorem surv_trunc_dom_full (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (K : ℕ) :
                 simpa using h
           _ = survFullE ρ hρ ν (d + 1) s₂ := (survFullE_succ ρ hρ ν d s₂).symm
 
+/-- The normalized critical left eigenvector of the urn expectation matrix: the weight at index
+i is (1 - ρ⁻¹) ρ⁻ⁱ for ρ > 1.
+-/
 @[expose] noncomputable def piInf (ρ : ℝ) (i : ℕ) : ℝ :=
   (1 - ρ⁻¹) * ρ⁻¹ ^ i
 
@@ -2822,6 +2856,10 @@ theorem eventual_factor_ge_half {ρ c : ℝ} (hρ1 : 1 < ρ) (hc : 0 < c) :
       _ = 1 - ρ⁻¹ ^ (⌈c * Real.log d⌉₊ + 1) := by ring
   linarith
 
+/-- Comparison of truncated and full mixtures: if the truncated π_K weights capture at least
+half of the total weight, then the survival probability of the truncated mixture is at most
+twice that of the full π mixture.
+-/
 theorem measureReal_trunc_le_two_mul_pi {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : 1 < ρ) (ν : PMF ℕ)
     (K d : ℕ)
     (hcK : (1 / 2 : ℝ) ≤
@@ -2889,6 +2927,9 @@ theorem measureReal_trunc_le_two_mul_pi {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : 1 < ρ
   simpa [ENNReal.toReal_mul] using hreal
 
 
+/-- Full-mixture survival lower bound: eventually the probability that the full π mixture is
+alive at generation d, multiplied by d log d, is at least an explicit positive constant.
+-/
 theorem eventually_full_survival_mul_dlogd_ge {m m₂ t ρ κ k1 a C c : ℝ} (ν : PMF ℕ)
     (hm : 0 < m) (hρ : ρ = 1 + 2 * m) (hρpos : 0 < ρ) (ht1 : t < 1 + m)
     (ht : 1 ≤ t) (ht2 : t ^ 2 < ρ)
@@ -2962,6 +3003,10 @@ theorem eventually_full_survival_mul_dlogd_ge {m m₂ t ρ κ k1 a C c : ℝ} (�
   exact h3
 
 
+/-- Full-mixture nonemptiness lower bound: eventually the probability that the full π mixture
+has a nonempty generation d, multiplied by d log d, is at least an explicit positive
+constant.
+-/
 theorem eventually_full_survival_nonempty_mul_dlogd_ge {m m₂ t ρ κ k1 a C c : ℝ} (ν : PMF ℕ)
     (hm : 0 < m) (hρ : ρ = 1 + 2 * m) (hρpos : 0 < ρ) (ht1 : t < 1 + m)
     (ht : 1 ≤ t) (ht2 : t ^ 2 < ρ)

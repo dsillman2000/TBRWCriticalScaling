@@ -19,6 +19,8 @@ with a quantitative tail bound from a weighted supermartingale. Together with th
 finite-total-draw bound this yields many active side children with bounded type.
 -/
 
+/-- The set of non-zero colors of side b that have been drawn by time t.
+-/
 noncomputable def urnSeenSide (b : Bool) (x : ℕ → UrnState × ℕ) (t : ℕ) : Finset ℕ := by
   classical
   exact (urnSeenNonzero x t).filter fun i => sideColor b i
@@ -661,6 +663,10 @@ private lemma lintegral_sideSeenWeight_chain_le (b : Bool) (ρ : ℝ) (hρ : 0 <
               rw [pow_succ]
               ring
 
+/-- Exponential lower-tail bound for side colors: on the good color-count event with linear
+growth conditions, the probability that fewer than M colors of side b have been seen by time
+R is at most 2^(M-1) (15/16)^(R-S).
+-/
 lemma urnSeenSide_lt_tail_le (b : Bool) (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ)
     (R0 M S R : ℕ) (c1 : ℝ) (hM : 0 < M) (hSR : S ≤ R)
     (hR0 : ∀ r, S ≤ r → r < R → R0 ≤ r)
@@ -814,7 +820,7 @@ noncomputable def boundedSideChildren (x : ℕ → UrnState × ℕ) (b : Bool) (
     1 ≤ urnColorCount x m c ∧ urnColorCount x m c ≤ Y0
 
 /-- Deterministic pigeonhole: if side `b` has seen at least `c0 * m` distinct
-colours, then at least `(c0 / 2) * m` side children have multiplicity in `[1, Y0]`
+colors, then at least `(c0 / 2) * m` side children have multiplicity in `[1, Y0]`
 whenever `2 ≤ c0 * (Y0 + 1)`. -/
 lemma card_boundedSideChildren_ge {x : ℕ → UrnState × ℕ} (hx : UrnGood x)
     (b : Bool) (m Y0 : ℕ) {c0 : ℝ} (_hc0 : 0 < c0) (_hc0_le : c0 ≤ 1)

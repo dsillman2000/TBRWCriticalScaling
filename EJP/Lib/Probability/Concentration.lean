@@ -236,6 +236,9 @@ lemma pmfTruncMGF_nonneg (ν : PMF ℕ) (B : ℕ) (θ : ℝ) :
   unfold pmfTruncMGF
   exact tsum_nonneg fun j => mul_nonneg ENNReal.toReal_nonneg (Real.exp_pos _).le
 
+/-- The truncated mean of a probability distribution on the natural numbers: the expected value
+of the random variable capped at B, computed from the distribution's probabilities.
+-/
 @[expose] noncomputable def pmfTruncMean (ν : PMF ℕ) (B : ℕ) : ℝ :=
   ∑' j : ℕ, (ν j).toReal * truncInc B j
 

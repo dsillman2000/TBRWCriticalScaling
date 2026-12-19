@@ -673,9 +673,10 @@ private lemma survTruncE_eq_measureReal {ρ : ℝ} (hρ : 0 < ρ) (ν : PMF ℕ)
     rw [hset, measure_set_length_ne_zero_eq_lint]
   rw [hE]
 
-/-- **Type-1 survival lower bound.** Combining the type-1 first-moment lower bound with
-the `O(d log d)` second-moment bound and Cauchy–Schwarz gives
-`survReal D 1 ≥ c / (D log D)` eventually for a fixed `c > 0`. -/
+/-- Type-1 survival lower bound: combining the type-1 first-moment lower bound with
+the order d log d second-moment bound yields a positive constant c such that,
+eventually, the survival probability at generation D starting from one particle of
+type 1 is at least c / (D log D). -/
 theorem eventually_survReal_type_one_ge {m m₂ t ρ κ k1 a C c : ℝ} (ν : PMF ℕ)
     (hm : 0 < m) (hρ : ρ = 1 + 2 * m) (hρpos : 0 < ρ) (ht1 : t < 1 + m)
     (ht : 1 ≤ t) (ht2 : t ^ 2 < ρ)

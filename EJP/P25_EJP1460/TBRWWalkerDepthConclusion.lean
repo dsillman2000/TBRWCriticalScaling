@@ -47,6 +47,10 @@ lemma measurableSet_urnSeenSide_all (b : Bool) (m_min R2 : ℕ) (cside : ℝ) :
     measurableSet_le measurable_const (hnat.comp (measurable_urnSeenSide_card b m))
 
 set_option maxHeartbeats 4000000 in
+/-- Lower half of the critical walker-depth exponent: for 0 < ε < 1/4, the probability that the
+logarithmic walker depth at time n is less than 1/2 - ε tends to zero as n tends to
+infinity.
+-/
 theorem tbrwTrajectory_tendsto_measureReal_depthLogRatio_lower
     (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (hν0 : ν 0 < 1)
     {m m₂ : ℝ} (hmean : (leafMean ν).toReal = m)
@@ -671,6 +675,10 @@ theorem tbrwTrajectory_tendsto_measureReal_depthLogRatio_lower
     simpa [Nat.pow_succ, mul_comm] using hlt_raw
   exact hbn n hpow_le hlt
 
+/-- The critical walker depth has logarithmic exponent 1/2 in probability: for every positive ε,
+the probability that the absolute difference between log max(1, walker depth at time n) /
+log n and 1/2 is at least ε tends to zero.
+-/
 theorem question_1_5_walker_depth_proved : Question_1_5_walker_depth := by
   intro ν hν0 hmean_top hsecond_top ρ hρ hcrit ε hε
   classical

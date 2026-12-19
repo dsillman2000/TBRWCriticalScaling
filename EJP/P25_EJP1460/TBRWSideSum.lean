@@ -18,7 +18,7 @@ subtree visits, and the resulting identity
 `sideVisits U b n = ∑_{c side} (y_c + 2 Ṽ_c)` when the walker ends outside side `b`.
 -/
 
-/-- Root-child parity: colour `c` belongs to side `b` when its parity is `b`. -/
+/-- Root-child parity: color `c` belongs to side `b` when its parity is `b`. -/
 @[expose] def sideColor (b : Bool) (c : ℕ) : Prop :=
   c % 2 = if b then 1 else 0
 

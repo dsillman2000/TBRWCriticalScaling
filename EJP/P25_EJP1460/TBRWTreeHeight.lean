@@ -2016,7 +2016,10 @@ theorem dyadic_F1b_summable
 
 
 set_option maxHeartbeats 3000000 in
-private theorem dyadic_height_lower_tail_summable
+/-- Dyadic summability of the tree-height lower tail: for 0 < δ < 1/8, the probability that the
+tree height at time 2^j is less than 2^(floor((1/2-4δ)j)) is summable in j.
+-/
+theorem dyadic_height_lower_tail_summable
     (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (hν0 : ν 0 < 1)
     {m m₂ : ℝ} (hmean : (leafMean ν).toReal = m)
     (hsecond : (leafSecondMoment ν).toReal = m₂)
@@ -2399,6 +2402,9 @@ theorem question_1_5_tree_height_proved : Question_1_5_tree_height := by
     linarith
 
 
+/-- Monotonicity of logarithmic heights: for n > 1, the logarithmic walker depth is at most the
+logarithmic tree height.
+-/
 lemma depthLogRatio_le_heightLogRatio (s : TBRWState) {n : ℕ} (hn : 1 < n) :
     depthLogRatio s n ≤ heightLogRatio s n := by
   unfold depthLogRatio heightLogRatio

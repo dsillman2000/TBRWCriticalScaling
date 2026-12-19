@@ -77,6 +77,10 @@ lemma extE_empty (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) : ∀ d : ℕ,
       · intro s' hs'
         simp [PMF.pure_apply, hs']
 
+/-- Factorization of extinction probabilities: the probability of extinction at generation d
+starting from a list of types is the product of the extinction probabilities of the
+individual types.
+-/
 lemma extE_factor (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) :
     ∀ (d : ℕ) (s : List ℕ),
       extE ρ hρ ν d s = (s.map fun k => extE ρ hρ ν d [k]).prod := by
@@ -175,6 +179,9 @@ lemma survFullE_ne_top (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (d : ℕ) (s : L
   ne_top_of_le_ne_top ENNReal.one_ne_top (survFullE_le_one ρ hρ ν d s)
 
 
+/-- The survival probability at generation d starting from one particle of type i: the
+probability that the multitype branching process is still nonempty at generation d.
+-/
 @[expose] noncomputable def survReal (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (d i : ℕ) : ℝ :=
   (survFullE ρ hρ ν d [i]).toReal
 
@@ -210,6 +217,10 @@ lemma extReal_le_one (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (d i : ℕ) :
   rw [← ENNReal.toReal_one]
   exact ENNReal.toReal_mono ENNReal.one_ne_top (extE_le_one ρ hρ ν d [i])
 
+/-- One-step recursion for survival: at generation d+1, the survival probability of a type-i
+particle equals the expected value over its offspring list of one minus the product of the
+extinction probabilities of the children at generation d.
+-/
 theorem survReal_succ (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (d i : ℕ) :
     survReal ρ hρ ν (d + 1) i =
       ∑' L : List ℕ, (offspringPMF ρ hρ ν i L).toReal *
@@ -432,6 +443,10 @@ lemma summable_offspringPMF_list_sum_survListReal (ρ : ℝ) (hρ : 0 < ρ) (ν 
           refine mul_le_mul_of_nonneg_left (survListReal_le_one ρ hρ ν d L) ENNReal.toReal_nonneg
       _ = (offspringPMF ρ hρ ν i L).toReal := mul_one _
 
+/-- Survival identity with shortfall at criticality: the survival probability at generation d+1
+plus the one-step shortfall equals the expected sum over children of the parent type's
+survival probabilities at generation d, weighted by the expectation matrix.
+-/
 theorem survReal_succ_add_shortfall {ρ : ℝ} (hρ : 0 < ρ) {ν : PMF ℕ}
     (hν_summ : Summable fun j : ℕ => (j : ℝ) * (ν j).toReal)
     (hν_pos : 0 < ∑' j : ℕ, (j : ℝ) * (ν j).toReal)
@@ -499,6 +514,9 @@ lemma survShortfallPoint_nonneg (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (d : �
     (fun k _ => survReal_nonneg ρ hρ ν d k) (fun k _ => survReal_le_one ρ hρ ν d k)
   linarith
 
+/-- Nonnegativity of the one-step survival shortfall: the expected sum of the children's
+survival probabilities dominates the probability that at least one child lineage survives.
+-/
 lemma survShortfall_nonneg (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (d i : ℕ) :
     0 ≤ survShortfall ρ hρ ν d i := by
   unfold survShortfall
@@ -632,6 +650,9 @@ lemma piSurvE_le_one {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : 1 < ρ) (ν : PMF ℕ) (d
   rw [bpTrajectoryPi_univ hρ hρ1 ν] at hsub
   exact hsub
 
+/-- The drop in the π-weighted survival probability between generations d and d+1 equals the
+π-weighted expected one-step shortfall at generation d.
+-/
 theorem piSurv_sub_succ_eq_shortfall {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : 1 < ρ) {ν : PMF ℕ}
     (hν_summ : Summable fun j : ℕ => (j : ℝ) * (ν j).toReal)
     (hν_pos : 0 < ∑' j : ℕ, (j : ℝ) * (ν j).toReal)
@@ -4925,6 +4946,10 @@ lemma measurable_ofReal_survListReal_offspringList {ρ : ℝ} (hρ : 0 < ρ) (ν
       ENNReal.ofReal (survListReal ρ hρ ν d L) := Measurable.of_discrete
   exact hL.comp (measurable_offspringList m)
 
+/-- Quadratic shortfall inequality at criticality: the square of the survival probability at
+generation d+1 from type m is at most the expected one-step shortfall at generation d from
+type 2m.
+-/
 theorem survShortfall_2m_ge {ρ : ℝ} (hρ : 0 < ρ) {ν : PMF ℕ}
     (hν_summ : Summable fun j : ℕ => (j : ℝ) * (ν j).toReal)
     (hν_pos : 0 < ∑' j : ℕ, (j : ℝ) * (ν j).toReal)
@@ -5061,6 +5086,9 @@ lemma piInf_pos {ρ : ℝ} (hρ1 : 1 < ρ) (k : ℕ) : 0 < piInf ρ k := by
   unfold piInf
   exact mul_pos (by linarith) (pow_pos (inv_pos.mpr hρpos) k)
 
+/-- Critical mixture survival upper bound: at criticality, the π-weighted survival probability
+at generation N is O(log N / N) as N tends to infinity.
+-/
 theorem piSurvReal_le_log_div_of_critical {ρ : ℝ} (hρ : 0 < ρ) {ν : PMF ℕ}
     (hν_summ : Summable fun j : ℕ => (j : ℝ) * (ν j).toReal)
     (hν_pos : 0 < ∑' j : ℕ, (j : ℝ) * (ν j).toReal)
@@ -5072,6 +5100,9 @@ theorem piSurvReal_le_log_div_of_critical {ρ : ℝ} (hρ : 0 < ρ) {ν : PMF �
   exact piSurvReal_le_log_div hρ hρ1 hν_summ hν_pos hcrit hρν
     (fun d m hm => survShortfall_2m_ge hρ hν_summ hν_pos hcrit hρν d m hm)
 
+/-- Fixed-type critical survival upper bound: for each starting type k there is a constant C_k
+such that the survival probability at generation N is at most C_k log N / N for every N ≥ 2.
+-/
 theorem survReal_le_log_div {ρ : ℝ} (hρ : 0 < ρ) {ν : PMF ℕ}
     (hν_summ : Summable fun j : ℕ => (j : ℝ) * (ν j).toReal)
     (hν_pos : 0 < ∑' j : ℕ, (j : ℝ) * (ν j).toReal)

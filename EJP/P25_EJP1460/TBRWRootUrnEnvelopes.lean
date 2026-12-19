@@ -39,9 +39,14 @@ private noncomputable def prefixNextColorA (t : ℝ) (r : ℕ)
   ∑ c ∈ Finset.Icc 1 (s'.1.colors - 1),
     t ^ (prefixColorCount r p c + if s'.2 = c then 1 else 0)
 
+/-- The number of non-root colors in the urn at time r: the total number of colors minus one.
+-/
 @[expose] noncomputable def colorC (x : ℕ → UrnState × ℕ) (r : ℕ) : ℕ :=
   (x r).1.colors - 1
 
+/-- The weighted sum over non-root colors present at time r of t raised to the number of times
+each color has been drawn by time r.
+-/
 @[expose] noncomputable def colorA (t : ℝ) (x : ℕ → UrnState × ℕ) (r : ℕ) : ℝ :=
   ∑ c ∈ Finset.Icc 1 (colorC x r), t ^ urnColorCount x r c
 
@@ -430,6 +435,9 @@ private lemma tsum_urnStepPMF_prefixNextColorA_le
   ∀ (s : ℕ) (hs : s ≤ r), R ≤ s →
     c₁ * (s : ℝ) ≤ (((p ⟨s, Finset.mem_Iic.mpr hs⟩).1.colors - 1 : ℕ) : ℝ)
 
+/-- The lower-envelope condition for the number of non-root colors: from time R through time r,
+the color count is at least c₁ times the current time.
+-/
 @[expose] noncomputable def goodColor (x : ℕ → UrnState × ℕ) (R : ℕ) (c₁ : ℝ) (r : ℕ) : Prop :=
   ∀ s : ℕ, R ≤ s → s ≤ r → c₁ * (s : ℝ) ≤ (colorC x s : ℝ)
 
@@ -444,7 +452,7 @@ lemma prefixGoodColor_restrictLe (x : ℕ → UrnState × ℕ) (R r : ℕ) (c₁
     simpa [colorC, Preorder.frestrictLe_apply] using this
 
 /-- **One-step killed expectation inequality** for `A_r = ∑_{c≤C_r} t^{Y_r^c}`. -/
-private lemma lintegral_colorA_succ_good_le
+lemma lintegral_colorA_succ_good_le
     (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) {m : ℝ}
     (hmean : (leafMean ν).toReal = m) (hmean_top : leafMean ν ≠ ⊤)
     (hm_nonneg : 0 ≤ m) {t : ℝ} (ht : 1 ≤ t) {R r : ℕ} {c₁ : ℝ}
@@ -1354,6 +1362,11 @@ private lemma incTruncSum_mono (B : ℕ) (x : ℕ → UrnState × ℕ) {N M : �
     (Finset.range_subset_range.mpr hNM)
     (fun s _ _ => truncInc_nonneg B (colorInc x s))
 
+/-- Lower-envelope tail bound for the number of colors: if the truncated mean μ_B satisfies q c₁
+< μ_B and the initial size and rate conditions hold, then the probability that the color
+count falls below c₁ r for some r between N₀ and R₂ is at most 2 exp(-2(μ_B - q c₁)² N₀ /
+B²).
+-/
 lemma colorC_lower_envelope_tail (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ)
     {B : ℕ} (hB : 0 < B) {c₁ q : ℝ} (hc₁ : 0 < c₁) (hq1 : 1 < q)
     (hμq : q * c₁ < pmfTruncMean ν B)
@@ -2896,6 +2909,10 @@ private lemma sum_fin_pow_half_le (K : ℕ) :
         norm_num
 
 
+/-- Upper-envelope Chebyshev bound for the number of colors: with mean m and second moment m₂,
+the probability that the color count exceeds 3 m r at some time r between R and R₂ is at
+most 8(m₂ + m²)/(m² R).
+-/
 lemma colorC_upper_tail_le (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ)
     {m m₂ : ℝ} (hmean : (leafMean ν).toReal = m)
     (hsecond : (leafSecondMoment ν).toReal = m₂)
@@ -3679,6 +3696,10 @@ lemma exists_urnZeroCount_eq_of_le {x : ℕ → UrnState × ℕ} {k N : ℕ}
         · rw [hsucc, ite_eq_right hd, add_zero] at hle
           omega
 
+/-- Tail bound for the root stopping index: on the good color-count event, the probability that
+the stopping time for seeing M positive-draw children exceeds R₂ is at most 2^(M-1)
+(7/8)^(R-S) plus 8(m₂+m²)/(m²R) plus exp(-(ρ/(6m)) log((R₂+1)/(R+1))).
+-/
 lemma urnZeroTime_rootStopIndex_tail_le (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ)
     (hν_summ : Summable fun j : ℕ => (j : ℝ) * (ν j).toReal)
     (hρν : (∑' j : ℕ, (j : ℝ) * (ν j).toReal) < ρ)
@@ -4400,6 +4421,8 @@ lemma real_pow_eq_exp_log_mul {x : ℝ} (hx : 0 < x) (n : ℕ) :
     x ^ n = Real.exp (Real.log x * (n : ℝ)) := by
   rw [← Real.rpow_natCast, Real.rpow_def_of_pos hx]
 
+/-- The dyadic scale 2 raised to the floor of a j.
+-/
 @[expose] noncomputable def dyadicPow (a : ℝ) (j : ℕ) : ℕ :=
   2 ^ Nat.floor (a * (j : ℝ))
 
@@ -4777,6 +4800,9 @@ lemma eventually_const_mul_dyadicPow_le_mul_of_gt {a b c C : ℝ}
     _ ≤ Real.exp (L2 * ((a + b) * (j : ℝ)) - 2 * L2) := Real.exp_le_exp.mpr hexp_le
     _ ≤ (dyadicPow a j : ℝ) * (dyadicPow b j : ℝ) := hlower
 
+/-- Existence of critical height parameters: for m > 0 and ρ = 1 + 2m there exist t and c₁ with
+ρ/(1+m) < t < 1+m, t² < ρ, 1 ≤ t, 0 < c₁, t-1 < c₁ < m.
+-/
 lemma exists_critical_height_parameters {m ρ : ℝ}
     (hm : 0 < m) (hcrit : ρ = 1 + 2 * m) :
     ∃ t c1 : ℝ,
@@ -4818,6 +4844,10 @@ lemma exists_critical_height_parameters {m ρ : ℝ}
   have hc1m : c1 < m := by dsimp [c1]; linarith
   exact ⟨t, c1, hαt, ht1m, htsq, le_of_lt ht_gt_one, hc1pos, htc1, hc1m⟩
 
+/-- Dyadic summability of the root-loop tail: for 0 < δ, the probability that the root stopping
+index for the dyadic scale 2^(floor((1/2+δ)j)) is at most the root-loop count by time 2^j is
+summable in j.
+-/
 theorem dyadic_rootLoopCount_tail_summable
     (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (hν0 : ν 0 < 1)
     {m m₂ : ℝ} (hmean : (leafMean ν).toReal = m)
@@ -5046,6 +5076,11 @@ theorem dyadic_rootLoopCount_tail_summable
     (fun j => measureReal_nonneg) hcoeff_summable htarget_le
 
 set_option maxHeartbeats 2000000 in
+/-- Dyadic summability of the branching-process tail: along geometric scales with four
+increasing positive parameters a < b < c < d, the probability that the simulated branching
+process started at the root stopping index is nonempty at the dyadic depth associated with d
+is summable in j.
+-/
 theorem dyadic_simBP_rootStopIndex_nonempty_summable
     (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (_hν0 : ν 0 < 1)
     {m m₂ : ℝ} (hmean : (leafMean ν).toReal = m)
@@ -5723,6 +5758,9 @@ private theorem dyadic_simBP_rootStopIndex_tail_summable
     haMpos haM_lt_aR haR_lt_aR2 haR2_lt_aH
 
 set_option maxHeartbeats 2000000 in
+/-- Dyadic summability of the tree-height upper tail: the probability that the tree height at
+time 2^j is at least 2^(floor((1/2+4δ)j)) is summable in j.
+-/
 theorem dyadic_height_tail_summable
     (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (hν0 : ν 0 < 1)
     {m m₂ : ℝ} (hmean : (leafMean ν).toReal = m)
@@ -5831,6 +5869,10 @@ theorem dyadic_height_tail_summable
   · exact measureReal_nonneg
   · exact Eventually.of_forall hpoint_le
 
+/-- Conversion from a dyadic upper estimate to a logarithmic height bound: if a nondecreasing
+sequence h satisfies h(2^j) < 2^(floor(a j)) eventually, then log max(1,h(n))/log n is
+eventually at most a + η for every η > 0.
+-/
 lemma eventually_heightLogRatio_le_of_dyadic
     {h : ℕ → ℕ} (hmono : Monotone h)
     {a : ℝ} (ha : 0 < a)

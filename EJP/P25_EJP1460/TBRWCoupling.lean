@@ -2095,7 +2095,8 @@ private lemma infinitePi_flatMap_offspringList {ι : Type} [DecidableEq ι]
       bpStepPMF ρ hρ ν (L.map Prod.snd) ys :=
   infinitePi_flatMap_offspringList_aux ρ hρ ν L.length L rfl hnodup ys
 
-/-- The simulated branching process `simBP U k` has the exact law `bpTrajectory ρ hρ ν k`. -/
+/-- The simulated branching process started from type k has the same law as the
+multitype branching process started from one type-k particle. -/
 theorem simBP_law (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (k : ℕ) :
     (urnArrayMeasure ρ hρ ν).map (fun U => simBP U k) = bpTrajectory ρ hρ ν k := by
   unfold bpTrajectory trajFrom

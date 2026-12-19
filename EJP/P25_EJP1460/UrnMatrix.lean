@@ -350,8 +350,9 @@ theorem urnMatrixEntry_ne_top {ρ : ℝ} (hρ : 0 < ρ) {ν : PMF ℕ}
   rw [urn_localTime_lintegral_eq hρ hν_summ hρν i k]
   exact ENNReal.ofReal_ne_top
 
-/-- Corollary 3.5 lifted to `ℝ≥0∞`:
-`∑' i, ENNReal.ofReal (ρ⁻¹ ^ i) * M_{i,k} = ENNReal.ofReal (λ(ρ) * ρ⁻¹ ^ k)`. -/
+/-- Corollary 3.5 for nonnegative extended-real weights: the weighted sum over i of
+ρ⁻ⁱ times the expected number of type-k children of a type-i particle equals
+(ν̄ / (ρ - ν̄ - 1)) ρ⁻ᵏ, with both sides read in the nonnegative extended reals. -/
 theorem urnMatrix_left_eigenvector_ennreal {ρ : ℝ} (hρ : 0 < ρ) {ν : PMF ℕ}
     (hν_summ : Summable fun j : ℕ => (j : ℝ) * (ν j).toReal)
     (hρν : (∑' j : ℕ, (j : ℝ) * (ν j).toReal) + 1 < ρ) (k : ℕ) :

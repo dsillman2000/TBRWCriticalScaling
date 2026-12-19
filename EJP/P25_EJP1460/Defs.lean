@@ -192,7 +192,8 @@ instance (ρ : ℝ) (ν : PMF ℕ) (n : ℕ) : IsMarkovKernel (stepFamily ρ ν 
   infer_instance
 
 /-- Ionescu–Tulcea trajectory measure of the `(ρ, ν)`-biased TBRW started at `initialState`. -/
-@[expose] noncomputable def tbrwTrajectory (ρ : ℝ) (ν : PMF ℕ) : Measure (Π _ : ℕ, TBRWState) :=
+@[expose] noncomputable def tbrwTrajectory (ρ : ℝ) (ν : PMF ℕ) :
+    Measure (Π _ : ℕ, TBRWState) :=
   Kernel.trajMeasure (Measure.dirac initialState) (stepFamily ρ ν)
 
 instance (ρ : ℝ) (ν : PMF ℕ) : IsProbabilityMeasure (tbrwTrajectory ρ ν) := by

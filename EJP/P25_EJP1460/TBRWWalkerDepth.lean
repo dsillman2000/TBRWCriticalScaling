@@ -458,6 +458,10 @@ lemma depthQ_subset_depthRootCandSet (b : Bool) (n : ℕ)
   simp only [depthQ, depthRootCandSet, Set.mem_ofPred_eq] at hp ⊢
   exact ⟨hp.1, hp.2.1⟩
 
+/-- Extraction of bounded-multiplicity side children: on the root-good event, if M ≤ (c₀/2) m
+for some intermediate time m and Y₀ satisfies 2 ≤ c₀(Y₀+1), there is an injective choice of
+M side colors active at time m, each drawn between 1 and Y₀ times.
+-/
 lemma exists_boundedSideChildren_of_rootGood {x : ℕ → UrnState × ℕ}
     (b : Bool) (m_min R2 Y0 M : ℕ) {c0 : ℝ}
     (Extra : (ℕ → UrnState × ℕ) → Prop)
@@ -584,6 +588,10 @@ lemma sum_depthQ_real_le
     _ ≤ μprod.real (depthRootCandSet b n kFun H m_min R2 c0 Extra t) :=
         measureReal_mono hsub
 
+/-- Side-splitting union bound: the probability of the bad depth event in one side is bounded by
+the sum of the bad root terms and B times the expected candidate-time count, given a uniform
+product characteristic-function bound B over types in a bounded range.
+-/
 theorem depth_side_union_le
     (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ)
     (b : Bool) (n : ℕ) (kFun : (ℕ → UrnState × ℕ) → ℕ)

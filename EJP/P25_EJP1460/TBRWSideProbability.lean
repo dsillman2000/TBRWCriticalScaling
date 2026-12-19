@@ -645,7 +645,7 @@ lemma nonroot_sum_atom_le_integral (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) {K :
 
 set_option maxHeartbeats 1000000 in
 /-- Atom bound for the full side local-time sum under a fixed root row, provided
-the selected subtree colours lie in the side set. -/
+the selected subtree colors lie in the side set. -/
 theorem sideBpTotalFromRoot_atom_le (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ)
     (x : ℕ → UrnState × ℕ) (b : Bool) (m : ℕ) {M : ℕ}
     (c : Fin M → ℕ) (hc : Function.Injective c)
