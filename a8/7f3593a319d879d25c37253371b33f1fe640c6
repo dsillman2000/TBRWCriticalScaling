@@ -1,0 +1,101 @@
+EJP/P25_EJP1460/Conjectures.lean
+  s_0cf8f89cb37513::t_d30f71d426024e 20
+EJP/P25_EJP1460/TBRWSideProbability.lean
+  s_0cf8f89cb37513::t_12b4d2b399679c 18
+EJP/P25_EJP1460/TBRWSurvivalBounds.lean
+  s_0cf8f89cb37513::t_9bd599df63ee34 29,32
+  s_0cf8f89cb37513::t_dab403812c5ef9 406
+  s_0cf8f89cb37513::t_c032d4c890a02b 1491,1944
+  s_0cf8f89cb37513::t_ac6b44b7c27fb7 1093,1513
+  s_0cf8f89cb37513::t_b466fdd2350787 938
+  s_0cf8f89cb37513::t_bae7b7e9874634 1273
+EJP/P25_EJP1460/TBRWCharFunDecay.lean
+  s_0cf8f89cb37513::t_2b9f20c540ff78 16
+EJP/P25_EJP1460/TBRWAperiodicity.lean
+  s_0cf8f89cb37513::t_7b589a330f4b2b 16
+EJP/P25_EJP1460/TBRWWalkerDepth.lean
+  s_0cf8f89cb37513::t_c53897485096b9 172-173,785
+  s_0cf8f89cb37513::t_40bdd1844584dc 14
+  s_0cf8f89cb37513::t_4273e6e2fb367b 16-17
+  s_0cf8f89cb37513::t_8fbd2f859cf33f 1075
+EJP/P25_EJP1460/TBRWTruncated.lean
+  s_0cf8f89cb37513::t_1f151639767945 26
+  s_0cf8f89cb37513::t_064ebe69512ad8 123
+  s_0cf8f89cb37513::t_4af3941005e051 173-174
+  s_0cf8f89cb37513::t_b0429fe1a9457d 17,19-21
+EJP/P25_EJP1460/UrnProcess.lean
+  s_0cf8f89cb37513::t_060eac1751d8cd 1178
+  s_0cf8f89cb37513::t_4825f8c9701343 2473
+  s_0cf8f89cb37513::t_601b79e4f168a8 1852
+.github/workflows/lean_action_ci.yml
+  s_0cf8f89cb37513::t_73ab92d2c5394d 16
+EJP/P25_EJP1460/TBRWLyapunov.lean
+  s_0cf8f89cb37513::t_7712d91d3c3aed 2286,2385
+  s_0cf8f89cb37513::t_e3a00d4d381292 2719
+  s_0cf8f89cb37513::t_f6d81d7494a3b5 18
+  s_0cf8f89cb37513::t_ae48813281097f 112
+  s_0cf8f89cb37513::t_534f2472c98ac2 9,2064
+  s_0cf8f89cb37513::t_b27ecd64ae3013 1955-1956,2760
+  s_0cf8f89cb37513::t_1c7fd85468d546 2680
+EJP/P25_EJP1460/TBRWTypeGrowth.lean
+  s_0cf8f89cb37513::t_828013702adf01 14,507
+  s_0cf8f89cb37513::t_b3567506ffac7e 811,1327
+  s_0cf8f89cb37513::t_4a3d349968a30d 1531,3559,3980
+  s_0cf8f89cb37513::t_8b05f3b0bcc53e 3563
+EJP/P25_EJP1460/UrnSpectral.lean
+  s_0cf8f89cb37513::t_201d653648202c 74
+  s_0cf8f89cb37513::t_0bc3e47ce0b9e8 22,28,30
+EJP/P25_EJP1460/TBRWVolumeWindow.lean
+  s_0cf8f89cb37513::t_31345ecc4d153d 14,16
+EJP/P25_EJP1460/BranchingProcess.lean
+  s_0cf8f89cb37513::t_c102d960becdf5 9
+  s_0cf8f89cb37513::t_e8addca5a3ee38 589,1292
+EJP/P25_EJP1460/UrnMatrix.lean
+  s_0cf8f89cb37513::t_8cfcf27ba4a3f7 19,21-22
+EJP/P25_EJP1460/PartialResults.lean
+  s_0cf8f89cb37513::t_83ad79fefb87b7 18,1548
+  s_0cf8f89cb37513::t_f561cb2f2e8663 11,24
+TBRWCriticalScaling/Smoke.lean
+  s_0cf8f89cb37513::t_2eb77f590c2d6b 22-40,57-76,78-82,85-90,92-93
+  s_0cf8f89cb37513::t_e2b3b67bd2c1b3 77,83-84,91
+EJP/P25_EJP1460/TBRWSide.lean
+  s_0cf8f89cb37513::t_f374fe20e1e55c 14
+EJP/P25_EJP1460/TBRWProductFourier.lean
+  s_0cf8f89cb37513::t_daf742f2349a22 18
+EJP/P25_EJP1460/Question1_5.lean
+  s_0cf8f89cb37513::t_a5e7a0e0ba5752 33,39-40
+EJP/P25_EJP1460/TBRWZeroSide.lean
+  s_0cf8f89cb37513::t_104decccab3537 1134
+  s_0cf8f89cb37513::t_c18388e5275017 13
+EJP/P25_EJP1460/TBRWVolumeTransfer.lean
+  s_0cf8f89cb37513::t_6f2a9a2bdc720f 536
+  s_0cf8f89cb37513::t_fdc91b8a29439c 14
+EJP/P25_EJP1460/TBRWSideSum.lean
+  s_0cf8f89cb37513::t_1526e98035e409 13
+EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean
+  s_0cf8f89cb37513::t_55267a9ab772bd 978,1289
+  s_0cf8f89cb37513::t_3dbc730877df61 1617,1792
+  s_0cf8f89cb37513::t_4912b645d5f391 14
+lakefile.toml
+  s_0cf8f89cb37513::t_f16150b471aa25 13,18
+EJP/P25_EJP1460/TBRWCoupling.lean
+  s_0cf8f89cb37513::t_eb9bba2c46db83 4013
+  s_0cf8f89cb37513::t_6ab4a813cd9c1f 35
+  s_0cf8f89cb37513::t_9551b7fb97c740 1560
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a87f3593a319d879d25c37253371b33f1fe640c6",
+  "prompts": {},
+  "sessions": {
+    "s_0cf8f89cb37513": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d70ef8399ffdc34JcphtsjuDxN",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
