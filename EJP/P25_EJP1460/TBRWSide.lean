@@ -11,7 +11,7 @@ open MeasureTheory Filter Topology
 open scoped BigOperators ENNReal
 
 /-!
-# Even/odd root-subtree decomposition (Step 5C, Question 1.5)
+# Even/odd root-subtree decomposition (Question 1.5)
 
 Deterministic definitions and local-time identities for the even/odd
 root-child parity split used in the fixed-time lower bound for

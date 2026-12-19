@@ -15,7 +15,7 @@ open MeasureTheory Filter Topology Complex
 open scoped BigOperators ENNReal
 
 /-!
-# Product Fourier integral bound (Step 5C, Question 1.5)
+# Product Fourier integral bound (Question 1.5)
 
 Combines the uniform small-`θ` decay and the aperiodicity bound on `[θ₀, π]`
 for the subtree local-time characteristic functions into a single-cutoff product

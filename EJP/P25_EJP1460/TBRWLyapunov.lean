@@ -6,7 +6,7 @@ public import EJP.Lib.Probability.PMF
 public import Mathlib.Algebra.Order.Chebyshev
 
 /-!
-# 4A-2 Lyapunov statistics on urn states
+# Lyapunov statistics on urn states
 
 Deterministic first- and second-moment statistics of the draw-count vector
 `d : ℕ → ℕ` on the non-root colors of an urn state `u`:
@@ -15,7 +15,7 @@ Deterministic first- and second-moment statistics of the draw-count vector
 `statB w t u d = ∑_{i=1}^{u.colors-1} w i^2 * (t^2)^(d i)`.
 
 The lemmas below record the exact effect of drawing one non-root color. They are the
-algebraic core of the Milestone 4A-2 Lyapunov drift; the trajectory-level
+algebraic core of the Lyapunov drift; the trajectory-level
 `urnWeightedA`/`urnWeightedB` are the zero-time specializations.
 -/
 
@@ -109,7 +109,7 @@ theorem statB_update {w : ℕ → ℝ} {t : ℝ} {u : UrnState} {d : ℕ → ℕ
     (x : ℕ → UrnState × ℕ) (r : ℕ) : ℝ :=
   statB w t (x (urnTau T x r)).1 (urnColorCount x (urnTau T x r))
 
-/-- The 4A-2 Lyapunov function
+/-- The Lyapunov function
 `Φ(r,c,A,B) = ρ^r ((A - κ c)^2 + k₁ B + (c + a)^2)`. -/
 @[expose] noncomputable def lyapunovPhi (ρ κ k1 a : ℝ) (r : ℕ) (c A B : ℝ) : ℝ :=
   ρ ^ r * ((A - κ * c) ^ 2 + k1 * B + (c + a) ^ 2)
@@ -1687,7 +1687,7 @@ theorem urnPhi_trajPad_trajProj (ρ κ k1 a t : ℝ) (w : ℕ → ℝ) (T r : �
   unfold urnPhi urnRRem urnStopColors urnStopA urnStopB
   rw [htau, hcnt, hcol, hst]
 
-/-- Measurability of the `4A-2` Lyapunov functional at a fixed horizon. -/
+/-- Measurability of the Lyapunov functional at a fixed horizon. -/
 theorem measurable_urnPhi (ρ κ k1 a t : ℝ) (w : ℕ → ℝ) (T r : ℕ) :
     Measurable (fun x : ℕ → UrnState × ℕ => ENNReal.ofReal (urnPhi ρ κ k1 a t w T x r)) := by
   have hfun : (fun x : ℕ → UrnState × ℕ => ENNReal.ofReal (urnPhi ρ κ k1 a t w T x r))
@@ -1952,8 +1952,8 @@ theorem urnStopColors_eventually_const {x : ℕ → UrnState × ℕ} {r : ℕ}
 
 
 set_option maxHeartbeats 1600000 in
-/-- **Fatou step of 4A-2(d).** The `liminf` in `T` of the stopped Lyapunov functional is
-still dominated by the initial `lyapunovPhi`. -/
+/-- **Fatou step for the stopping-time bound.** The `liminf` in `T` of the stopped
+Lyapunov functional is still dominated by the initial `lyapunovPhi`. -/
 theorem lintegral_liminf_urnPhi_le {m m₂ t ρ κ k1 a : ℝ} (ν : PMF ℕ)
     (hm : 0 < m) (hρ : ρ = 1 + 2 * m) (hρpos : 0 < ρ) (ht1 : t < 1 + m)
     (ht : 1 ≤ t) (ht2 : t ^ 2 < ρ)
@@ -2061,7 +2061,7 @@ theorem lyapunovPhi_initialUrn (ρ κ k1 a t : ℝ) (r : ℕ) :
 
 
 set_option maxHeartbeats 2000000 in
-/-- **4A-2(d): the stopping-time second moment bound.** The weighted first moment squared
+/-- **Stopping-time second moment bound.** The weighted first moment squared
 at the `r`-th return to the root has expectation at most
 `2 max(1, κ²) · lyapunovPhi r c A B`. -/
 theorem lintegral_urnWeightedA_sq_le {m m₂ t ρ κ k1 a : ℝ} (ν : PMF ℕ)
@@ -2283,7 +2283,7 @@ theorem urnMatrixPow_le_rowTsum (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (d i k 
     urnMatrixPow ρ hρ ν d i k ≤ ∑' k' : ℕ, urnMatrixPow ρ hρ ν d i k' :=
   le_tsum (fun k' => urnMatrixPow ρ hρ ν d i k') k
 
-/-- Consequently each entry is bounded by the geometric row bound of 4A-1. -/
+/-- Consequently each entry is bounded by the geometric row bound. -/
 theorem urnMatrixPow_toReal_le_of_rowBound {ρ t C : ℝ} (hρ : 0 < ρ) (ν : PMF ℕ)
     (hC : ∀ (d i : ℕ), (∑' k : ℕ, urnMatrixPow ρ hρ ν d i k) ≤ ENNReal.ofReal (C * t ^ i))
     (ht : 0 ≤ t) (hC0 : 0 ≤ C) (d i k : ℕ) :
@@ -2382,7 +2382,7 @@ theorem tsum_ofReal_mul_urnMatrixPow_eq {ρ : ℝ} (hρ : 0 < ρ) {ν : PMF ℕ}
     exact tsum_ofReal_mul_urnMatrixEntry_eq hρ hν_summ hρν hm_pos hcrit k
 
 
-/-- The colour-truncated row sum is bounded by the 4A-1 geometric row estimate: for each
+/-- The colour-truncated row sum is bounded by the geometric row estimate: for each
 starting type `i` the mass on the first `K+1` types is at most `C t^i`. -/
 theorem sum_range_toReal_le_rowBound {ρ t C : ℝ} {ν : PMF ℕ} {hρ : 0 < ρ}
     (ht0 : 0 ≤ t) (hC0 : 0 ≤ C)
@@ -2677,7 +2677,7 @@ theorem eventually_truncation_error_le_half {ρ t C c : ℝ} (hρ : 0 < ρ)
   rw [halg]
   exact hd
 
-/-- **4A-3, first conclusion.** At the critical bias, the `π_K`-first moment of the
+/-- **Truncated first moment.** At the critical bias, the `π_K`-first moment of the
 type-truncated process with `K = ⌈C₀ log d⌉` is eventually at least `1/2`. -/
 theorem piKFirstMoment_ge_half {ρ t C c : ℝ} {ν : PMF ℕ} {hρ : 0 < ρ}
     (hν_summ : Summable fun j : ℕ => (j : ℝ) * (ν j).toReal)
@@ -2716,7 +2716,7 @@ theorem sum_sq_le_card_mul_sum_sq {K : ℕ} (a : ℕ → ℝ) :
 
 
 
-/-- The truncated process inherits the 4A-1 geometric row estimate: killing types `> K`
+/-- The truncated process inherits the geometric row estimate: killing types `> K`
 only removes mass, so the truncated `d`-step row sum is still at most `C t^i`. -/
 theorem tsum_urnMatrixPowTrunc_le_rowBound {ρ t C : ℝ} (hρ : 0 < ρ) (ν : PMF ℕ) (K : ℕ)
     (hC : ∀ (d i : ℕ), (∑' k : ℕ, urnMatrixPow ρ hρ ν d i k) ≤ ENNReal.ofReal (C * t ^ i)) :
@@ -2757,7 +2757,7 @@ theorem sum_range_urnMatrixPowTrunc_toReal_le {ρ t C : ℝ} (hρ : 0 < ρ) (ν 
 
 /-- **Truncated resolvent bound.** Summing the truncated `d'`-step mass over `d' ≤ d` and
 the first `K+1` colours costs only `(d+1) · C t^i` — the polynomial-in-`d` control the
-4A-3 second-moment argument needs. -/
+truncated second-moment argument needs. -/
 theorem sum_range_resolvent_urnMatrixPowTrunc_le {ρ t C : ℝ} (hρ : 0 < ρ) (ν : PMF ℕ) (K : ℕ)
     (ht0 : 0 ≤ t) (hC0 : 0 ≤ C)
     (hC : ∀ (d i : ℕ), (∑' k : ℕ, urnMatrixPow ρ hρ ν d i k) ≤ ENNReal.ofReal (C * t ^ i))

@@ -10,7 +10,7 @@ open MeasureTheory Filter Topology
 open scoped BigOperators ENNReal
 
 /-!
-# The `zeroSide` coupling for Step 5C
+# The `zeroSide` coupling (Question 1.5)
 
 `zeroSide b U` replaces every side-`b` subtree of the urn array `U` by the
 constant urn trajectory `constZeroUrn` which always draws `0` without adding
@@ -1131,7 +1131,7 @@ theorem zTime_le_n {U : List ℕ → ℕ → UrnState × ℕ}
   omega
 
 
-/-- Candidate compressed times for the Step 5C union bound: they depend only on
+/-- Candidate compressed times for the fixed-time union bound: they depend only on
 `zeroSide b U`. -/
 @[expose] noncomputable def candTimes (b : Bool)
     (U : List ℕ → ℕ → UrnState × ℕ) (n k H m_min : ℕ) : Finset ℕ := by

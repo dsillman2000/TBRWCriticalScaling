@@ -11,9 +11,9 @@ open MeasureTheory Filter Topology
 open scoped BigOperators ENNReal
 
 /-!
-# Volume-window lower bounds for Step 5C (Question 1.5)
+# Volume-window lower bounds (Question 1.5)
 
-This module develops the finite-volume ingredients of the Step 5C anti-concentration
+This module develops the finite-volume ingredients of the anti-concentration
 argument for `Question_1_5_walker_depth`.
 
 Main results:

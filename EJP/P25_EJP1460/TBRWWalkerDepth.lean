@@ -11,10 +11,10 @@ open MeasureTheory Filter Topology
 open scoped BigOperators ENNReal
 
 /-!
-# Fixed-time walker-depth bound (Step 5C, Question 1.5)
+# Fixed-time walker-depth bound (Question 1.5)
 
-Assembly infrastructure for the Step 5C union bound: reconstruct the zero-side
-array from `(root row, non-side rows)` and expose the candidate-time condition.
+Assembly infrastructure for the fixed-time walker-depth union bound: reconstruct the
+zero-side array from `(root row, non-side rows)` and expose the candidate-time condition.
 -/
 
 /-- Reconstruct the `zeroSide` array from the root row and the non-side rows. -/
@@ -169,8 +169,8 @@ lemma measurableSet_urnGood :
   rw [hset]
   exact (h0.inter hstep).inter hzero
 
-/-- Root-good event for the Step 5C union bound: root validity, an extra root
-predicate (used for the Step 3B good-root event), and the uniform side-seen lower
+/-- Root-good event for the fixed-time union bound: root validity, an extra root
+predicate (used for the single-urn good-root event), and the uniform side-seen lower
 bound on `[m_min, R2]`. -/
 @[expose] def depthRootGood (b : Bool) (m_min R2 : ℕ) (c0 : ℝ)
     (Extra : (ℕ → UrnState × ℕ) → Prop) (x : ℕ → UrnState × ℕ) : Prop :=
@@ -782,7 +782,7 @@ lemma mem_depthSideEvent_union_of_good
   simp only [Set.mem_iUnion, exists_prop]
   refine ⟨t, Finset.mem_range.mpr (by omega), m, hm_mem, hmem⟩
 
-/-- Step 3B root-good predicate: the root-urn envelope is good and the
+/-- Root-good predicate: the root-urn envelope is good and the
 `M`-th-colour stopping time occurs no later than `R2`. -/
 @[expose] def depthStep3BGood (R0 : ℕ) (c1 : ℝ) (R2 M : ℕ)
     (x : ℕ → UrnState × ℕ) : Prop :=
@@ -1072,7 +1072,7 @@ lemma measurable_candTimes_card_rootStop (b : Bool) (n M H m_min : ℕ) :
     measurable_const measurable_const
 
 set_option maxHeartbeats 1000000 in
-/-- Candidate-cardinality integral bound on the Step 3B good-root event. -/
+/-- Candidate-cardinality integral bound on the good-root event. -/
 lemma lintegral_candTimes_good_le
     (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (b : Bool)
     (n H m_min R2 M_hi R0 : ℕ) (c0 c1 C' Cmass : ℝ)

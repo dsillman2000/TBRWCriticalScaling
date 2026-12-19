@@ -11,7 +11,7 @@ open EJP.Lib.Probability
 open MeasureTheory Filter Topology
 open scoped BigOperators ENNReal
 
-/-! ### Milestone 4A-4: type-1 truncated moment and survival lower bounds -/
+/-! ### Type-1 truncated moment and survival lower bounds -/
 
 /-- There is a fixed type cutoff `J0 ≥ 1` beyond which the `π_K * C * t^i` tail is
 at most `1/8`. -/
@@ -504,7 +504,7 @@ private lemma type_one_lintegral_length_sq_le_of_weighted {ρ : ℝ} (hρ : 0 < 
   rw [le_div_iff₀ hcpi_pos]
   linarith
 
-/-- **Type-1 truncated first moment.** Along the `4A-3` truncation horizon `K = ⌈c log d⌉`,
+/-- **Type-1 truncated first moment.** Along the truncation horizon `K = ⌈c log d⌉`,
 there is a fixed `c₁ > 0` such that for all large `d`, the expected truncated generation at
 depth `d + 1`, started from one particle of type `1`, is at least `c₁`. -/
 theorem eventually_type_one_bpRowMass_ge {ρ t C c : ℝ} (hρ : 0 < ρ) (ν : PMF ℕ)
@@ -808,7 +808,7 @@ theorem eventually_survReal_type_one_ge {m m₂ t ρ κ k1 a C c : ℝ} (ν : PM
   have hDeq : D - 1 + 1 = D := by omega
   simpa [hDeq] using h
 
-/-! ### Milestone 4A-5: type-1 truncated volume bounds -/
+/-! ### Type-1 truncated volume bounds -/
 
 /-- Total truncated generation volume `∑_{d < D} |Z_d|` of a branching trajectory. -/
 @[expose] noncomputable def bpVolume (D : ℕ) (Z : ℕ → List ℕ) : ℕ :=
@@ -1324,7 +1324,7 @@ theorem eventually_type_one_bpVolume_first_moment_ge {ρ t C c : ℝ} (hρpos : 
   calc (c1 / 2) * (D : ℝ) = (D : ℝ) / 2 * c1 := by ring
     _ ≤ ∑ r ∈ Finset.range D, (bpRowMass ρ hρpos ν K r 1).toReal := hmul_ge
 
-/-! ### Milestone 4C-1: finite-product Chebyshev bound -/
+/-! ### Finite-product Chebyshev bound -/
 
 /-- **I.i.d. Chebyshev lower-tail bound.** For `M` independent copies of the type-`1`
 truncated process, if the single-copy truncated volume has mean at least `c D` and second
@@ -1528,7 +1528,7 @@ theorem eventually_chebyshev_iid_bpVolume {m m₂ t ρ κ k1 a C c : ℝ} (ν : 
   have hmem := memLp_bpVolume_two_of_lintegral_lt hρpos ν hL2_fin
   exact chebyshev_iid_bpVolume hρpos ν hM hDpos hc₀pos hMeanD hmem hsq
 
-/-! ### Milestone 4B-2: total-local-time bounds and root-loop-time tail -/
+/-! ### Total-local-time bounds and root-loop-time tail -/
 
 /-- Expected truncated total local time of the branching process up to generation `D`. -/
 theorem lintegral_bpTrajectory_range_sum_le {ρ : ℝ} (hρ : 0 < ρ) {ν : PMF ℕ}
@@ -3556,11 +3556,11 @@ theorem eventually_chebyshev_iid_bpPosVolume {m m₂ t ρ κ k1 a C c : ℝ} (ν
   have hmem := memLp_bpPosVolume_two_of_lintegral_lt hρpos ν hL2_fin
   exact chebyshev_iid_bpPosVolume hρpos ν hM hDpos hc₀pos hMeanD hmem hsq
 
-/-! ### Milestone 4B-2: total-local-time bounds and root-loop-time tail -/
+/-! ### Total-local-time bounds and root-loop-time tail -/
 
 
 
-/-! ### Step 3A: root-stop-index conditional Chebyshev bound -/
+/-! ### Root-stop-index conditional Chebyshev bound -/
 
 /-- Index list of positive entries of a list of offspring types. -/
 @[expose] noncomputable def positiveChildIdxListFromOffspring (l : List ℕ) : List ℕ :=
@@ -3977,7 +3977,7 @@ private theorem rootLoopCount_ge_rootStopIndex_le_of_cheb {ρ : ℝ} (hρpos : 0
     _ = B := ENNReal.toReal_ofReal hB_nonneg
 
 
-/-- **Step 3A: root-stop-index conditional Chebyshev bound.** In the critical regime
+/-- **Root-stop-index conditional Chebyshev bound.** In the critical regime
 `ρ = 1 + 2 νMean`, for the type-1 truncation `K = ⌈c log D⌉` and `M ≥ 1`, the
 probability that the simulated walk performs at least `rootStopIndex U M` root loops by
 time `n` is bounded by the same i.i.d. Chebyshev estimate as in

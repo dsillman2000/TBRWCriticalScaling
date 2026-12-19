@@ -32,7 +32,7 @@ open EJP.Lib.Probability
 open scoped BigOperators ENNReal
 open MeasureTheory ProbabilityTheory
 
-/-! ### Milestone 3B-1: Deterministic simulator `simTBRW`, `simBP`, and pathwise identity -/
+/-! ### Deterministic simulator `simTBRW`, `simBP`, and pathwise identity -/
 
 private lemma ite_true' {α : Sort*} {c : Prop} [Decidable c] {a b : α} (h : c) :
     (if c then a else b) = a := ite_eq_left_of_eq_true _ _ (eq_true h)
@@ -1557,7 +1557,7 @@ theorem simTBRW_rootLoopTime_le_of_simBP_eq_nil
   simp only [WithTop.untopD_coe]
   exact WithTop.coe_le_coe.mp hle_wt
 
-/-! ### Milestone 3B-2: Forward independent-urns law, `simTBRW_law`, `simBP_law`, and Theorem 1.1 -/
+/-! ### Forward independent-urns law, `simTBRW_law`, `simBP_law`, and Theorem 1.1 -/
 
 instance (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) : IsProbabilityMeasure (urnTrajectory ρ hρ ν) := by
   unfold urnTrajectory urnTrajectoryFrom
@@ -4010,7 +4010,7 @@ private lemma tbrwTrajectory_map_frestrictLe (ρ : ℝ) (ν : PMF ℕ) (n : ℕ)
 
 /-- **The law of the forward simulator.** The simulated TBRW trajectory `simTBRW U` under the
 independent-urn array measure has exactly the canonical `(ρ, ν)`-TBRW law. This is the
-`simTBRW_law` statement of Milestone 3B-2. -/
+`simTBRW_law` statement. -/
 theorem simTBRW_law (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) :
     (urnArrayMeasure ρ hρ ν).map (fun U => simTBRW U) = tbrwTrajectory ρ ν := by
   refine eq_trajMeasure_of_map_frestrictLe (S := TBRWState) initialState (stepFamily ρ ν)

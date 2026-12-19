@@ -6,7 +6,7 @@ public import EJP.P25_EJP1460.UrnMatrix
 /-!
 # Multitype Branching Process `Z` on `List ℕ`
 
-Defines the multitype branching process `Z` (Section 3 of
+Defines the multitype branching process `Z` (Section 2.4 of
 Blanc-Renaudie–Cazaux–Conchon-Kerjan–Lions–Singh, EJP 31 (2026), article 23)
 on state space `List ℕ`, where each particle of type `i` independently draws
 offspring types from the urn draw-count list `offspringList x i` at `urnZeroTime x i`.
@@ -586,7 +586,7 @@ theorem critical_bp_expected_localTime_le {ρ : ℝ} (hρ : 0 < ρ) {ν : PMF �
   simp_rw [hterm]
   exact critical_tsum_mul_urnMatrixPow_le hρ hν_summ hν_pos hcrit n i
 
-/-! ### Milestone 3A: Critical almost sure extinction (`critical_bp_ae_extinction`) -/
+/-! ### Critical almost sure extinction (`critical_bp_ae_extinction`) -/
 
 private lemma urnTrajectoryFrom_all_zero_draws_pos {ρ : ℝ} (hρ : 0 < ρ) {ν : PMF ℕ} :
     ∀ (i : ℕ) (u : UrnState) (d : ℕ),
@@ -1289,7 +1289,7 @@ private lemma bp_surv_visit_prob_le (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ)
       _ ≤ (1 - δ) * (1 - δ) ^ m := by gcongr
       _ = (1 - δ) ^ (m + 1) := by rw [pow_succ']
 
-/-- **Milestone 3A — Critical almost sure extinction**:
+/-- **Critical almost sure extinction**:
 At criticality `ρ = 1 + 2 * νMean` with `0 < νMean`, `Z` goes extinct almost surely. -/
 theorem critical_bp_ae_extinction {ρ : ℝ} (hρ : 0 < ρ) {ν : PMF ℕ}
     (hν_summ : Summable fun j : ℕ => (j : ℝ) * (ν j).toReal)

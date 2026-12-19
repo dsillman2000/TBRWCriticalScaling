@@ -11,7 +11,7 @@ open EJP.Lib.Probability
 open MeasureTheory Filter Topology
 open scoped BigOperators ENNReal
 
-/-! ### Single-urn Step 3B auxiliary lemmas -/
+/-! ### Single-urn auxiliary lemmas -/
 
 
 
@@ -975,7 +975,7 @@ lemma goodMass_le_linear {ρ : ℝ} (hρ : 0 < ρ) (ν : PMF ℕ) {m : ℝ}
       exact hCle
 
 
-/-! #### Lemma 1 ingredients: breadth increments and their truncated sums -/
+/-! #### Breadth increments and their truncated sums -/
 
 private noncomputable def colorInc (x : ℕ → UrnState × ℕ) (s : ℕ) : ℕ :=
   (x (s + 1)).1.colors - (x s).1.colors
@@ -1286,7 +1286,7 @@ private lemma incTruncSum_lower_tail_exp (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ
   ring
 
 
-/-! #### Lemma 1: Hoeffding lower-envelope event for colour increments -/
+/-! #### Hoeffding lower-envelope event for colour increments -/
 
 private noncomputable def geoCheck (q : ℝ) (N0 : ℕ) : ℕ → ℕ
   | 0 => N0
@@ -1614,7 +1614,7 @@ lemma colorC_lower_envelope_tail (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ)
       ring_nf
 
 
-/-! #### Lemma 4 ingredients: conditional nonroot branching survival -/
+/-! #### Conditional nonroot branching survival -/
 
 lemma measurable_nonrootShift_map (c : ℕ) :
     Measurable fun V : {w : List ℕ // w ≠ []} → ℕ → UrnState × ℕ =>
@@ -1789,7 +1789,7 @@ private lemma nonroot_joinRoot_simBP_succ_tail_le (ρ : ℝ) (hρ : 0 < ρ) (ν 
         rw [hlist, ← fin_sum_eq_list_sum_range N (fun m => t ^ y m)]
 
 
-/-! #### Lemma 3 ingredients: seen colours and new-colour lower probability -/
+/-! #### Seen colours and new-colour lower probability -/
 
 private noncomputable def prefixSeenNonzero (r : ℕ)
     (p : Π _ : Finset.Iic r, UrnState × ℕ) : Finset ℕ :=

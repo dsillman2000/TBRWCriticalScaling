@@ -13,7 +13,7 @@ open MeasureTheory Filter Topology Complex
 open scoped BigOperators ENNReal
 
 /-!
-# Uniform characteristic-function decay for Step 5C (Question 1.5)
+# Uniform characteristic-function decay (Question 1.5)
 
 This module proves the small-`θ` characteristic-function decay for a nonnegative
 integer-valued random variable with a uniform window lower bound and a small upper tail,

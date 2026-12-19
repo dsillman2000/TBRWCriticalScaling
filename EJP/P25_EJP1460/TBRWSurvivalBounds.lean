@@ -26,10 +26,10 @@ open MeasureTheory Filter Topology
 open scoped BigOperators ENNReal
 
 /-!
-# Survival upper bound (Milestone 4B-1)
+# Survival upper bound
 
 Extinction probability of the critical branching process `Z` and its factorization
-over independent subtrees, following Neon's 4B-1a plan.
+over independent subtrees.
 -/
 
 /-- Indicator of extinction at generation `d`. -/
@@ -403,7 +403,7 @@ noncomputable def survShortfallPoint (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (d
   (L.map fun k => survReal ρ hρ ν d k).sum -
     (1 - (L.map fun k => 1 - survReal ρ hρ ν d k).prod)
 
-/-- The 4B-1a shortfall `Δ d i`. -/
+/-- The survival shortfall `Δ d i`. -/
 noncomputable def survShortfall (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (d i : ℕ) : ℝ :=
   ∑' L : List ℕ, (offspringPMF ρ hρ ν i L).toReal * survShortfallPoint ρ hρ ν d L
 
@@ -935,7 +935,7 @@ lemma summable_piInf_mul_survShortfall {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : 1 < ρ)
     ENNReal.toReal_ofReal (survShortfall_nonneg ρ hρ ν d i)]
 
 
-/-! ### 4B-1c: reciprocal telescoping and `π`-tail -/
+/-! ### Reciprocal telescoping and `π`-tail -/
 
 lemma antitone_of_succ_le {q : ℕ → ℝ} (hmono : ∀ d, q (d + 1) ≤ q d) :
     ∀ {a b : ℕ}, a ≤ b → q b ≤ q a := by
@@ -1090,7 +1090,7 @@ lemma piSurvReal_tail_le {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : 1 < ρ) (ν : PMF ℕ
     _ = ρ⁻¹ ^ (K + 1) := tsum_piInf_add hρ1 (K + 1)
 
 
-/-- **Step 4B-1c (main `π`-weighted survival upper bound).** Assuming the epoch-splitting
+/-- **Main `π`-weighted survival upper bound.** Assuming the epoch-splitting
 shortfall bound `(s (d+1) m)^2 ≤ Δ d (2m)`, the `π`-weighted survival probability decays
 as `O(log N / N)`. -/
 theorem piSurvReal_le_log_div {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : 1 < ρ) {ν : PMF ℕ}
@@ -1270,7 +1270,7 @@ theorem piSurvReal_le_log_div {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : 1 < ρ) {ν : PM
     _ ≤ Cconst * Real.log (N : ℝ) / (N : ℝ) := max_le hterm2 hterm1
 
 
-/-! ### 4B-1b: pure list inequality, monotonicity of `s d` in type, and epoch domination -/
+/-! ### Pure list inequality, monotonicity of `s d` in type, and epoch domination -/
 
 lemma prod_map_one_sub_bounds (x : ℕ → ℝ) (h0 : ∀ k, 0 ≤ x k) (h1 : ∀ k, x k ≤ 1) :
     ∀ L : List ℕ,
@@ -1488,7 +1488,7 @@ lemma ofReal_survReal_succ_eq_lintegral (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ)
   rw [ENNReal.ofReal_toReal (survFullE_ne_top ρ hρ ν (d + 1) [i])]
   exact survFullE_succ_singleton_eq_lintegral ρ hρ ν d i
 
-/-- **Step 4B-1b (type monotonicity).** The one-particle survival probability `s d i` is
+/-- **Type monotonicity.** The one-particle survival probability `s d i` is
 nondecreasing in the type `i`. -/
 theorem survReal_mono_type {ρ : ℝ} (hρ : 0 < ρ) {ν : PMF ℕ}
     (hν_summ : Summable fun j : ℕ => (j : ℝ) * (ν j).toReal)
@@ -1510,7 +1510,7 @@ theorem survReal_mono_type {ρ : ℝ} (hρ : 0 < ρ) {ν : PMF ℕ}
         (survListReal_offspringList_mono_of_good hρ ν ih hx hij)
 
 
-/-! ### 4B-1b: pathwise epoch decomposition at the `m`-th zero draw -/
+/-! ### Pathwise epoch decomposition at the `m`-th zero draw -/
 
 lemma urnZeroCount_add (x : ℕ → UrnState × ℕ) (τ n : ℕ) :
     urnZeroCount x (τ + n)
@@ -1941,7 +1941,7 @@ lemma shortfallPoint_offspringList_2m_ge {ρ : ℝ} (hρ : 0 < ρ) (ν : PMF ℕ
   exact hbase.trans hshort
 
 
-/-! ### 4B-1b: finite-horizon domination recursion `A T / H T` -/
+/-! ### Finite-horizon domination recursion `A T / H T` -/
 
 lemma prodE_bounds {e : ℕ → ℝ} (he0 : ∀ k, 0 ≤ e k) (he1 : ∀ k, e k ≤ 1)
     (v : List ℕ) : 0 ≤ (v.map e).prod ∧ (v.map e).prod ≤ 1 := by

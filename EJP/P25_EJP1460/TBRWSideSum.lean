@@ -10,7 +10,7 @@ open MeasureTheory Filter Topology
 open scoped BigOperators ENNReal
 
 /-!
-# Deterministic side-subtree decomposition (Step 5C, Question 1.5)
+# Deterministic side-subtree decomposition (Question 1.5)
 
 Collects the deterministic identities for the even/odd root-child parity split:
 the parity colour predicate, the partition of time into root visits and root-child

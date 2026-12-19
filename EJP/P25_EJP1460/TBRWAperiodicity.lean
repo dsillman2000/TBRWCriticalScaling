@@ -13,7 +13,7 @@ open MeasureTheory Filter Topology Complex
 open scoped BigOperators ENNReal
 
 /-!
-# Aperiodicity of the subtree local time `Ṽ` (Step 5C, Question 1.5)
+# Aperiodicity of the subtree local time `Ṽ` (Question 1.5)
 
 For `ν 0 < 1` and every fixed type cutoff `Y₀`, this module proves that the
 law of the subtree local time `Ṽ = bpTotalSum` is aperiodic: there exists

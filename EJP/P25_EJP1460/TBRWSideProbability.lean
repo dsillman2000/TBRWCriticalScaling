@@ -15,7 +15,7 @@ open MeasureTheory Filter Topology
 open scoped BigOperators ENNReal
 
 /-!
-# Probability estimates for the side-subtree split (Step 5C)
+# Probability estimates for the side-subtree split (Question 1.5)
 
 This module contains the independence/factorization of side subtrees and the
 conditional Fourier anti-concentration bound used to transfer the product Fourier

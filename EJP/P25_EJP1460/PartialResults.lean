@@ -8,20 +8,20 @@ public import EJP.P25_EJP1460.Defs
 Proves foundational unconditional lemmas for the $(\rho, \nu)$-biased TBRW defined in
 `EJP.P25_EJP1460.Defs`:
 
-1. **Height–depth sandwich and monotonicity (`Lemma 1`):**
+1. **Height–depth sandwich and monotonicity:**
    - `walkerDepth_le_treeHeight`: $\lvert S_n \rvert \le \lvert T_n \rvert$ everywhere.
    - `treeHeight_le_treeHeight_grow`, `treeHeight_grow_le`, `walkerDepth_grow`.
    - `stepPMF_ae_bounds`: one-step monotonicity and height–depth bound a.s.
    - `tbrwTrajectory_ae_treeHeight_mono`: $\lvert T_n \rvert$ is a.s. monotone non-decreasing.
    - `tbrwTrajectory_ae_treeHeight_le_max_init_sup`:
      $\lvert T_n \rvert \le \max(\lvert T_0 \rvert, 1 + \max_{k \le n} \lvert S_k \rvert)$ a.s.
-2. **One-step upward-jump bound (`Lemma 2`):**
+2. **One-step upward-jump bound:**
    - `movePMF_upward_eq`: exact probability $d / (d + \rho)$ of stepping to a child.
    - `movePMF_upward_le_one_sub`, `movePMF_upward_le_of_card_le`.
    - `stepPMF_upward_eq`, `walkerChildren_grow_card_ge`, `stepPMF_upward_ge`,
      `stepPMF_upward_toReal_ge`:
      $q := (1 - \nu(0)) / (1 + \rho) \le \mathbb{P}(\lvert S_{n+1} \rvert > \lvert S_n \rvert \mid \mathcal{F}_n)$.
-3. **Reflected-random-walk coupling (planned, p. 23):**
+3. **Reflected-random-walk coupling:**
    - Probability space: `coupledTrajectory ρ ν : Measure (ℕ → TBRWState × ℕ)` via
      `Kernel.trajMeasure` from `(initialState, 0)` with one-step kernel
      `coupledStepPMF ρ ν : TBRWState × ℕ → PMF (TBRWState × ℕ)`. Given `s' ~ stepPMF ρ ν s`,
@@ -1545,7 +1545,7 @@ theorem reflectedTrajectory_ae_max_log_lb {q : ℝ} (hq0 : 0 < q) (hq1 : q ≤ 1
     _ ≤ (L k : ℝ) := hLk_ge
     _ ≤ (((Finset.range (n + 1)).sup' (by simp) w : ℕ) : ℝ) := by exact_mod_cast hsup_ge
 
-/-- Logarithmic lower bound on tree height for `(ρ, ν)`-biased TBRW (p. 23).
+/-- Logarithmic lower bound on tree height for `(ρ, ν)`-biased TBRW.
 Note: the paper states this bound for `ρ > ρ_c`, whereas the proof only uses `0 < ρ` and `ν 0 < 1`
 (so `q := (1 - (ν 0).toReal) / (1 + ρ) > 0`), which is why the transfer to `ρ_c` holds. -/
 theorem tbrwTrajectory_ae_treeHeight_log_lb {ρ : ℝ} (hρ : 0 < ρ) {ν : PMF ℕ} (hν : ν 0 < 1) :

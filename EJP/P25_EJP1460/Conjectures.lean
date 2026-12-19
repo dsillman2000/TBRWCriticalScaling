@@ -17,7 +17,7 @@ open scoped ENNReal
 
 The paper *A phase transition for the biased tree-builder random walk*
 (Electron. J. Probab. 31 (2026), article no. 23) proves a recurrence/transience
-phase transition at `ρ_c = 1 + 2 * leafMean ν`. Question 1.5, p. 5, asks for the
+phase transition at `ρ_c = 1 + 2 * leafMean ν`. Question 1.5 asks for the
 typical height of the walker and of the tree at criticality, suggesting order `√n`
 "possibly with logarithmic corrections".
 

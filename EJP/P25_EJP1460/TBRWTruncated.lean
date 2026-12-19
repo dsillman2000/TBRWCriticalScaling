@@ -14,16 +14,16 @@ open MeasureTheory Filter Topology
 open scoped BigOperators ENNReal
 
 /-!
-# The type-truncated branching process (Step 4A-3)
+# The type-truncated branching process
 
-This module develops the type-truncated branching process `Z^{(K)}` used in Step 4A-3
-of the proof of Question 1.5 (Blanc-Renaudie–Cazaux–Conchon-Kerjan–Lions–Singh,
-EJP 31 (2026), article 23; following the Step 4A-3 plan).
+This module develops the type-truncated branching process `Z^{(K)}` used in the
+survival lower bound for Question 1.5 (Blanc-Renaudie–Cazaux–Conchon-Kerjan–Lions–Singh,
+EJP 31 (2026), article 23).
 
 The truncation parameter is `K = ⌈C₀ log d⌉`: particles of type `> K` are killed.
 The main objects are:
 
-- `offspringPMF_weighted_sq_le`: the 4A-2 stopping-time second moment restated for a
+- `offspringPMF_weighted_sq_le`: the stopping-time second moment restated for a
   single particle's offspring list,
   `E_i[(∑_{y ∈ offspringList} t^y)^2] ≤ ofReal (2 max 1 (κ^2) a^2 ρ^i)`;
 - `offspringPMFTrunc`: the offspring law killing particles of type `> K` and filtering
@@ -120,7 +120,7 @@ The main objects are:
   `K = ⌈c log d⌉` eventually `P_{π_K}(trunc) ≤ 2 P_π(full)`;
 - `eventually_full_survival_mul_dlogd_ge` and
   `eventually_full_survival_nonempty_mul_dlogd_ge`: the full-process survival
-  bound `c'/(d log d)` for `P_π(Z_d ≠ [])`, closing Milestone 4A-3.
+  bound `c'/(d log d)` for `P_π(Z_d ≠ [])`, closing the survival lower bound.
 -/
 
 /-- Sum of a function over `offspringList x i` as a Finset sum over the colour range. -/
@@ -170,8 +170,8 @@ private lemma list_length_le_sum_pow (t : ℝ) (ht : 1 ≤ t) (cs : List ℕ) :
     linarith
 
 
-/-- **Offspring weighted second moment.** 4A-2 applied to the trajectory starting from
-the initial urn: for a type-`i` particle,
+/-- **Offspring weighted second moment.** The stopping-time second-moment bound applied
+to the trajectory starting from the initial urn: for a type-`i` particle,
 `E_i[(∑_{ℓ=1}^{N_i} t^{Y_i^ℓ})²] ≤ 2 max 1 (κ²) a² ρ^i`. -/
 theorem lintegral_offspring_weighted_sq_le {m m₂ t ρ κ k1 a : ℝ} (ν : PMF ℕ)
     (hm : 0 < m) (hρ : ρ = 1 + 2 * m) (hρpos : 0 < ρ) (ht1 : t < 1 + m)

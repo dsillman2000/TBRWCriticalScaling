@@ -1175,7 +1175,7 @@ theorem lintegral_urnTrajectoryFrom (ρ : ℝ) (hρ : 0 < ρ) (ν : PMF ℕ) (s�
   refine tsum_congr fun s₁ => ?_
   rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton s₁), mul_comm]
 
-/-! ### Step 2: Finite-horizon `urnYLaw` upper bound -/
+/-! ### Finite-horizon `urnYLaw` upper bound -/
 
 lemma urnZeroCount_urnCons (s₀ : UrnState × ℕ) (y : ℕ → UrnState × ℕ) (n : ℕ) :
     urnZeroCount (urnCons s₀ y) (n + 1) =
@@ -1849,7 +1849,7 @@ theorem urnTrajectoryFrom_zeroTime_ne_top_le_urnNBSeq {ρ : ℝ} (hρ : 0 < ρ) 
   rw [hunion, hmono.measure_iUnion]
   exact iSup_le fun T => urnTrajectoryFrom_zeroTime_le_urnNBSeq hρ ν T u d r i m hr hi hiu
 
-/-! ### Step 3: Finite mean hitting time, a.s. finiteness, and Lemma 3.3 / Prop 3.4 -/
+/-! ### Finite mean hitting time, a.s. finiteness, Lemma 3.3, and Proposition 3.4 -/
 
 private lemma urnDraw_nonroot_sum_mul (ρ : ℝ) (hρ : 0 < ρ) (u : UrnState) (a : ℝ≥0∞) :
     ∑ c : Fin u.colors, urnDraw ρ hρ u c * (if c.val = 0 then (0 : ℝ≥0∞) else a) =
@@ -2470,7 +2470,7 @@ theorem urnTrajectoryFrom_zeroTime_ne_top_eq_urnNBSeq {ρ : ℝ} (hρ : 0 < ρ) 
   rw [ha_eq, hb_eq, ha_sum, hb_sum] at hsum_lt
   exact lt_irrefl 1 hsum_lt
 
-/-! ### Step 3d-3e: Exact stage local-time expectation (Lemma 3.3) and Prop 3.4 -/
+/-! ### Exact stage local-time expectation (Lemma 3.3) and Proposition 3.4 -/
 
 private noncomputable def urnG (ρ νMean : ℝ) (r : ℕ) (u : UrnState) : ℝ :=
   (ρ / (ρ - νMean)) ^ (r - 1) * νMean * (ρ + (u.colors - 1 : ℕ)) / (ρ - νMean)

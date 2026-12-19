@@ -11,7 +11,7 @@ open MeasureTheory Filter Topology
 open scoped BigOperators ENNReal
 
 /-!
-# Full-subtree volume window (Step 5C transfer)
+# Full-subtree volume window (Question 1.5)
 
 This module transfers the truncated second-half volume window bound to the full
 positive-time `Ṽ = ∑_{d ≥ 1} (Z d).sum` of the untruncated branching process, using
@@ -533,7 +533,7 @@ lemma measureReal_bpTrajectory_ne_empty_eq_survReal
   exact hE.symm
 
 set_option maxHeartbeats 1000000 in
-/-- **Full-subtree volume window bound for Step 5C.** For every fixed `Y₀`, there exist
+/-- **Full-subtree volume window bound.** For every fixed `Y₀`, there exist
 `c', c₄ > 0` such that eventually, for all `1 ≤ y ≤ Y₀`,
 `P_y(c' D²/log D ≤ Ṽ ≤ D² (log D)^5) ≥ c₄/(D log D)`. -/
 theorem eventually_bpTotalSum_window_ge_uniform {m m₂ t ρ κ k1 a C c : ℝ} (ν : PMF ℕ)
