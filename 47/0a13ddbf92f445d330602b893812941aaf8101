@@ -1,0 +1,25 @@
+paper/main.tex
+  s_0cf8f89cb37513::t_7c887f5af557d1 684
+  s_0cf8f89cb37513::t_fafce94e5dac58 695-698
+  s_0cf8f89cb37513::t_ebeaec3a08aa7a 748-749
+  s_0cf8f89cb37513::t_9f424c879a4a40 756-758,760
+  s_0cf8f89cb37513::t_ee4717eceb8761 820
+  s_0cf8f89cb37513::t_6149d5b5cadb67 799-803
+  s_0cf8f89cb37513::t_6a0a5c93e235b7 886,902,906,911,916,920,924,930,937,950,953,962,968,972,978,985,995,1004,1009
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "470a13ddbf92f445d330602b893812941aaf8101",
+  "prompts": {},
+  "sessions": {
+    "s_0cf8f89cb37513": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d70ef8399ffdc34JcphtsjuDxN",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
