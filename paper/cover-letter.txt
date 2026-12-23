@@ -1,0 +1,48 @@
+Dear Dr. Blanc-Renaudie, Dr. Cazaux, Dr. Conchon-Kerjan, Dr. Lions, and Dr. Singh,
+
+Thank you for your paper "A phase transition for the biased tree-builder
+random walk." In the attached technical note I offer a Lean 4
+formalization of the two critical exponent forms of your Question 1.5: at
+the critical bias rho = rho_c = 1 + 2 E[xi], under nu(0) < 1 and a finite
+second leaf moment E[xi^2] < infinity, the tree height and walker depth
+both have logarithmic exponent 1/2. Writing h(T_n) for the maximum root
+distance and |S_n| for the walker's distance from the root, the note
+proves log max(1, h(T_n)) / log n -> 1/2 almost surely and
+log max(1, |S_n|) / log n -> 1/2 in probability. The note is
+self-contained and follows the formal proof: urn coupling and critical
+survival estimates, root-urn envelopes and the tree-height limit, and
+side-splitting with Fourier anti-concentration for the walker-depth lower
+bound. The proof is checked by Lean 4 without sorry and using only
+Lean's standard axioms, as documented in the Note on formalization; there
+is no need to review the Lean development.
+
+I should be clear about scope. Your Question 1.5 is stated with a finite
+mean only, whereas my proof also assumes a finite second leaf moment; for
+heavy-tailed offspring laws the analogous critical Galton-Watson analysis
+predicts a strictly smaller height exponent (for alpha-stable offspring
+with 1 < alpha < 2 it gives 1 - 1/alpha < 1/2), so the second-moment
+hypothesis may be essential, and I do not claim the finite-mean-only
+statement. I also prove only the logarithmic exponent forms; the sharper
+sqrt(n) forms remain open in the note and formalization.
+
+I am not planning to publish these results. I am simply offering the
+technical note and formalization to you to read, build upon, or discard
+at your discretion. I would be grateful for a brief reply on any of the
+following: (i) whether the definitions and the finite-second-moment scope
+match your intended reading of Question 1.5; (ii) whether you already know
+of a simpler or prior derivation of these exponent bounds; and (iii)
+whether the note has any gaps, misstatements, or confusing passages that
+I should correct.
+
+In transparency: this note and the accompanying formalization were
+produced with AI assistance; the mathematical claims -- and any errors --
+are my own responsibility. If the Lean formalization or the AI-assisted
+workflow happens to be of interest, I am happy to share notes on how it
+was put together.
+
+Thank you for your time and for a very thought-provoking paper.
+
+With best regards,
+David Sillman
+Independent researcher
+www.dsillman.com
