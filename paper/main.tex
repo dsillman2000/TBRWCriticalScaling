@@ -118,7 +118,9 @@ proved as \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/mai
   only.  The formalization assumes additionally $\E[\xi_1^2]<\infty$: a heavy-tailed
   offspring law is expected to change the exponent, and $\E[\xi_1^2]<\infty$ is the
   standard moment hypothesis under which the diffusive exponent $1/2$ is proved.  The
-  finite-mean reading is documented separately in the formalization and is not treated here.
+  literal finite-mean-only reading is noted in the module documentation of
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean}{Conjectures.lean}
+  and is not formalized here.
 \item \emph{Height versus diameter.}  For a rooted tree $T$, let $h(T)$ be its height
   (maximum distance from the root) and $\mathrm{diam}(T)$ its graph diameter.  Then
   $h(T)\le \mathrm{diam}(T)\le 2h(T)$: the first inequality follows since the root-to-deepest
@@ -350,8 +352,10 @@ Lyapunov statistics on the non-root colors of an urn state:
 \]
 together with the Lyapunov function
 \[
-  \Phi(r,c,A,B)=\rho^r\bigl((A-\kappa c)^2+k_1B+(c+a)^2\bigr).
+  \Phi(r,c,A,B)=\rho^r\bigl((A-\kappa c)^2+k_1B+(c+a)^2\bigr),
 \]
+where $\kappa=m/(1+m-t)$, $k_1=(t-1)^2/(\rho-t^2)$ and $a\ge0$ is chosen large
+enough for the drift condition to hold.
 The stopping-time second-moment estimate is the key Lyapunov input.  On the truncated
 process one proves successively: a lower bound for the $\pi_K$-weighted first moment
 (eventual $\ge1/4$); a second-moment envelope
@@ -360,6 +364,7 @@ process one proves successively: a lower bound for the $\pi_K$-weighted first mo
   \le 1+d\,C^2 C_2(K+1)+\frac{C^2}{1-t^2/\rho}
   =O(d\log d),
 \]
+for a constant $C_2$ independent of $K$ and $d$,
 via the quadratic functional decomposition and the row-mass telescoping; Paley--Zygmund,
 which gives eventually
 \[
@@ -431,7 +436,7 @@ Iterating this inequality between geometric checkpoints and applying Markov's in
 gives the following lower-envelope tail bound.
 
 \begin{lemma}[Root-urn lower envelope]\label{lem:root-lower}
-Let $B>0$, $q>1$, $c_1>0$ with $q c_1<\mu_B$, where $\mu_B$ is the mean of the
+Let $B\in\N_{>0}$, $q>1$, $c_1>0$ with $q c_1<\mu_B$, where $\mu_B$ is the mean of the
 offspring law truncated at $B$.  Suppose $N_0\ge1$ satisfies
 \[
   1\le N_0\,\frac{q-1}{2},\qquad
@@ -552,7 +557,8 @@ $b=\mathrm{even}$.  An address lies in side $b$ if its first color belongs to si
 For a branching trajectory $Z$, write
 $\cVar(Z)=\sum_{d\ge1}\sum_{y\in Z_d}y$ for its total type-weighted progeny (local
 time), with the convention that $\cVar(Z)=0$ on trajectories that never become empty; at
-criticality extinction is almost sure, so this convention has measure zero.
+criticality the non-extinct trajectories on which this convention differs form a null
+set.
 Let $S_b(n)$ be the number of visits to vertices in side $b$ before time $n$, let
 $E_b(m)$ be the number of entries into side $b$ by the $m$-th root visit, and let
 $W_b(m)$ be the sum of the branching-process total progenies $\cVar$ over the active
@@ -573,8 +579,8 @@ and
 \]
 whenever the walker is outside side $b$ at time $n$ and $m$ root visits have occurred.
 The candidate times $\mathcal C_n$ are those $t\le n$ at which the zero-side trajectory has
-fewer than $k$ root loops, depth $<H$, is outside side $b$, and has made at least
-$m_{\min}$ root visits.
+fewer than $k$ root loops, its walker depth is $<H$, its walker is outside side $b$, and
+it has made at least $m_{\min}$ root visits.
 
 \begin{proposition}[Zero-side time decomposition]\label{prop:zero-side}
 For a valid urn array $U$, a side $b$, time $n$ and integer $k\ge1$, let
@@ -692,7 +698,9 @@ the same survival/Markov split.
 \end{proof}
 
 \begin{lemma}[Aperiodicity and small-$\theta$ decay]\label{lem:aperiodic}
-Assume $\nu(0)<1$ and $Y_0\ge1$.  For every $\theta_a\in(0,\pi]$ there exists $c_6>0$
+Let $\nu$ and $\rho=\rhoc$ satisfy the assumptions of Theorem~\ref{thm:main}, and let
+$Y_0\ge1$ (for the aperiodicity assertion only $\nu(0)<1$ is needed).  For every
+$\theta_a\in(0,\pi]$ there exists $c_6>0$
 such that for every $1\le y\le Y_0$ and every $\theta$ with
 $\theta_a\le|\theta|\le\pi$,
 \[
@@ -719,8 +727,9 @@ small-$\theta$ characteristic-function lemma.
 \end{proof}
 
 \begin{proposition}[Uniform product characteristic-function decay]\label{prop:product-cf}
-For every fixed $Y_0\ge1$ there exist $M_0\ge1$ and $C_{\mathrm{int}}>0$ such that for
-all $M\ge M_0$ and all $y_1,\dots,y_M\in\{1,\dots,Y_0\}$,
+Let $\nu$ and $\rho=\rhoc$ satisfy the assumptions of Theorem~\ref{thm:main}.  For every
+fixed $Y_0\ge1$ there exist $M_0\ge1$ and $C_{\mathrm{int}}>0$ such that for all
+$M\ge M_0$ and all $y_1,\dots,y_M\in\{1,\dots,Y_0\}$,
 \[
   \frac{1}{2\pi}\int_{-\pi}^{\pi}
     \prod_{j=1}^{M}|\varphi_{y_j}(\theta)|\,d\theta
@@ -752,10 +761,12 @@ above, then for every integer $a$,
 \]
 
 \begin{lemma}[Side atom bound]\label{lem:side-atom}
-Let $x$ be a root urn trajectory, $m\ge0$, $M\ge1$, and assume $c:\{1,\dots,M\}\to\N$ is
-injective with $c(j)$ a root side color at time $m$ for all $j$.  If $B$ bounds the product
-characteristic-function integral over the associated type vector, then for every integer
-$a$ the probability that the local-time sum of side-$b$ subtrees equals $a$ is at most $B$.
+Fix a root urn trajectory $x$, a side $b$, an integer $m\ge0$, and an injection
+$c:\{1,\dots,M\}\to\N$ into the root side colors at time $m$.  Put
+$y_j=Y_m^{c(j)}$, and let $B$ bound the product characteristic-function integral over
+$(y_1,\dots,y_M)$.  Then, conditional on the root row $x$ and with the non-root rows drawn
+independently from the urn law, the probability that the side-$b$ local-time sum equals
+any fixed integer $a$ is at most $B$.
 \end{lemma}
 
 {\raggedright\noindent\emph{Lean:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideProbability.lean\#L649}{sideBpTotalFromRoot_atom_le}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideProbability.lean\#L951}{sideBpTotalFromSideRows_atom_le}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideProbability.lean\#L1330}{measureReal_side_atom_inter_le}.\par}
@@ -764,7 +775,8 @@ $a$ the probability that the local-time sum of side-$b$ subtrees equals $a$ is a
 Condition on the root row and the opposite-side rows, split off the selected side subtrees
 by the independence of the urn array, and apply the Fourier inversion identity
 $\PP(X=a)\le (2\pi)^{-1}\int\prod_j|\varphi_{y_j}(\theta)|\,d\theta$ to the selected
-sum.
+sum.  Multiplying by the probability of the conditioning event gives the corresponding
+bound inside the fixed-time union bound.
 \end{proof}
 
 For the fixed-time union bound, one works on the root-good event
@@ -784,8 +796,9 @@ $\eta:=(t-1)/c_1<1$ and
   2m\le (1-\eta)C_{\mathrm{mass}},\qquad
   m\,\Bigl(1+\frac{t-1}{\rho}\Bigr)^{R_0}\le C_{\mathrm{mass}}.
 \]
-Together with the integer conditions $1\le R_0\le R_2$ and the hypotheses of
-Lemma~\ref{lem:stop-index} and Lemma~\ref{lem:side-seen}, these give
+Fix integers $n,H,m_{\min},R_2,R_0,M_{\mathrm{hi}}$ with $1\le R_0\le R_2$ and a root-good
+event $G_{\mathrm{root}}$ of the form above (good color envelope, stopping-index bound,
+and uniform lower bound on $N_b(m)$).  Then
 \[
 \begin{aligned}
   \E\bigl[\mathbf 1_{G_{\mathrm{root}}}\,\bigl|\mathcal C_n\bigr|\bigr]

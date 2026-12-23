@@ -1,4 +1,5 @@
-Dear Dr. Blanc-Renaudie, Dr. Cazaux, Dr. Conchon-Kerjan, Dr. Lions, and Dr. Singh,
+Dear Dr. Blanc-Renaudie, Dr. Cazaux, Dr. Conchon-Kerjan, Dr. Lions,
+and Dr. Singh,
 
 Thank you for your paper "A phase transition for the biased tree-builder
 random walk." In the attached technical note I offer a Lean 4
