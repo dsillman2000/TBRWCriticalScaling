@@ -1,0 +1,24 @@
+paper/cover-letter.txt
+  s_0cf8f89cb37513::t_b07c5cb4c1a7bc 1-2
+paper/main.tex
+  s_0cf8f89cb37513::t_c9183205ed0f8e 121-123
+  s_0cf8f89cb37513::t_07941ec15b9195 355,357-358,367,439,560-561,582-583,764-769,778-779
+  s_0cf8f89cb37513::t_c6d121f2d914f8 730-732
+  s_0cf8f89cb37513::t_02ee5ba2c8257d 701-703,799-801
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fb8cb5b6aa590619e70fd2c5a0387e8ce7a94f7c",
+  "prompts": {},
+  "sessions": {
+    "s_0cf8f89cb37513": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d70ef8399ffdc34JcphtsjuDxN",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
