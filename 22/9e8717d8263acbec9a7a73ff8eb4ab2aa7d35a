@@ -1,0 +1,19 @@
+paper/main.tex
+  s_0cf8f89cb37513::t_b2ce81a2a85450 331,785
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "229e8717d8263acbec9a7a73ff8eb4ab2aa7d35a",
+  "prompts": {},
+  "sessions": {
+    "s_0cf8f89cb37513": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d70ef8399ffdc34JcphtsjuDxN",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
