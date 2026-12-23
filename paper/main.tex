@@ -438,7 +438,7 @@ gives the following lower-envelope tail bound.
 
 \begin{lemma}[Root-urn lower envelope]\label{lem:root-lower}
 Let $B\in\N_{>0}$, $q>1$, $c_1>0$ with $q c_1<\mu_B$, where $\mu_B$ is the mean of the
-offspring law truncated at $B$.  Suppose $N_0\ge1$ satisfies
+offspring law capped at $B$.  Suppose $N_0\ge1$ satisfies
 \[
   1\le N_0\,\frac{q-1}{2},\qquad
   1\le \frac{2(\mu_B-q c_1)^2}{B^2}\,N_0\,\frac{q-1}{2}.
@@ -466,7 +466,7 @@ with positive draw count have appeared in the offspring list, and $\sigma_M(x)$ 
 first time at which color $0$ has been drawn $K_M(x)$ times.  The tail estimate below
 states that, on the good-color event $G(R_0,c_1;R_2)$, the probability that the stopping
 time $\sigma_M$ exceeds $R_2$ is controlled by three terms: an exponential term from the
-superharmonic color count, a Chebyshev term, and a geometric decay term.
+unseen-color supermartingale, a Chebyshev term, and a geometric decay term.
 
 \begin{lemma}[Root-stop-index tail]\label{lem:stop-index}
 Let $m=\bnu>0$ and $\E[\xi^2]=m_2<\infty$.  Suppose
