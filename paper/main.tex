@@ -56,7 +56,7 @@ It is a pleasure to send you this short technical note accompanying the Lean~4
 formalization of the two critical exponent forms of Question~1.5 of
 Blanc-Renaudie, Cazaux, Conchon-Kerjan, Lions and Singh~\cite{EJP}.  At the critical
 bias $\rho=\rho_c=1+2\bnu$, under a finite second leaf moment and $\nu(0)<1$, the tree
-height satisfies $\log\max(1,|T_n|)/\log n\to 1/2$ almost surely and the walker depth
+height satisfies $\log\max(1,h(T_n))/\log n\to 1/2$ almost surely and the walker depth
 satisfies $\log\max(1,|S_n|)/\log n\to 1/2$ in probability.  The note is
 self-contained and follows the structure of the formal proof: urn coupling and critical
 survival estimates, root-urn envelopes and the tree-height limit, and side-splitting
@@ -82,8 +82,10 @@ $\N$, evolves its state $(T_n,S_n)$ as follows (the \emph{grow-before-move} conv
   (with the root self-loop convention $v_0=0$ if $v=0$).  Move $S_{n+1}$ to $v_0$ with
   probability $\rho/(\rho+d)$ and to each child of $v$ with probability $1/(\rho+d)$.
 \end{enumerate}
-Write $|T_n|$ for the maximum distance from the root in $T_n$ and $|S_n|$ for the distance
-of the walker from the root.  The initial state is the one-vertex tree with the walker at
+Write $h(T)$ for the height of a rooted tree $T$ (the maximum distance from the root), so
+$h(T_n)$ is the tree height at time $n$, and write $|S_n|$ for the distance of the walker
+from the root (called the walker height in \cite{EJP}).  The initial state is the
+one-vertex tree with the walker at
 the root.  The critical bias is
 \[
   \rhoc=1+2\bnu,\qquad \bnu:=\E[\xi_1]=\sum_{k\ge 0} k\,\nu(k),
@@ -99,7 +101,7 @@ $\E[\xi_1^2]<\infty$, and let $\rho=\rhoc=1+2\bnu$.
 \leavevmode\begin{enumerate}\renewcommand{\labelenumi}{(\alph{enumi})}
 \item \emph{(Tree height, almost sure exponent.)} With $\PP_{\rho,\nu}$-probability one,
   \[
-    \lim_{n\to\infty}\frac{\log \max(1,|T_n|)}{\log n}=\frac12.
+    \lim_{n\to\infty}\frac{\log \max(1,h(T_n))}{\log n}=\frac12.
   \]
 \item \emph{(Walker depth, exponent in probability.)} For every $\varepsilon>0$,
   \[
@@ -122,11 +124,13 @@ proved as \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/mai
   \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean}{Conjectures.lean}
   and is not formalized here.
 \item \emph{Height versus diameter.}  For a rooted tree $T$, let $h(T)$ be its height
-  (maximum distance from the root) and $\mathrm{diam}(T)$ its graph diameter.  Then
+  (maximum distance from the root) and $\mathrm{diam}(T)$ its graph diameter.  In
+  \cite{EJP} the symbol $|T_n|$ denotes the diameter $\mathrm{diam}(T_n)$, while $|S_n|$
+  is called the walker height; here we write $h(T_n)$ for the tree height.  Then
   $h(T)\le \mathrm{diam}(T)\le 2h(T)$: the first inequality follows since the root-to-deepest
   path is a path, and the second since two vertices are at distance at most
   $2h(T)$ through the root.  Hence $\log\max(1,\mathrm{diam}(T_n))/\log n$ has the same
-  exponent $1/2$ as $\log\max(1,|T_n|)/\log n$.  The formalization uses the root distance.
+  exponent $1/2$ as $\log\max(1,h(T_n))/\log n$.  The formalization uses the root distance.
 \item \emph{Almost sure versus in probability.}  At criticality the walk is null recurrent
   (Theorem~1.1 of \cite{EJP}), so it returns to the root infinitely often almost surely;
   consequently the walker depth has no almost-sure two-sided $\sqrt n$-type lower bound
@@ -181,7 +185,8 @@ of the color-count process are
 \]
 Let $L_n(k)$ be the number of non-root colors present by the $n$-th draw of color $0$
 whose draw count by that time is exactly $k$, that is
-$L_n(k)=\sum_{\ell=1}^{N_n}\mathbf 1_{\{Y_n^\ell=k\}}$.  Lemma~3.3 and
+$L_n(k)=\sum_{\ell=1}^{N_n}\mathbf 1_{\{Y_n^\ell=k\}}$.  This histogram is distinct from
+the vertex local-time count $L(v,k)$ used in Section~\ref{sub:bp}.  Lemma~3.3 and
 Proposition~3.4 of \cite{EJP} give the exact expectation and generating function,
 while the expectation matrix $M$ of the branching process from Section~\ref{sub:bp}
 satisfies Corollary~3.5 of \cite{EJP}.
@@ -226,8 +231,8 @@ branching kernel.
 
 For an urn trajectory $x$, the offspring list of a particle of type $i$ is the list of
 non-zero color draw counts present at the $i$-th zero time.  The multitype branching
-process $Z$ is defined by sampling independent offspring lists for the particles present
-at each generation.  Its first moment is exact:
+process $Z$ (a branching Markov chain in the terminology of \cite{EJP}) is defined by
+sampling independent offspring lists for the particles present at each generation.  Its first moment is exact:
 \[
   \E_i\bigl[\,\#\{j: Z_n(j)=k\}\,\bigr] = (M^n)_{i,k}.
 \]
@@ -512,7 +517,7 @@ $t,c_1$ with
 \begin{theorem}[Tree-height exponent]\label{thm:height}
 Under the assumptions of Theorem~\ref{thm:main}, with $\PP_{\rho,\nu}$-probability one,
 \[
-  \lim_{n\to\infty}\frac{\log \max(1,|T_n|)}{\log n}=\frac12.
+  \lim_{n\to\infty}\frac{\log \max(1,h(T_n))}{\log n}=\frac12.
 \]
 \end{theorem}
 
@@ -520,20 +525,20 @@ Under the assumptions of Theorem~\ref{thm:main}, with $\PP_{\rho,\nu}$-probabili
 
 \begin{proof}[Proof sketch]
 For every $\delta>0$ the dyadic upper-tail probabilities
-$\PP(|T_{2^j}|\ge D_{1/2+4\delta}(j))$ are summable in $j$.  This follows from
+$\PP(h(T_{2^j})\ge D_{1/2+4\delta}(j))$ are summable in $j$.  This follows from
 Lemma~\ref{lem:stop-index}, the summability of the root-loop and branching-process tails,
 and the pathwise implication that empty generation-$D$ branching from the stopping index
 forces tree height $<D$.  Borel--Cantelli and monotonicity of the tree height upgrade the
-estimate to $\limsup \log|T_n|/\log n\le 1/2+4\delta$ almost surely.  The matching lower
+estimate to $\limsup \log\max(1,h(T_n))/\log n\le 1/2+4\delta$ almost surely.  The matching lower
 tail uses Proposition~\ref{prop:surv-lower}, the pathwise implication from a surviving
 positive-type branching particle to tree height $\ge D$, and Borel--Cantelli.  Intersecting
 over a countable sequence of $\delta$'s yields the limit.
 \end{proof}
 
-Because $|S_n|\le |T_n|$ implies
+Because $|S_n|\le h(T_n)$ implies
 \[
   \frac{\log\max(1,|S_n|)}{\log n}\le
-  \frac{\log\max(1,|T_n|)}{\log n}\qquad(n>1),
+  \frac{\log\max(1,h(T_n))}{\log n}\qquad(n>1),
 \]
 the upper half of Theorem~\ref{thm:main}(b) follows immediately in probability.
 
@@ -762,7 +767,7 @@ the product integral above, then for every integer $a$,
 \]
 
 \begin{lemma}[Side atom bound]\label{lem:side-atom}
-Fix a root urn trajectory $x$, a side $b$, an integer $m\ge0$, and an injection
+Fix a root urn trajectory $x$, a side $b$, integers $m\ge0$ and $M\ge1$, and an injection
 $c:\{1,\dots,M\}\to\N$ into the root side colors at time $m$.  Put
 $y_j=Y_m^{c(j)}$, and let $B$ bound the product characteristic-function integral over
 $(y_1,\dots,y_M)$.  Then, conditional on the root row $x$ and with the non-root rows drawn
