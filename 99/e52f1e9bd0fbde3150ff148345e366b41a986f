@@ -1,0 +1,21 @@
+paper/main.tex
+  s_0cf8f89cb37513::t_1747a1b7948ff3 52-53
+paper/cover-letter.txt
+  s_0cf8f89cb37513::t_992b0ac3805ba7 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "99e52f1e9bd0fbde3150ff148345e366b41a986f",
+  "prompts": {},
+  "sessions": {
+    "s_0cf8f89cb37513": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d70ef8399ffdc34JcphtsjuDxN",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
