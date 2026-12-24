@@ -9,11 +9,11 @@ second leaf moment E[xi^2] < infinity, the tree height and walker depth
 both have logarithmic exponent 1/2. Writing h(T_n) for the maximum root
 distance and |S_n| for the walker's distance from the root, the note
 proves log max(1, h(T_n)) / log n -> 1/2 almost surely and
-log max(1, |S_n|) / log n -> 1/2 in probability. The note is
-self-contained and follows the formal proof: urn coupling and critical
-survival estimates, root-urn envelopes and the tree-height limit, and
-side-splitting with Fourier anti-concentration for the walker-depth lower
-bound. The proof is checked by Lean 4 without sorry and using only
+log max(1, |S_n|) / log n -> 1/2 in probability. The note is a concise
+roadmap to the formal proof: it follows the structure of the Lean
+development, covering urn coupling and critical survival estimates,
+root-urn envelopes and the tree-height limit, and side-splitting with
+Fourier anti-concentration for the walker-depth lower bound. The proof is checked by Lean 4 without sorry and using only
 Lean's standard axioms, as documented in the Note on formalization; there
 is no need to review the Lean development.
 

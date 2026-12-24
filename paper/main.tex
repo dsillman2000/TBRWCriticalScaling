@@ -57,10 +57,11 @@ formalization of the two critical exponent forms of Question~1.5 of
 Blanc-Renaudie, Cazaux, Conchon-Kerjan, Lions and Singh~\cite{EJP}.  At the critical
 bias $\rho=\rho_c=1+2\bnu$, under a finite second leaf moment and $\nu(0)<1$, the tree
 height satisfies $\log\max(1,h(T_n))/\log n\to 1/2$ almost surely and the walker depth
-satisfies $\log\max(1,|S_n|)/\log n\to 1/2$ in probability.  The note is
-self-contained and follows the structure of the formal proof: urn coupling and critical
-survival estimates, root-urn envelopes and the tree-height limit, and side-splitting
-with Fourier anti-concentration for the walker-depth lower bound.  The Note on
+satisfies $\log\max(1,|S_n|)/\log n\to 1/2$ in probability.  The note is a concise
+roadmap to the formal proof: it follows the structure of the Lean development, covering
+urn coupling and critical survival estimates, root-urn envelopes and the tree-height
+limit, and side-splitting with Fourier anti-concentration for the walker-depth lower
+bound.  The Note on
 formalization maps every result below to its Lean declaration and records the axiom
 check.  The sharp $\sqrt n$ (no logarithm) forms of Question~1.5 remain open and are
 stated, but not proved, in the formalization.  There is no plan to publish this note or
@@ -117,16 +118,17 @@ proved as \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/mai
 \begin{remark}[Scope and conventions]\label{rem:scope}
 \leavevmode\begin{enumerate}
 \item \emph{Finite second moment.}  Question~1.5 of \cite{EJP} is stated for a finite mean
-  only.  The formalization assumes additionally $\E[\xi_1^2]<\infty$: a heavy-tailed
-  offspring law is expected to change the exponent, and $\E[\xi_1^2]<\infty$ is the
-  standard moment hypothesis under which the diffusive exponent $1/2$ is proved.  The
-  literal finite-mean-only reading is noted in the module documentation of
+  only.  The formalization assumes additionally $\E[\xi_1^2]<\infty$; the finite-mean-only
+  case is not treated here (for heavy-tailed laws the analogous critical
+  Galton--Watson heuristics predict a smaller exponent).  The literal finite-mean-only
+  reading is noted in the module documentation of
   \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean}{Conjectures.lean}
   and is not formalized here.
 \item \emph{Height versus diameter.}  For a rooted tree $T$, let $h(T)$ be its height
   (maximum distance from the root) and $\mathrm{diam}(T)$ its graph diameter.  In
-  \cite{EJP} the symbol $|T_n|$ denotes the diameter $\mathrm{diam}(T_n)$, while $|S_n|$
-  is called the walker height; here we write $h(T_n)$ for the tree height.  Then
+  \cite{EJP} the symbol $|T_n|$ is defined as the maximum height of $T_n$ (although
+  Question~1.5 refers to $|T_n|$ as the diameter), while $|S_n|$ is called the walker
+  height; here we write $h(T_n)$ for the tree height.  Then
   $h(T)\le \mathrm{diam}(T)\le 2h(T)$: the first inequality follows since the root-to-deepest
   path is a path, and the second since two vertices are at distance at most
   $2h(T)$ through the root.  Hence $\log\max(1,\mathrm{diam}(T_n))/\log n$ has the same
@@ -143,20 +145,20 @@ proved as \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/mai
 \end{enumerate}
 \end{remark}
 
+All logarithms are natural.
+
 \paragraph{Outline of the note.}
-Section~\ref{sec:survival} introduces the urn representation, recalls the paper's
-Proposition~2.7 and Corollary~3.5, sets up the multi-type branching process and proves the
-critical two-sided survival bounds.  Section~\ref{sec:height} proves the root-urn envelopes
-and the almost-sure tree-height exponent.  Section~\ref{sec:depth} develops the
-side-splitting and Fourier anti-concentration argument yielding the walker-depth lower
-bound and Theorem~\ref{thm:main}(b).  The Note on formalization gives the Lean
+Section~\ref{sec:survival} introduces the urn representation and critical survival bounds;
+Section~\ref{sec:height} proves the root-urn envelopes and tree-height exponent;
+Section~\ref{sec:depth} develops the side-splitting and Fourier argument for the
+walker-depth lower bound and Theorem~\ref{thm:main}(b).  The final note gives the Lean
 correspondence table and verification data.
 
 \section{Urn coupling, multi-type branching, and critical survival}\label{sec:survival}
 
 \subsection{The urn process and the paper's estimates}
 
-The TBRW is coupled to a P\'olya-type urn process.  An urn state $u$ has $C(u)\ge 1$
+The TBRW is coupled to the urn process of \cite{EJP}.  An urn state $u$ has $C(u)\ge 1$
 colors, indexed $0,1,\dots,C(u)-1$.  Color $0$ has weight $\rho$ and every other color
 has weight $1$, so the total weight is $W(u)=\rho+C(u)-1$.  At each step, a number
 $j\sim\nu$ of new colors is added (each with weight $1$), and then one color is drawn
@@ -166,23 +168,28 @@ Thus, when $k$ colors are present in addition to color $0$, the next draw picks 
 with probability $\rho/(\rho+k)$ and each child with probability $1/(\rho+k)$.
 
 Write $N_k$ for the number of non-root colors present in the urn at the $k$-th draw of
-color $0$, and $Y_k^i$ for the number of draws of color $i$ by that time.  Conditional on
-$N_{\ell-1}<i\le N_\ell$, the random variable $Y_k^i$ is negative binomial with
+color $0$, and $Y_k^i$ for the number of draws of color $i$ by that time.  For a color
+born in epoch $\ell$ (that is, on $\{N_{\ell-1}<i\le N_\ell\}$), the random variable
+$Y_k^i$ is negative binomial with
 \[
   \PP\bigl(Y_k^i=m\bigr)
   =\binom{m+(k-\ell)}{m}\Bigl(\frac{\rho}{1+\rho}\Bigr)^{k-\ell+1}
     \Bigl(\frac{1}{1+\rho}\Bigr)^m ,
   \qquad m\ge 0,
 \]
-with mean $(k-\ell+1)/\rho$.  This is Lemma~3.2 of \cite{EJP}.  The expected increments
-of the color-count process are
+with mean $(k-\ell+1)/\rho$.  Equivalently, if $\zeta_r$ denotes the number of failures
+before the $r$-th success in independent Bernoulli trials with success probability
+$\rho/(1+\rho)$, then $Y_k^i$ has the law of $\zeta_{k-\ell+1}$ on this event.  This is
+the negative-binomial decomposition used in the proof of Lemma~3.3 of \cite{EJP}.  The
+expected increments of the color-count process are
 \[
   \E[N_\ell-N_{\ell-1}]
     =\bnu\Bigl(\frac{\rho}{\rho-\bnu}\Bigr)^\ell,
   \qquad \ell\ge 1,
   \qquad
-  \E[N_k]=\sum_{\ell=1}^{k}\E[N_\ell-N_{\ell-1}].
+  \E[N_k]=\sum_{\ell=1}^{k}\E[N_\ell-N_{\ell-1}],
 \]
+valid for $\rho>\bnu$ (Lemma~3.2 of \cite{EJP}).
 Let $L_n(k)$ be the number of non-root colors present by the $n$-th draw of color $0$
 whose draw count by that time is exactly $k$, that is
 $L_n(k)=\sum_{\ell=1}^{N_n}\mathbf 1_{\{Y_n^\ell=k\}}$.  This histogram is distinct from
@@ -197,7 +204,7 @@ Assume $\nu$ has finite mean and $\rho>\bnu+1$, and let $0<s<(\rho-\bnu)/\rho$. 
 \item For every $n,k\ge0$,
   \[
     \E[L_n(k)]
-    =\sum_{\ell=1}^{n}\PP(Y_n^\ell=k)\,\E[N_\ell-N_{\ell-1}],
+    =\sum_{\ell=1}^{n}\PP(\zeta_{n-\ell+1}=k)\,\E[N_\ell-N_{\ell-1}],
   \]
   and
   \[
@@ -218,8 +225,9 @@ Assume $\nu$ has finite mean and $\rho>\bnu+1$, and let $0<s<(\rho-\bnu)/\rho$. 
 {\raggedright\noindent\emph{Lean:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L223}{urnYLaw}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L5168}{urn_expected_localTime_eq}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnProcess.lean\#L5285}{urn_genFun_eq}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnMatrix.lean\#L282}{urnMatrix_left_eigenvector}.\par}
 
 \begin{proof}[Proof sketch]
-Part~(a) condenses the negative-binomial decomposition of Lemma~3.2 of \cite{EJP} into
-the closed form for $\E[L_n(k)]$; the generating function follows by geometric summation.
+Part~(a) condenses the negative-binomial decomposition in the proof of Lemma~3.3 of
+\cite{EJP} into the closed form for $\E[L_n(k)]$; the generating function follows by
+geometric summation.
 For part~(b), evaluate the generating function at $s=1/\rho$, where the first denominator
 becomes $\rho-\bnu-1$, while $\rho+1-\rho s=\rho$ cancels one factor of $\rho$ in
 $\rho^2s$ and the last factor becomes $\rho^{-k}$; this is Corollary~3.5 of \cite{EJP}.
@@ -377,10 +385,14 @@ which gives eventually
     \PP_{\pi_K}\bigl(Z_d^{(K)}\ne\varnothing\bigr)\,
     \E_{\pi_K}\bigl[|Z_d^{(K)}|^2\bigr];
 \]
-a conversion into an explicit survival lower bound; and truncation monotonicity, which
-compares $\PP_{\pi_K}(Z_d^{(K)}\ne\varnothing)$ with $\PP_{\pi}(Z_d\ne\varnothing)$ up
-to the $\pi_K$-to-$\pi$ factor.  Finally, monotonicity in the type transfers the mixture
-bound to type $1$.
+a conversion into an explicit survival lower bound for the mixture; and truncation
+monotonicity, which compares $\PP_{\pi_K}(Z_d^{(K)}\ne\varnothing)$ with
+$\PP_{\pi}(Z_d\ne\varnothing)$ up to the $\pi_K$-to-$\pi$ factor.  The type-$1$ bound
+then follows from a type-$1$ version of the same argument: a prefix lower bound upgrades
+the $\pi_K$-weighted first moment to a positive type-$1$ lower bound, the second-moment
+bound divided by the uniform lower bound on $\pi_K(1)$ gives an $O(d\log d)$ type-$1$
+second moment, and Paley--Zygmund at type $1$ followed by truncation monotonicity gives
+$s_D(1)\ge c'/(D\log D)$.
 
 \begin{proposition}[Critical survival lower bound]\label{prop:surv-lower}
 Assume $\nu(0)<1$, $\rho=\rhoc=1+2\bnu$ with $\bnu>0$, and
@@ -432,14 +444,17 @@ The first estimate is the upper-envelope Chebyshev bound: for $1\le R\le R_2$,
   \PP\Bigl(\exists r\in[R,R_2],\ 3\bnu\, r<C_r\Bigr)
   \le \frac{8(\E[\xi^2]+\bnu^2)}{\bnu^2\,R}.
 \]
-For the lower envelope, for $t\ge1$, $c_1>0$, and $1\le r$ with $R\le r$, one has on the
-good event the killed one-step inequality
+The lower-envelope bound for the color count follows from the capped-increment sum
+$\sum_{m\le r}\min(\xi_m,B)$: Hoeffding's moment-generating-function bound for bounded
+increments, Chernoff's inequality, and a union bound over geometric checkpoints give the
+following tail bound.  For the dyadic arguments below one also uses the color-weight
+statistic $A_r(t)=\sum_{c=1}^{C_r}t^{Y_r^c}$; for $t\ge1$, $c_1>0$, and $1\le r$ with
+$R\le r$, it satisfies the killed one-step inequality
 \[
   \E\bigl[A_{r+1}(t)\,\mathbf 1_{G(R,c_1;r)}\mid\mathcal F_r\bigr]
-  \le \Bigl(1+\frac{t-1}{c_1r}\Bigr)\bigl(A_r(t)+\bnu\bigr).
+  \le \Bigl(1+\frac{t-1}{c_1r}\Bigr)\bigl(A_r(t)+\bnu\bigr),
 \]
-Iterating this inequality between geometric checkpoints and applying Markov's inequality
-gives the following lower-envelope tail bound.
+whose iteration gives the good-mass decay used in the dyadic tail estimates.
 
 \begin{lemma}[Root-urn lower envelope]\label{lem:root-lower}
 Let $B\in\N_{>0}$, $q>1$, $c_1>0$ with $q c_1<\mu_B$, where $\mu_B$ is the mean of the
@@ -458,8 +473,8 @@ Then, for every $R_2\ge N_0$,
 {\raggedright\noindent\emph{Lean:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L44}{colorC}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L50}{colorA}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L1370}{colorC_lower_envelope_tail}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L2916}{colorC_upper_tail_le}.\par}
 
 \begin{proof}[Proof sketch]
-Between geometric checkpoints $N_{j+1}\approx qN_j$, the killed expectation inequality
-controls the truncated color-increment sum.  Hoeffding's moment-generating-function bound
+Between geometric checkpoints $N_{j+1}\approx qN_j$, the capped color-increment sum has
+mean increment at least $(\mu_B-qc_1)N_j$; Hoeffding's moment-generating-function bound
 for bounded increments, followed by Chernoff's inequality and a union bound over the
 geometric epochs, yields the exponential tail.
 \end{proof}
@@ -552,8 +567,10 @@ It remains to prove the lower half: for $\ep\in(0,1/4)$,
   \PP_{\rho,\nu}\bigl(\log\max(1,|S_n|)/\log n<\tfrac12-\ep\bigr)
   \longrightarrow 0 .
 \]
-The proof splits the root-child subtrees into even and odd sides, extracts many
-bounded-multiplicity subtrees, and applies a uniform Fourier anti-concentration bound.
+For $\ep\ge1/4$ the event is contained in the $\ep=1/4$ case, so it suffices to treat
+$\ep\in(0,1/4)$.  The proof splits the root-child subtrees into even and odd sides,
+extracts many bounded-multiplicity subtrees, and applies a uniform Fourier
+anti-concentration bound.
 
 \subsection{The even/odd split and the zero-side coupling}
 
@@ -565,8 +582,9 @@ $\cVar(Z)=\sum_{d\ge1}\sum_{y\in Z_d}y$ for its total type-weighted progeny (loc
 time), with the convention that $\cVar(Z)=0$ on trajectories that never become empty; at
 criticality the non-extinct trajectories on which this convention differs form a null
 set.
-Let $S_b(n)$ be the number of visits to vertices in side $b$ before time $n$, let
-$E_b(m)$ be the number of entries into side $b$ by the $m$-th root visit, and let
+Here a root visit is a time at which the walker is at the root.  Let $S_b(n)$ be the
+number of visits to vertices in side $b$ before time $n$, let $E_b(m)$ be the number of
+entries into side $b$ by the $m$-th root visit, and let
 $W_b(m)$ be the sum of the branching-process total progenies $\cVar$ over the active
 root children of side $b$ at that visit.  Deterministically, whenever the walker is outside
 side $b$ at time $n$ and $m$ root visits have occurred,
@@ -633,11 +651,11 @@ Then
 {\raggedright\noindent\emph{Lean:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSeen.lean\#L24}{urnSeenSide}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSeen.lean\#L670}{urnSeenSide_lt_tail_le}.\par}
 
 \begin{proof}[Proof sketch]
-For a fixed side, the number of unseen colors decreases by one whenever a new color of
-that side is drawn.  On the good event the conditional probability that the next draw is
-a new side-$b$ color is bounded below by a constant multiple of $1/r$.  A geometric
-checkpoint argument for the resulting multiplicative supermartingale yields the displayed
-exponential tail.
+Give a state with $z<M$ seen side-$b$ colors weight $2^{-z}$.  On the good event the
+number of colors is at least $4M$ and at least $\rho$, so the conditional probability of
+drawing a previously unseen side-$b$ color is at least $1/8$; hence the expected weight
+decreases by a factor at most $15/16$ at each step.  Iterating and applying Markov's
+inequality yields the displayed exponential tail.
 \end{proof}
 
 \begin{lemma}[Bounded-multiplicity extraction]\label{lem:extraction}
@@ -691,7 +709,8 @@ The truncated process has first moment at least $c'D$ and second moment $O(D^3\l
 uniformly over $1\le y\le Y_0$ for its positive-type volume over generations $[D/2,D)$.
 The elementary three-range moment-to-window inequality: if $X\ge0$ with $a\le\E X$,
 $\E X^2\le b$, $\PP(X>0)\le s$, $0<L\le U$, $Ls\le a/4$ and $4b\le aU$, then
-$\PP(L\le X\le U)\ge a/(2U)$, gives the window lower bound for this truncated
+$\PP(L\le X\le U)\ge a/(2U)$, applied with upper endpoint $U\asymp D^2\log D$ and then
+subtracting the upper-tail estimate gives the window lower bound for this truncated
 second-half volume.  Pathwise sublist domination transfers the lower bound to the full
 positive-type volume and hence to $\cVar$.  For the upper bound, split at the horizon
 $M=\lceil D(\log D)^3\rceil$: if $Z_M\ne\varnothing$, the survival upper bound gives
@@ -790,7 +809,6 @@ $G_{\mathrm{root}}$ (good color envelope, a stopping-index bound, and a uniform 
 bound on $N_b(m)$ on the relevant time interval).  The expected candidate-time count on
 this event satisfies the occupation-time integral bound below.
 
-\newpage
 \begin{lemma}[Occupation-time integral bound]\label{lem:occupation}
 Let $m=\bnu>0$, let $1\le t$ and $C\ge1$ satisfy the type-weighted row bound
 \[
@@ -868,13 +886,13 @@ Section~\ref{sec:height} gives the matching upper half, proving
 Theorem~\ref{thm:main}(b).
 \end{proof}
 
-\clearpage
 \section*{Note on formalization}
 \begingroup\raggedright
 \label{sec:appendix}
 
-The main argument above is formalized in Lean~4 with Mathlib (revision
-\lean{v4.36.0}).  The development is public at
+The main argument above is formalized in Lean~4 (v4.36.0) with Mathlib (revision
+\lean{v4.36.0}); the Lean sources referenced here are those of commit \lean{30aa207}.
+The development is public at
 \url{https://github.com/dsillman2000/TBRWCriticalScaling}, with the proof modules in
 \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/tree/main/EJP/P25_EJP1460}{EJP.P25_EJP1460} and the reusable probability library in
 \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/Lib/Probability/Fourier.lean}{EJP.Lib.Probability.Fourier}.  The definitions live in \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Defs.lean}{Defs.lean}; the two
@@ -883,7 +901,7 @@ headline declarations are \leanlink{https://github.com/dsillman2000/TBRWCritical
 of this note to declarations in the repository; all Lean identifiers in this note are
 hyperlinked to the main branch.
 
-\begingroup\scriptsize
+\begingroup\fontsize{7.2}{8.2}\selectfont
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.69\linewidth}}
 \caption{Map from mathematical results to Lean declarations.}\label{tab:map}\\
@@ -1030,10 +1048,8 @@ commands and their outcomes are:
 \end{itemize}
 
 \paragraph{Acknowledgement of scope.}
-The formalization proves the exponent forms of Question~1.5 under the finite
-second-moment hypothesis; the sharp $\sqrt n$ forms and the literal finite-mean-only
-statement remain outside its scope.  The mathematical content and its verification
-remain the responsibility of the author.
+The formalization covers the finite-second-moment exponent forms only; the sharp
+$\sqrt n$ forms and the literal finite-mean-only statement remain outside its scope.
 \par\endgroup
 
 \begin{thebibliography}{9}
