@@ -138,9 +138,10 @@ proved as \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/mai
   consequently the walker depth has no almost-sure two-sided $\sqrt n$-type lower bound
   and the walker-depth statement is formulated in probability.  The tree height is monotone
   in time, so the almost-sure exponent statement is available for it.
-\item \emph{Sharp forms.}  The sharper $\sqrt n$ statements
-  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean\#L91}{Question_1_5_tree_height_sqrt} and \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean\#L78}{Question_1_5_walker_depth_sqrt} are
-  stated in \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean}{Conjectures.lean} and remain open.  The results here give the
+\item \emph{Sharp forms.}  One possible sharp $\sqrt n$ formulation (with no logarithmic
+  corrections) is stated as
+  \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean\#L91}{Question_1_5_tree_height_sqrt} and \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean\#L78}{Question_1_5_walker_depth_sqrt}
+  in \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean}{Conjectures.lean} and remains open.  The results here give the
   logarithmic exponent $1/2$ only.
 \end{enumerate}
 \end{remark}
@@ -256,8 +257,8 @@ finite-dimensional prefix recursion.  The walker traces the branching tree along
 current spine: if the branching process from a type-$k$ particle is empty at generation
 $D$ and the walker has made fewer than $k$ root loops by time $n$, then both the walker
 depth and the tree height at time $n$ are $<D$.  Dually, a positive-type particle at depth
-$D$ in the simulated branching tree forces the tree height of the simulator to be at least
-$D$.
+$D$ in the simulated branching tree from type $k$ forces the tree height at the $k$-th
+root-loop time $\tau_k$ to be at least $D$.
 
 For a trajectory $x$, a root loop is a time $i$ at which the walker is at the root at both
 times $i$ and $i+1$; let $\mathcal{R}_x(n)$ count such crossings before time $n$ and let
@@ -267,9 +268,9 @@ descents from $v$ to its parent before the $k$-th root-loop time.  Proposition~2
 \[
   \tau_k=k+2\sum_{v\ne 0}L(v,k).
 \]
-The paper's Theorem~1.1 (recurrence at the root) is formalized in both the critical and the
-supercritical-bias cases, and in the unified form: for $1+2\bnu\le\rho$ with $\bnu>0$,
-almost surely the root-loop count is unbounded.
+The recurrence half of Theorem~1.1 of \cite{EJP} (in root-loop form) is formalized in
+both the critical and supercritical-bias cases, and in the unified form: for
+$1+2\bnu\le\rho$ with $\bnu>0$, almost surely the root-loop count is unbounded.
 
 {\raggedright\noindent\emph{Lean:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L4015}{simTBRW_law}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L2100}{simBP_law}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L1380}{simTBRW_height_lt_of_simBP_eq_nil}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L6128}{simBPTree_pos_type_treeHeight_ge}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/UrnSpectral.lean\#L428}{tbrwTrajectory_ae_localTime_identity}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWCoupling.lean\#L4206}{tbrwTrajectory_ae_rootLoopCount_unbounded_of_ge}.\par}
 
@@ -791,7 +792,9 @@ $c:\{1,\dots,M\}\to\N$ into the root side colors at time $m$.  Put
 $y_j=Y_m^{c(j)}$, and let $B$ bound the product characteristic-function integral over
 $(y_1,\dots,y_M)$.  Then, conditional on the root row $x$ and with the non-root rows drawn
 independently from the urn law, the probability that the side-$b$ local-time sum equals
-any fixed integer $a$ is at most $B$.
+any fixed integer $a$ is at most $B$.  Conditioning on (or integrating out) the remaining
+side-$b$ subtrees shifts $a$ by their local-time sum without changing $B$, so the same
+bound holds for the full side-$b$ local-time sum $W_b(m)$.
 \end{lemma}
 
 {\raggedright\noindent\emph{Lean:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideProbability.lean\#L649}{sideBpTotalFromRoot_atom_le}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideProbability.lean\#L951}{sideBpTotalFromSideRows_atom_le}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideProbability.lean\#L1330}{measureReal_side_atom_inter_le}.\par}
@@ -1031,6 +1034,9 @@ Walker-depth lower bound and Theorem~\ref{thm:main}(b) &
 
 \subsection*{Verification data}
 
+The \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean}{Conjectures.lean} module is part of the library build target; the
+\lean{Question_1_5_*_sqrt} declarations there are \lean{Prop} definitions (conjectural
+statements), not theorem declarations depending on \lean{sorry}.
 The repository enforces warnings-as-errors via \texttt{-DwarningAsError=true} in
 \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/lakefile.toml}{lakefile.toml} for both the library and the smoke executable.  The verification
 commands and their outcomes are:
