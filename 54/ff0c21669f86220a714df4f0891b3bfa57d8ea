@@ -1,0 +1,14 @@
+paper/main.tex
+  h_4cc74772b10fd4 125-128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "54ff0c21669f86220a714df4f0891b3bfa57d8ea",
+  "prompts": {},
+  "humans": {
+    "h_4cc74772b10fd4": {
+      "author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
