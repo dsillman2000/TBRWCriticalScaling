@@ -36,10 +36,12 @@ whether the note has any gaps, misstatements, or confusing passages that
 I should correct.
 
 In transparency: this note and the accompanying formalization were
-produced with AI assistance; the mathematical claims -- and any errors --
-are my own responsibility. If the Lean formalization or the AI-assisted
-workflow happens to be of interest, I am happy to share notes on how it
-was put together.
+produced with AI assistance from Google Antigravity with Gemini Neon and
+Anomaly OpenCode with DeepSeek V4.1 Flash, and literature review was
+assisted by AI web chats with Gemini AI Chat and Academia Co-Scientist;
+the mathematical claims -- and any errors -- are my own responsibility. If
+the Lean formalization or the AI-assisted workflow happens to be of
+interest, I am happy to share notes on how it was put together.
 
 Thank you for your time and for a very thought-provoking paper.
 
