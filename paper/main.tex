@@ -201,7 +201,7 @@ while the expectation matrix $M$ of the branching process from Section~\ref{sub:
 satisfies Corollary~3.5 of \cite{EJP}.
 
 \begin{proposition}[Urn expectations and spectrum]\label{prop:urn}
-Assume $\nu$ has finite mean and $\rho>\bnu+1$, and let $0<s<(\rho-\bnu)/\rho$.  Then:
+Assume $\nu$ has finite mean and $\rho>\bnu$ (with $\rho>\bnu+1$ in part~(b)), and let $0<s<(\rho-\bnu)/\rho$.  Then:
 \begin{enumerate}\renewcommand{\labelenumi}{(\alph{enumi})}
 \item For every $n,k\ge0$,
   \[
@@ -344,7 +344,7 @@ The quadratic drop and Cauchy--Schwarz yield a quadratic differential inequality
 $q_d$; splitting the $\pi$-tail at a cutoff $K\asymp\log N$ and telescoping
 $1/q_{d+1}-1/q_d$ gives the $O(\log N/N)$ bound for the mixture.  Dividing by
 $\pi(k)$ gives the fixed-type bound.  The uniform type-weighted estimate follows by
-splitting the root-loop recursion: writing $B_d=\sup_i s_d(i)/t^i$, the row-generating-function
+splitting the one-step branching survival recursion: writing $B_d=\sup_i s_d(i)/t^i$, the row-generating-function
 contraction $\sum_k M_{i,k}t^k\le \tfrac12 t^i$ for $i>K_0$ (for some fixed threshold
 $K_0$) produces a factor of $1/2$ in the recursion for $B_d$, while the finitely many
 types $i\le K_0$ are controlled by
@@ -360,7 +360,9 @@ type $>K$.  The truncation level is chosen as
   K=\lceil c\log d\rceil,\qquad c\log(\rho/t)>1,\qquad t\in(\rho/(1+\bnu),\sqrt\rho).
 \]
 The analysis uses the row bound $\sum_{k\ge0}(M^d)_{i,k}\le C t^i$ and the weighted
-Lyapunov statistics on the non-root colors of an urn state:
+Lyapunov statistics on the non-root colors of an urn state: for a weight sequence
+$w=(w_i)_{i\ge1}$ and draw counts $d_i=Y_r^i$ of the $c$ non-root colors present at
+the $r$-th zero-time,
 \[
   A_w(r)=\sum_i w_i t^{d_i},\qquad
   B_w(r)=\sum_i w_i^2 (t^2)^{d_i},
@@ -369,8 +371,13 @@ together with the Lyapunov function
 \[
   \Phi(r,c,A,B)=\rho^r\bigl((A-\kappa c)^2+k_1B+(c+a)^2\bigr),
 \]
-where $\kappa=m/(1+m-t)$, $k_1=(t-1)^2/(\rho-t^2)$ and $a\ge0$ is chosen large
-enough for the drift condition to hold.
+where $m:=\bnu$, $\kappa=m/(1+m-t)$, $k_1=(t-1)^2/(\rho-t^2)$, and $a\ge0$ is chosen
+large enough that
+\[
+  (1+(1-\kappa)^2)\E[\xi^2]
+    +\bigl(k_1+2(t-1)\kappa(1-\kappa)+2a-2m\bigr)m
+    +\frac{((t-1)\kappa)^2\rho}{2(1+m-t)}-4ma+2m\rho\le0 .
+\]
 The stopping-time second-moment estimate is the key Lyapunov input.  On the truncated
 process one proves successively: a lower bound for the $\pi_K$-weighted first moment
 (eventual $\ge1/4$); a second-moment envelope
@@ -441,7 +448,7 @@ $R\ge0$, $c_1>0$ and $r\ge R$, let $G(R,c_1;r)$ be the event that
   c_1 s\le C_s\qquad\text{for all }s\in[R,r].
 \]
 
-The first estimate is the upper-envelope Chebyshev bound: for $1\le R\le R_2$,
+The first estimate is the upper-envelope Chebyshev bound: for $\bnu>0$, $\E[\xi^2]<\infty$, and $1\le R\le R_2$,
 \[
   \PP\Bigl(\exists r\in[R,R_2],\ 3\bnu\, r<C_r\Bigr)
   \le \frac{8(\E[\xi^2]+\bnu^2)}{\bnu^2\,R}.
@@ -475,10 +482,12 @@ Then, for every $R_2\ge N_0$,
 {\raggedright\noindent\emph{Lean:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L44}{colorC}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L50}{colorA}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L1370}{colorC_lower_envelope_tail}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWRootUrnEnvelopes.lean\#L2916}{colorC_upper_tail_le}.\par}
 
 \begin{proof}[Proof sketch]
-Between geometric checkpoints $N_{j+1}\approx qN_j$, the capped color-increment sum has
-mean increment at least $(\mu_B-qc_1)N_j$; Hoeffding's moment-generating-function bound
-for bounded increments, followed by Chernoff's inequality and a union bound over the
-geometric epochs, yields the exponential tail.
+Between geometric checkpoints $N_{j+1}\approx qN_j$, monotonicity of the color count
+reduces the bad event to the capped increment sum up to $N_j$ falling below the
+threshold $c_1N_{j+1}\approx qc_1N_j$, which the mean $\mu_BN_j$ exceeds by at least
+$(\mu_B-qc_1)N_j$; Hoeffding's moment-generating-function bound for bounded increments,
+followed by Chernoff's inequality and a union bound over the geometric epochs, yields the
+exponential tail.
 \end{proof}
 
 \subsection{Stopping-index bounds and dyadic summability}
@@ -492,9 +501,10 @@ unseen-color supermartingale, a Chebyshev term, and a geometric decay term.
 
 \begin{lemma}[Root-stop-index tail]\label{lem:stop-index}
 Let $m=\bnu>0$ and $\E[\xi^2]=m_2<\infty$.  Suppose
-$0<M$, $R_0\le S\le R<R_2$, $1\le R$, and for every $r\in[S,R)$,
+$0<M$, $R_0\le S\le R<R_2$, $1\le R$, $\frac{\rho}{3\bnu}\le R$, and for every
+$r\in[S,R)$,
 \[
-  2M\le c_1 r,\qquad \rho\le c_1 r,\qquad \frac{\rho}{3\bnu}\le R.
+  2M\le c_1 r,\qquad \rho\le c_1 r.
 \]
 Then
 \[
@@ -515,11 +525,16 @@ On the good event, at least $c_1r$ colors are present by time $r$.  A weighted
 supermartingale for the number of unseen colors shows that at least $M$ of them are seen
 by time $R$ except with probability $2^{M-1}(7/8)^{R-S}$; between $R$ and $R_2$ the
 probability that the color count exceeds $3mr$ is bounded by the upper-envelope Chebyshev
-bound displayed above.  On the remaining event, each new
-zero-time draws a positive color with probability at least a fixed linear-in-$r$ rate,
-and the displayed geometric tail is the probability that the stopping index fails to
-arrive by $R_2$.  The dyadic tail probabilities obtained by substituting geometric
-$R,S,R_2$ are summable in the scale $j$.
+bound displayed above.  On the remaining event $C_r\le 3mr$, at each step
+$r\in\{R+1,\dots,R_2\}$ the conditional probability of drawing color $0$ is at least
+$\rho/(\rho+3mr)\ge\rho/(6mr)$; hence the probability that no zero-time occurs between
+$R$ and $R_2$ (so that the stopping index does not arrive by $R_2$) is at most
+\[
+  \prod_{r=R+1}^{R_2}\Bigl(1-\frac{\rho}{6mr}\Bigr)
+  \le \exp\Bigl(-\frac{\rho}{6m}\log\frac{R_2+1}{R+1}\Bigr).
+\]
+The dyadic tail probabilities obtained by substituting geometric $R,S,R_2$ are summable
+in the scale $j$.
 \end{proof}
 
 For dyadic times write $D_a(j):=2^{\lfloor a j\rfloor}$.  Recall that there exist
@@ -549,7 +564,7 @@ forces tree height $<D$.  Borel--Cantelli and monotonicity of the tree height up
 estimate to $\limsup \log\max(1,h(T_n))/\log n\le 1/2+4\delta$ almost surely.  The matching lower
 tail uses Proposition~\ref{prop:surv-lower}, the pathwise implication from a surviving
 positive-type branching particle to tree height $\ge D$, and Borel--Cantelli.  Intersecting
-over a countable sequence of $\delta$'s yields the limit.
+over a sequence $\delta_r\downarrow0$ yields the limit.
 \end{proof}
 
 Because $|S_n|\le h(T_n)$ implies
@@ -584,14 +599,14 @@ $\cVar(Z)=\sum_{d\ge1}\sum_{y\in Z_d}y$ for its total type-weighted progeny (loc
 time), with the convention that $\cVar(Z)=0$ on trajectories that never become empty; at
 criticality the non-extinct trajectories on which this convention differs form a null
 set.
-Here a root visit is a time at which the walker is at the root.  Let $S_b(n)$ be the
+Here a root visit is a time at which the walker is at the root.  Let $V_b(n)$ be the
 number of visits to vertices in side $b$ before time $n$, let $E_b(m)$ be the number of
 entries into side $b$ by the $m$-th root visit, and let
 $W_b(m)$ be the sum of the branching-process total progenies $\cVar$ over the active
 root children of side $b$ at that visit.  Deterministically, whenever the walker is outside
 side $b$ at time $n$ and $m$ root visits have occurred,
 \[
-  S_b(n)=E_b(m)+2W_b(m).
+  V_b(n)=E_b(m)+2W_b(m).
 \]
 
 To control the time spent in a side, replace every urn row indexed by a vertex in side $b$
@@ -624,12 +639,14 @@ number of root visits.
 {\raggedright\noindent\emph{Lean:} \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSum.lean\#L22}{sideColor}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSide.lean\#L24}{isSide}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWSideSum.lean\#L312}{sideVisits_eq_entry_add_bpTotal}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWZeroSide.lean\#L27}{zeroSide}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWZeroSide.lean\#L1087}{time_eq_zTime_add_two_sideBpTotal}, \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/TBRWZeroSide.lean\#L1190}{card_candTimes_le_bp}.\par}
 
 \begin{proof}[Proof sketch]
-Each candidate time is either a root visit or comes in a pair of steps corresponding to a
-side-$b$ excursion; summing the local times over the side subtrees gives the
-$2W_b(m)$ term.  The compressed trajectory agrees with the zero-side simulator at all
-times outside side $b$, which gives the exact shearing of the time coordinate.  The
-cardinality bound follows by charging each candidate time to either the root or one
-generation of the zero-side branching process up to depth $H$.
+The compressed trajectory agrees with the zero-side simulator at all times outside side $b$,
+which gives the exact shearing $n=z_b(n)+2W_b(m)$ of the time coordinate: side-$b$
+excursions contribute $2W_b(m)$ to total time.  For the cardinality bound, drop the side
+and root-visit filters from $\mathcal C_n$; the remaining set consists of times $t\le n$
+at which the zero-side walker has depth $<H$ and fewer than $k$ root loops.  The
+occupation-time inequality up to the $k$-th root loop bounds its cardinality by
+$2\sum_{d=0}^{H}\sum_{y\in\widetilde Z_d^{(b,k)}}y$, and the additional $1$ accounts for
+the boundary time at which the $k$-th root loop occurs.
 \end{proof}
 
 \subsection{Many distinct side colors and bounded-multiplicity subtrees}
@@ -828,8 +845,8 @@ $\eta:=(t-1)/c_1<1$ and
 Fix integers $n,H,m_{\min},R_2,R_0,M_{\mathrm{hi}}\in\N$ with $1\le R_0\le R_2$ and
 $0<c_0\le1$.  Let $G_{\mathrm{root}}$ be the root-good event: the root urn trajectory is
 valid, the good-color event $G(R_0,c_1;R_2)$ holds, the stopping-index bound
-$\sigma_{M_{\mathrm{hi}}}\le R_2$ holds, and $c_0m\le N_b(m)$ for every
-$m\in[m_{\min},R_2]$.  Then, under the urn-array law,
+$\sigma_{M_{\mathrm{hi}}}\le R_2$ holds, and $c_0r\le N_b(r)$ for every
+$r\in[m_{\min},R_2]$.  Then, under the urn-array law,
 \[
 \begin{aligned}
   \E\bigl[\mathbf 1_{G_{\mathrm{root}}}\,\bigl|\mathcal C_n\bigr|\bigr]
@@ -850,10 +867,12 @@ yield the displayed bound.
 \end{proof}
 
 Combining the side-seen and stopping-index tails, the atom bound, and the occupation-time
-integral bound gives the fixed-time estimate: off the bad root events, the probability of
-staying trapped in side $b$ with fewer than $m_{\min}$ root visits is at most the bad-root
-terms plus $B_{\mathrm{real}}$ times the expected candidate-time count.  Integrating over
-both sides and summing over dyadic scales yields the lower exponent.
+integral bound gives the fixed-time estimate: the probability that at time $n$ the walker
+has depth $<H$, has made fewer than $K_{M_{\mathrm{hi}}}$ root loops and at least
+$m_{\min}$ root visits, and is outside side $b$, is at most the bad-root terms plus
+$B_{\mathrm{real}}$ times the expected candidate-time count; the case of fewer than
+$m_{\min}$ root visits is the separate few-visits bad event.  Integrating over both sides
+and applying a dyadic squeeze over $n\in[2^j,2^{j+1})$ yields the lower exponent.
 
 \begin{proposition}[Walker-depth lower exponent]\label{prop:depth-lower}
 For every $\ep\in(0,1/4)$,
@@ -878,7 +897,8 @@ below the side-seen and bounded-multiplicity thresholds, and $c_R>0$ satisfies
 $q_{\mathrm{tail}}^{c_R}\le2^{\delta/8}$ for some fixed $q_{\mathrm{tail}}>1$.  The union
 bound over valid-array failure, bad root-urn events, bad side-seen events, few visits, the
 branching upper tail, and the side-splitting term tends to zero; for the main Fourier
-term, since $C_{\mathrm{mass}}\ll n^{\delta/8}$, $H\asymp n^{1/2-16\delta}$ and
+term, since $M_{\mathrm{card}}\le n$ gives $(\log M_{\mathrm{card}})^{26}\le(\log n)^{26}$,
+$C_{\mathrm{mass}}\ll n^{\delta/8}$, $H\asymp n^{1/2-16\delta}$ and
 $R_2\asymp n^{1/2+3\delta}$,
 \[
   \frac{(\log n)^{26}}{n^{1-4\delta}}\cdot
