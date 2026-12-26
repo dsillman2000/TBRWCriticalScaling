@@ -122,7 +122,10 @@ proved as \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/mai
 \item \emph{Finite second moment.}  Question~1.5 of \cite{EJP} is stated for a finite mean
   only.  The formalization assumes additionally $\E[\xi_1^2]<\infty$; the finite-mean-only
   case is not treated here (for heavy-tailed laws the analogous critical
-  Galton--Watson heuristics predict a smaller exponent; cf.~\cite{Slack1968}).  The literal finite-mean-only
+  Galton--Watson heuristics predict a smaller exponent: for offspring in the domain of
+  attraction of an $\alpha$-stable law with $1<\alpha<2$, the survival exponent is
+  $1/(\alpha-1)$~\cite{Slack1968} and the conditioned tree-height exponent is
+  $1-1/\alpha<1/2$~\cite{Duquesne2003}).  The literal finite-mean-only
   reading is noted in the module documentation of
   \leanlink{https://github.com/dsillman2000/TBRWCriticalScaling/blob/main/EJP/P25_EJP1460/Conjectures.lean}{Conjectures.lean}
   and is not formalized here.
@@ -350,7 +353,7 @@ contraction $\sum_k M_{i,k}t^k\le \tfrac12 t^i$ for $i>K_0$ (for some fixed thre
 $K_0$) produces a factor of $1/2$ in the recursion for $B_d$, while the finitely many
 types $i\le K_0$ are controlled by
 the fixed-type bound; this gives $s_D(k)/t^k\le C_t\log D/D$.  (For context, the
-classical finite-type critical benchmark gives $O(1/D)$~\cite{AthreyaNey1972}; see also
+classical finite-type critical benchmark gives $O(1/D)$~\cite[Ch.~V]{AthreyaNey1972}; see also
 \cite{VatutinDyakonovaTopchii2021} for countable-type processes under different
 hypotheses.  Neither result is invoked directly here.)
 \end{proof}
@@ -1098,6 +1101,12 @@ K.~B. Athreya and P.~E. Ney,
 Grundlehren der mathematischen Wissenschaften \textbf{196},
 Springer-Verlag, Berlin--New York, 1972.
 
+\bibitem{Duquesne2003}
+T.~Duquesne,
+\emph{A limit theorem for the contour process of conditioned Galton--Watson trees},
+Ann. Probab. \textbf{31} (2003), no.~2, 996--1027;
+\href{https://doi.org/10.1214/aop/1048516543}{doi:10.1214/aop/1048516543}.
+
 \bibitem{EJP}
 A.~Blanc-Renaudie, C.~Cazaux, G.~Conchon-Kerjan, T.~Lions and A.~Singh,
 \emph{A phase transition for the biased tree-builder random walk},
@@ -1119,7 +1128,7 @@ Bernoulli \textbf{28} (2022), no.~1, 150--180.
 \bibitem{Slack1968}
 R.~S. Slack,
 \emph{A branching process with mean one and possibly infinite variance},
-Z.~Wahrscheinlichkeitstheorie verw.~Gebiete \textbf{9} (1968), 139--145.
+Z.~Wahrscheinlichkeitstheorie verw.~Gebiete \textbf{9} (1968), no.~2, 139--145.
 
 \bibitem{VatutinDyakonovaTopchii2021}
 V.~A. Vatutin, E.~E. Dyakonova and V.~A. Topchii,
