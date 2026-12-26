@@ -1,0 +1,32 @@
+paper/main.tex
+  s_1fa61420ab23a5::t_5043755e941d89 528-537
+  s_1fa61420ab23a5::t_01b3907bcaefec 363-365,374-380
+  s_1fa61420ab23a5::t_4e8f6853a97653 602,609
+  s_1fa61420ab23a5::t_f3b6adc8e029eb 642-644
+  s_1fa61420ab23a5::t_604494747b22c4 451
+  s_1fa61420ab23a5::t_33fc2e17fee3db 347
+  s_1fa61420ab23a5::t_9d9ad3fa387f70 567
+  s_1fa61420ab23a5::t_1169306a463918 848-849
+  s_1fa61420ab23a5::t_8c8e13c1b749c6 900-901
+  s_1fa61420ab23a5::t_9b0ad9d60fa372 870-875
+  s_1fa61420ab23a5::t_7d240253eeca0d 504-505,507
+  s_1fa61420ab23a5::t_b8111941fc20c7 645-649
+  s_1fa61420ab23a5::t_6fa741414c4f53 485-490
+  s_1fa61420ab23a5::t_6371ca6a8b382e 204
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b4c1b9c4618893d99490559d3763f99177580cb8",
+  "prompts": {},
+  "sessions": {
+    "s_1fa61420ab23a5": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d4c83181fffeNwTovPgdIIM4t8",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
